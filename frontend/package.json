@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "lucide-vue-next": "^0.468.0",
+    "vite": "^5.4.21",
+    "vite-plugin-singlefile": "^2.1.0",
+    "vue": "^3.5.13"
+  },
+  "name": "zhijing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}
