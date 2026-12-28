@@ -6,7 +6,7 @@ import catalog from '../data/resources.json'
 import docs from '../data/knowledge.json'
 const offline=location.protocol==='file:'||new URLSearchParams(location.search).has('demo')
 const users={student:'学习者',teacher:'教师',admin:'管理员'}
-const sections={student:[['今日学习',Compass],['资源库',LibraryBig],['学习计划',CalendarDays],['我的收藏',Bookmark],['学习足迹',ChartNoAxesColumn],['学习画像',GraduationCap]],teacher:[['教学资源',LibraryBig],['知识库',FileText]],admin:[['资源库',LibraryBig]]}
+const sections={student:[['今日学习',Compass],['资源库',LibraryBig],['学习助手',MessagesSquare],['学习计划',CalendarDays],['我的收藏',Bookmark],['学习足迹',ChartNoAxesColumn],['学习画像',GraduationCap]],teacher:[['教学资源',LibraryBig],['知识库',FileText]],admin:[['资源库',LibraryBig]]}
 const cats=['全部','Java','数据库','算法','前端']
 const icons={'Java':Braces,'数据库':Database,'算法':Network,'前端':CodeXml}
 const role=ref('student'),page=ref('今日学习'),nav=computed(()=>sections[role.value]),name=ref('student'),pwd=ref(''),token=ref(''),ready=ref(false),busy=ref(false)
@@ -109,6 +109,19 @@ async function open(r){
  if(role.value==='student')await change('view',r.id)
 }
 function close(){dialog.value?.close();detail.value=null}
+const suggestions=['联合索引的最左前缀指什么？','栈为什么适合括号匹配？','计算属性何时重新求值？']
+async function ask(){
+ if(!question.value.trim()||pending.value)return
+ pending.value=true;answer.value=null;source.value=null
+ try{
+ if(offline){
+ const s=question.value.trim().toLowerCase(),parts=[...s].slice(1).map((_,i)=>s.slice(i,i+2))
+ const hits=docs.flatMap(d=>d.chunks.map((t,i)=>({documentId:d.id,i,t,n:parts.filter(p=>(d.title+t).toLowerCase().includes(p)).length}))).sort((a,b)=>b.n-a.n)
+ const h=hits[0];answer.value=h.n>=Math.max(1,parts.length*.12)?{answer:h.t,documentId:h.documentId,mode:'本地资料摘录'}:{answer:'知识库中未找到相关依据，请尝试换一个知识点。'}
+ }else answer.value=await api('/ai/chat',{message:question.value.trim()})
+ source.value=doc(answer.value.documentId)
+ }catch(e){toast(e.message)}finally{pending.value=false}
+}
 async function plan(){
  if(!goal.value.trim()||minutes.value<10)return toast('请填写目标和至少 10 分钟的预算')
  const choices=visible.value.filter(r=>r.duration<=minutes.value&&!state.value.hidden.includes(r.id))
@@ -169,6 +182,7 @@ onMounted(()=>{if(offline)demoLogin('student')})
   <progress :value="progress" max="100"></progress>
   <button v-for="t in tasks.slice(0,4)" class="todo" @click="open(t)"><span :class="{checked:state.done.includes(t.id)}"><Check v-if="state.done.includes(t.id)" :size="13"/></span>{{t.title}}</button>
   <button v-if="!tasks.length" class="link" @click="go('学习计划')">添加学习任务</button></div>
+  <button class="askcard" @click="go('学习助手')"><MessagesSquare :size="24"/><b>问问学习助手</b><small>查找课程笔记中的依据</small><ArrowRight :size="18"/></button>
  </section></div>
  <section v-if="page==='学习画像'" class="panel pad">
  <h2>{{account}} 的兴趣与目标</h2><p>选取至少三个主题。首页会根据兴趣和学习记录调整推荐。</p><div class="choices"><label v-for="it in topics" :class="{chosen:profile.interests.includes(it)}"><input type="checkbox" :value="it" v-model="profile.interests">{{it}}</label></div>
@@ -179,6 +193,10 @@ onMounted(()=>{if(offline)demoLogin('student')})
  <form class="panel pad" @submit.prevent="plan"><h2>按目标挑选练习</h2><p>按主题和时间预算选出最多三项练习，每个学习日一项。这里使用本地规则。</p><div class="formline"><input v-model="goal" aria-label="学习目标" placeholder="例如 学习数据库索引" required><input aria-label="每日分钟数" v-model.number="minutes" type="number" min="10" max="1440" required> 分钟<button class="primary">加入计划</button></div></form>
  <div class="row"><h2>任务清单</h2><b>{{progress}}%</b></div><div class="panel"><article v-for="(t,i) of tasks"><button class="res" @click="open(t)"><small>第 {{i+1}} 天</small><b>{{t.title}}</b></button><button class="link" :disabled="state.done.includes(t.id)" @click="change('finish',t.id)">{{state.done.includes(t.id)?'已完成':'打卡'}}</button><button aria-label="移除任务" @click="change('task',t.id)"><X :size="17"/></button></article><p v-if="!tasks.length" class="empty">从资源库或上方目标添加第一项练习。</p></div>
  </template>
+ <template v-if="page==='学习助手'"><div class="panel pad assistant"><MessagesSquare :size="32"/><h2>在课程笔记中查找答案</h2><p>可检索 Java、数据库、算法和前端的 20 份笔记。未接入大模型时仅返回资料原文。</p>
+ <form class="formline" @submit.prevent="ask"><input v-model="question" required maxlength="500" placeholder="输入一个知识点或问题" aria-label="提问"><button class="primary" :disabled="pending">查找依据</button></form>
+ <button class="sample" v-for="x of suggestions" @click="question=x;ask()">{{x}}</button>
+ <div class="answer" v-if="answer"><small>{{answer.mode}}</small><p>{{answer.answer}}</p><button v-if="source" class="link" @click="reading=source">查看原文 · {{source.title}}<ChevronRight :size="16"/></button></div></div></template>
  <section v-if="page==='知识库'" class="panel"><article v-for="d of docs"><button class="res" @click="reading=d"><FileText :size="20"/>{{d.title}}</button><small>{{d.chunks.length}} 个片段</small></article></section>
 </main>
 <dialog v-if="detail" ref="dialog" @cancel="detail=null" @click.self="close"><section class="pad"><div class="row"><small>{{detail.category}}　/　{{detail.tags[1]}}</small><button aria-label="关闭" @click="close"><X/></button></div><h2>{{detail.title}}</h2><p>{{detail.description}}</p>
