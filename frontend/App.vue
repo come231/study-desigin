@@ -1,0 +1,124 @@
+<script setup>
+import {ref,computed,watch,nextTick,onMounted} from 'vue'
+import {BookOpen,Compass,LibraryBig,CalendarDays,Bookmark,ChartNoAxesColumn,MessagesSquare,ArrowRight,Check,X,Search,Database,CodeXml,Braces,Network,SlidersHorizontal,LogOut,ChevronRight,PanelTop,Plus,RotateCcw,GraduationCap,FileText} from 'lucide-vue-next'
+import StudyArt from './StudyArt.vue'
+import catalog from '../data/resources.json'
+import docs from '../data/knowledge.json'
+const offline=location.protocol==='file:'||new URLSearchParams(location.search).has('demo')
+const users={student:'学习者',teacher:'教师',admin:'管理员'}
+const sections={student:[['资源库',LibraryBig]],teacher:[['教学资源',LibraryBig]],admin:[['资源库',LibraryBig]]}
+const cats=['全部','Java','数据库','算法','前端']
+const icons={'Java':Braces,'数据库':Database,'算法':Network,'前端':CodeXml}
+const role=ref('student'),page=ref('今日学习'),nav=computed(()=>sections[role.value]),name=ref('student'),pwd=ref(''),token=ref(''),ready=ref(false),busy=ref(false)
+const account=ref('杨同学'),q=ref(''),cat=ref('全部'),limit=ref(8),detail=ref(null),dialog=ref(null),notice=ref(''),rec=ref([]),degraded=ref(false)
+const state=ref({favorites:[],hidden:[],history:[],done:[],tasks:[],unpublished:[],weights:[40,30,30]})
+const topics=['Java','数据库','算法','前端','集合框架','并发编程','事务','索引','动态规划','查找','Vue','组件通信']
+const profile=ref({goal:'',interests:[]}),registering=ref(false),nickname=ref('')
+function editProfile(){profile.value=JSON.parse(JSON.stringify(state.value.profile||{goal:'Java 数据库与索引',interests:['Java','数据库','索引']}))}
+const question=ref(''),answer=ref(null),source=ref(null),reading=ref(null),pending=ref(false),weights=ref([40,30,30]),goal=ref(''),minutes=ref(30)
+const find=id=>catalog.find(x=>x.id===String(id)),doc=id=>docs.find(x=>x.id===id)
+let timer
+function toast(s){notice.value=s;clearTimeout(timer);timer=setTimeout(()=>notice.value='',3200)}
+async function api(path,data,method){
+ const res=await fetch('/api'+path,{method:method||(data?'POST':'GET'),headers:{'Content-Type':'application/json',Authorization:'Bearer '+token.value},body:data?JSON.stringify(data):undefined})
+ const body=await res.json()
+ if(res.status===401&&token.value)logout()
+ if(!res.ok||body.code!==0)throw Error(body.message||'请求失败，请重试')
+ return body.data
+}
+function demoLogin(r){
+ const saved=JSON.parse(localStorage.getItem('zhijing-v1')||'null')
+ state.value=saved||{favorites:['1001','1106'],hidden:[],history:[],tasks:['1076','1077','1081','1091'],done:['1076'],unpublished:[],weights:[40,30,30]}
+ editProfile();weights.value=[...state.value.weights];account.value={student:'杨同学',teacher:'王老师',admin:'管理员'}[r]
+ role.value=r;page.value=nav.value[0][0];ready.value=true
+}
+function save(){if(offline)localStorage.setItem('zhijing-v1',JSON.stringify(state.value))}
+async function login(){
+ if(busy.value)return
+ busy.value=true
+ try{
+  if(registering.value){
+   if(profile.value.interests.length<3)return toast('至少选择 3 项兴趣')
+   await api('/auth/register',{username:name.value,password:pwd.value,nickname:nickname.value,profile:profile.value})
+   registering.value=false
+  }
+  const s=await api('/auth/login',{username:name.value,password:pwd.value})
+  token.value=s.token;role.value=s.role.toLowerCase();account.value=s.nickname
+  page.value=nav.value[0][0];pwd.value='';await refresh();editProfile();ready.value=true
+ }catch(e){toast(e.message)}finally{busy.value=false}
+}
+function logout(){const old=token.value;token.value='';if(!offline&&old)fetch('/api/auth/logout',{method:'POST',headers:{Authorization:'Bearer '+old}}).catch(()=>{});ready.value=false;answer.value=null;detail.value=null;rec.value=[];source.value=null;reading.value=null;goal.value='';question.value='';pwd.value=''}
+async function refresh(){
+ if(offline)return
+ state.value=await api('/workspace')
+}
+function go(p){if(p==='学习画像')editProfile();page.value=p;q.value='';cat.value='全部';limit.value=8;window.scrollTo(0,0)}
+watch([q,cat],()=>limit.value=8)
+const visible=computed(()=>catalog.filter(r=>!state.value.unpublished.includes(r.id)))
+const list=computed(()=>{
+ let items=visible.value
+ return items.filter(r=>(cat.value==='全部'||r.category===cat.value)&&[r.title,r.description,...r.tags].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
+})
+async function change(op,id){
+ if(pending.value)return
+ pending.value=true
+ try{
+  if(!offline){await api('/workspace/actions',{op,id,key:crypto.randomUUID()});await refresh()}
+  else{
+   let s=state.value
+   if(op==='view')s.history=[id,...s.history.filter(x=>x!==id)].slice(0,50)
+   else if(op==='finish'){if(!s.done.includes(id))s.done.push(id)}
+   else {const key={favorite:'favorites',hide:'hidden',publish:'unpublished',task:'tasks'}[op]
+   s[key]=s[key].includes(id)?s[key].filter(x=>x!==id):[...s[key],id];if(op==='task')s.done=s.done.filter(x=>x!==id)}
+   save()
+  }
+  if(op==='hide')toast(state.value.hidden.includes(id)?'已从推荐中隐藏，可在学习足迹恢复':'已取消屏蔽')
+  if(op==='finish')toast('已记录本次学习')
+ }catch(e){toast(e.message)}finally{pending.value=false}
+}
+async function open(r){
+ if(!r)return
+ detail.value=r;await nextTick();if(!dialog.value.open)dialog.value.showModal()
+ if(role.value==='student')await change('view',r.id)
+}
+function close(){dialog.value?.close();detail.value=null}
+onMounted(()=>{if(offline)demoLogin('student')})
+</script>
+<template>
+<div class="toast" v-if="notice" role="status">{{notice}}</div>
+<div class="login" v-if="!ready">
+ <section><StudyArt/><h1>知径学习</h1><p>从一个问题开始，走完今天的学习计划。</p></section>
+ <form @submit.prevent="login"><h2>{{registering?'创建学习账号':'登录学习工作台'}}</h2><label v-if="registering">昵称<input required maxlength="30" v-model="nickname"></label><label>账号<input v-model="name" autocomplete="username" required></label><label>密码<input v-model="pwd" type="password" autocomplete="current-password" required></label><template v-if="registering"><small>账号使用 3 至 30 位字母、数字或下划线，密码至少 8 位。选择至少 3 个兴趣。</small><div class="choices"><label v-for="it in topics" :class="{chosen:profile.interests.includes(it)}"><input type="checkbox" :value="it" v-model="profile.interests">{{it}}</label></div></template>
+ <button class="primary" :disabled="busy">{{registering?'注册并开始学习':'登录'}}</button><button type="button" class="link" @click="registering=!registering;name='';pwd='';nickname='';profile={goal:'',interests:[]}">{{registering?'返回登录':'创建学习账号'}}</button><small v-if="!registering">本地演示账号　student / student123</small></form>
+</div>
+<div v-else class="shell">
+<aside>
+ <div class="brand"><span><BookOpen :size="23"/></span>知径<span class="brandlight">学习</span></div>
+ <div class="profile"><b>{{account.slice(0,1)}}</b><div>{{account}}<small>{{users[role]}}</small></div></div>
+ <nav><button v-for="[title,icon] of nav" :key="title" :class="{active:page===title}" @click="go(title)"><component :is="icon" :size="19"/>{{title}}</button></nav>
+ <div class="foot" v-if="offline"><small>交互原型 · 数据仅存本机</small><select aria-label="演示角色" :value="role" @change="demoLogin($event.target.value);go(nav[0][0])"><option v-for="(v,k) in users" :value="k">{{v}}视角</option></select></div>
+ <button class="foot" v-else @click="logout"><LogOut :size="18"/>退出登录</button>
+</aside>
+<main>
+ <header><h1>{{page}}</h1>
+ <form v-if="['今日学习','资源库','我的收藏','学习足迹','教学资源'].includes(page)" class="search" @submit.prevent="page==='今日学习'&&(page='资源库')"><Search :size="17"/><input v-model="q" placeholder="搜索主题、课程或标签" aria-label="搜索资源"></form>
+ </header>
+ <div :class="{'columns':page==='今日学习'}" v-if="['今日学习','资源库','我的收藏','学习足迹','教学资源'].includes(page)">
+ <section class="resources">
+  <div class="filters" v-if="page!=='今日学习'"><button v-for="c in cats" :class="{on:cat===c}" @click="cat=c">{{c}}</button><small>{{list.length}} 项</small></div>
+  <div class="panel">
+   <article v-for="r in list.slice(0,limit)" :key="r.id">
+    <button class="res" @click="open(r)"><span class="glyph" :class="'c'+cats.indexOf(r.category)"><component :is="icons[r.category]" :size="25"/></span>
+     <span><b>{{r.title}}</b><small>{{['','入门','进阶','挑战'][r.difficulty]}}　·　{{r.duration}} 分钟　·　{{r.category}}</small></span>
+    </button>
+   </article>
+   <div class="empty" v-if="!list.length">暂时没有匹配的练习。<button class="link" @click="go(role==='student'?'资源库':'教学资源')">查看全部</button></div>
+  </div><button v-if="limit<list.length" class="more" @click="limit+=12">加载更多练习</button>
+ </section>
+ </div>
+</main>
+<dialog v-if="detail" ref="dialog" @cancel="detail=null" @click.self="close"><section class="pad"><div class="row"><small>{{detail.category}}　/　{{detail.tags[1]}}</small><button aria-label="关闭" @click="close"><X/></button></div><h2>{{detail.title}}</h2><p>{{detail.description}}</p>
+ <div class="notes"><b>配套笔记</b><p v-for="line in doc(detail.documentId).chunks.slice(0,2)">{{line}}</p></div>
+</section></dialog>
+</div>
+</template>
