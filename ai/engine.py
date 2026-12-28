@@ -110,3 +110,23 @@ class Engine:
         scores[~eligible]=0
         scores=np.maximum(scores,0)
         return scores/np.maximum(scores.max(0),1e-10),eligible,profile
+
+    def rank(self,routes,weights,k=10):
+        scores,valid,profile=routes
+        a=np.array(weights,float)
+        if a.shape!=(3,) or np.any(a<0) or not np.isfinite(a).all():raise ValueError('invalid weights')
+        a*=scores.max(0)>0
+        a/=max(a.sum(),1e-10)
+        total=scores@a
+        # Prefer popular items for unscored slots, then the numeric item ID.
+        order=np.lexsort((self.numeric_ids,-np.where(total>0,0,self.pop),-total))
+        out=[]
+        for idx in order[valid[order]][:k]:
+            r=self.items[idx]
+            best=int(np.argmax(scores[idx]*a))
+            tag=max(r['tags'],key=lambda t:profile[self.tag_index[t]])
+            why=['与近期学习记录相关','匹配兴趣 · '+tag,'与学习目标或历史内容相近'][best] if total[idx]>0 else '按样本热度补充'
+            out.append(dict(resourceId=r['id'],resourceRevision=r['revision'],score=round(float(total[idx]),6),
+                scores=dict(zip(('cf','content','semantic'),scores[idx].round(6).tolist())),reason=why,
+                effectiveWeights=a.round(6).tolist()))
+        return out
