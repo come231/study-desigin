@@ -75,6 +75,10 @@ class Workspace {
             return;
         }
         String action=a.op().toUpperCase(Locale.ROOT);
+        if("publish".equals(a.op())){
+            if(!u.role().equals("TEACHER")||db.update("update learning_resource set status=case when status=1 then 2 else 1 end, revision=revision+1 where id=? and uploader_id=? and deleted=0",rid,uid)!=1)
+                throw new ResponseStatusException(HttpStatus.FORBIDDEN,"仅可维护自己的资源");
+        }else{
             if(!"STUDENT".equals(u.role()))throw new ResponseStatusException(HttpStatus.FORBIDDEN,"需要学习者权限");
             if(!catalog.visible().contains(a.id())&&!("task".equals(a.op())&&taskIds(uid,false).contains(a.id())))
                 throw new ResponseStatusException(HttpStatus.NOT_FOUND,"资源已下架");
@@ -98,6 +102,7 @@ class Workspace {
                 }
                 default -> throw bad();
             }
+        }
         db.update("insert into user_behavior(user_id,resource_id,behavior_type,event_key) values(?,?,?,?)",uid,rid,action,a.key());
     }
     private void updateTask(long uid,long rid,boolean finish){
