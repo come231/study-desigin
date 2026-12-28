@@ -46,3 +46,27 @@ class Encoder:
                     j,idf=self.vocab[key]
                     v[i,j]=(1+math.log(count))*idf
         return unit(v)
+
+def aggregate(rows,cutoff):
+    by_resource=defaultdict(dict); seen=set()
+    for e in sorted(rows,key=lambda x:(x['at'],x.get('id',''))):
+        timestamp=datetime.fromisoformat(e['at'])
+        key=e.get('id')
+        if timestamp>=cutoff or (key and key in seen):continue
+        if key:seen.add(key)
+        group=by_resource[e['resourceId']]
+        kind=e['type']
+        if kind in ('UNLIKE','UNFAVORITE'):
+            group.pop(kind[2:],None)
+        elif kind in ('LIKE','FAVORITE','COMPLETE','VIEW','PLAY','RATE'):
+            group[kind]=(timestamp,e.get('value',1))
+    scores={};excluded=set()
+    for rid,g in by_resource.items():
+        if not g:continue
+        rate=g.get('RATE',(None,3))[1]
+        if rate<3:excluded.add(rid);continue
+        if 'COMPLETE' in g:excluded.add(rid)
+        raw=sum({'VIEW':1,'PLAY':2,'LIKE':3,'FAVORITE':4,'COMPLETE':5,'RATE':{4:3,5:5}.get(rate,0)}[k] for k in g)
+        days=(cutoff-max(t for t,_ in g.values())).total_seconds()/86400
+        if raw:scores[rid]=min(raw,10)*2**(-days/30)
+    return scores,excluded
