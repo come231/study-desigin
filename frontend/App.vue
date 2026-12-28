@@ -59,6 +59,7 @@ const list=computed(()=>{
  let items=visible.value
  if(page.value==='我的收藏')items=items.filter(x=>state.value.favorites.includes(x.id))
  if(page.value==='学习足迹')items=state.value.history.map(find).filter(x=>items.includes(x))
+ if(role.value==='teacher')items=catalog
  return items.filter(r=>(cat.value==='全部'||r.category===cat.value)&&[r.title,r.description,...r.tags].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
 })
 async function change(op,id){
@@ -113,7 +114,8 @@ onMounted(()=>{if(offline)demoLogin('student')})
     <button class="res" @click="open(r)"><span class="glyph" :class="'c'+cats.indexOf(r.category)"><component :is="icons[r.category]" :size="25"/></span>
      <span><b>{{r.title}}</b><small>{{['','入门','进阶','挑战'][r.difficulty]}}　·　{{r.duration}} 分钟　·　{{r.category}}</small></span>
     </button>
-    <template v-if="role==='student'">
+    <button v-if="role==='teacher'" @click="change('publish',r.id)" class="link">{{state.unpublished.includes(r.id)?'上架':'下架'}}</button>
+    <template v-else>
       <button v-if="page==='学习足迹'&&state.hidden.includes(r.id)" class="link" @click="change('hide',r.id)">恢复推荐</button>
       <button class="icon" :class="{marked:state.favorites.includes(r.id)}" :aria-label="state.favorites.includes(r.id)?'取消收藏':'收藏'" @click="change('favorite',r.id)"><Bookmark :size="19" :fill="state.favorites.includes(r.id)?'currentColor':'none'"/></button>
     </template>
