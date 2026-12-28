@@ -1,0 +1,42 @@
+package cn.zhijing;
+
+import com.fasterxml.jackson.databind.*;
+import java.net.URI;
+import java.net.http.*;
+import java.time.Duration;
+import java.util.*;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+@RestController
+@RequestMapping("/api")
+public class StudyApi {
+    private final Workspace w;
+    private final Catalog catalog;
+    private final SessionAuth auth;
+    private final ObjectMapper json;
+    private final String base,secret;
+    private final HttpClient client=HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofMillis(250)).build();
+
+    StudyApi(Workspace w,Catalog catalog,SessionAuth auth,ObjectMapper json,@Value("${study.ai}") String base,@Value("${study.token}") String secret){
+        this.w=w;this.catalog=catalog;this.auth=auth;this.json=json;this.base=base;this.secret=secret;
+        if(secret.length()<16)throw new IllegalArgumentException("SERVICE_TOKEN is too short");
+    }
+    private static Object ok(Object data){return Map.of("code",0,"message","ok","data",data);}
+    @ExceptionHandler(ResponseStatusException.class)
+    ResponseEntity<?> fail(ResponseStatusException e){
+        return ResponseEntity.status(e.getStatusCode()).body(Map.of("code",e.getStatusCode().value(),"message",e.getReason()));
+    }
+    @GetMapping("/health") Object health(){return ok("ready");}
+    record Login(String username,String password){}
+    @PostMapping("/auth/login") Object login(@RequestBody Login input){
+        if(input.username()==null||input.password()==null||input.password().length()>72)throw Workspace.bad();
+        return ok(auth.login(input.username(),input.password()));
+    }
+    @PostMapping("/auth/logout") Object logout(@RequestHeader(value="Authorization",defaultValue="") String key){
+        auth.logout(key);return ok(true);
+    }
+}
