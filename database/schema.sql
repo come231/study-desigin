@@ -205,3 +205,49 @@ CREATE TABLE IF NOT EXISTS user_feedback (
     UNIQUE KEY uk_user_resource_type (user_id, resource_id, feedback_type),
     KEY idx_user_expire (user_id, expire_time)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '用户负反馈表';
+
+-- -------------------------------------------------------------
+-- 五、知识库（2 张）—— RAG 的数据基础
+-- -------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS knowledge_document (
+    id           BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    resource_id  BIGINT       DEFAULT NULL COMMENT '关联学习资源 ID，可空',
+    uploader_id  BIGINT       DEFAULT NULL COMMENT '上传者 ID',
+    document_name VARCHAR(200) NOT NULL COMMENT '文档名称',
+    file_url     VARCHAR(500) NOT NULL COMMENT '文件地址',
+    file_type    VARCHAR(20)  NOT NULL COMMENT '文件格式：pdf/docx/txt/md',
+    file_size    BIGINT       NOT NULL DEFAULT 0 COMMENT '文件大小（字节）',
+    parse_status TINYINT      NOT NULL DEFAULT 0 COMMENT '解析状态：0 待解析 1 解析中 2 成功 3 失败',
+    index_status TINYINT      NOT NULL DEFAULT 0 COMMENT '索引状态：0 未索引 1 索引中 2 已索引 3 失败',
+    chunk_count  INT          NOT NULL DEFAULT 0 COMMENT '切片数量',
+    error_msg    VARCHAR(500) DEFAULT NULL COMMENT '失败原因',
+    deleted      TINYINT      NOT NULL DEFAULT 0 COMMENT '逻辑删除',
+    create_time  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '上传时间',
+    update_time  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    active_revision BIGINT DEFAULT NULL,
+    requested_revision BIGINT NOT NULL DEFAULT 1,
+    access_scope VARCHAR(20) NOT NULL DEFAULT 'OWNER',
+    PRIMARY KEY (id),
+    KEY idx_resource (resource_id),
+    KEY idx_status (parse_status, index_status)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '知识库文档表';
+
+CREATE TABLE IF NOT EXISTS knowledge_chunk (
+    id            BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    document_id   BIGINT       NOT NULL COMMENT '文档 ID',
+    resource_id   BIGINT       DEFAULT NULL COMMENT '冗余资源 ID，便于按资源过滤召回',
+    chunk_index   INT          NOT NULL COMMENT '片段序号，从 0 开始',
+    chunk_content TEXT         NOT NULL COMMENT '片段正文',
+    page_number   INT          DEFAULT NULL COMMENT '所属页码（PDF）',
+    section_title VARCHAR(200) DEFAULT NULL COMMENT '所属章节标题，用于生成引用',
+    vector_id     VARCHAR(100) NOT NULL COMMENT '向量索引中的标识（FAISS 行号或 UUID）',
+    token_count   INT          NOT NULL DEFAULT 0 COMMENT 'Token 数（近似）',
+    embedding_model VARCHAR(100) DEFAULT NULL COMMENT '生成该向量的模型名，换模型时用于判断是否失效',
+    create_time   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    revision BIGINT NOT NULL DEFAULT 1,
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_doc_chunk (document_id, revision, chunk_index),
+    KEY idx_vector_id (vector_id),
+    KEY idx_resource (resource_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '知识片段表';
