@@ -130,3 +130,22 @@ class Engine:
                 scores=dict(zip(('cf','content','semantic'),scores[idx].round(6).tolist())),reason=why,
                 effectiveWeights=a.round(6).tolist()))
         return out
+
+class Knowledge:
+    def __init__(self,docs):
+        self.rows=[dict(documentId=d['id'],revision=d['revision'],title=d['title'],chunkIndex=i,content=t)
+                   for d in docs for i,t in enumerate(d['chunks'])]
+        corpus=[r['title']+' '+r['content'] for r in self.rows]
+        self.enc=Encoder(corpus)
+        self.v=self.enc.encode(corpus)
+    def search(self,query,allow,k=5,threshold=.12):
+        clean=re.sub(r'如何|为什么|什么|怎样|能否|请问|有哪些|怎么|是否|可以|需要|一个|的|吗|了|呢|是','',query)
+        if not clean.strip():return []
+        q=self.enc.encode([clean])[0]
+        score=self.v@q
+        hits=[]
+        for i in np.argsort(-score,kind='stable'):
+            r=self.rows[i]
+            if score[i]>=threshold and (r['documentId'],r['revision']) in allow:
+                hits.append(dict(r,score=round(float(score[i]),6)))
+        return hits[:k]
