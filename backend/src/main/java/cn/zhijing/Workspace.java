@@ -85,6 +85,12 @@ class Workspace {
                         db.update("insert into resource_interaction(user_id,resource_id,favorite) values(?,?,1)",uid,rid);
                     if(db.queryForObject("select favorite from resource_interaction where user_id=? and resource_id=?",Integer.class,uid,rid)==0)action="UNFAVORITE";
                 }
+                case "hide" -> {
+                    boolean was=hidden(uid).contains(a.id());
+                    db.update("delete from user_feedback where user_id=? and resource_id=? and feedback_type='NOT_INTERESTED'",uid,rid);
+                    if(!was)db.update("insert into user_feedback(user_id,resource_id,expire_time) values(?,?,?)",uid,rid,Timestamp.from(Instant.now().plus(Duration.ofDays(30))));
+                    else action="UNHIDE";
+                }
                 default -> throw bad();
             }
         db.update("insert into user_behavior(user_id,resource_id,behavior_type,event_key) values(?,?,?,?)",uid,rid,action,a.key());
