@@ -32,6 +32,13 @@ class Workspace {
             (r,i)->new Config(r.getString("config_version"),List.of(Math.round(100*r.getFloat("alpha_cf")),
                 Math.round(100*r.getFloat("beta_content")),Math.round(100*r.getFloat("gamma_semantic")))));
     }
+    @Transactional
+    public void configure(List<Integer> w){
+        if(w==null||w.size()!=3||w.stream().anyMatch(x->x==null||x<0||x>100)||w.stream().mapToInt(x->x).sum()!=100)throw bad();
+        db.update("update recommendation_config set is_active=0 where is_active=1");
+        db.update("insert into recommendation_config(config_name,alpha_cf,beta_content,gamma_semantic,config_version,cold_start_strategy) values(?,?,?,?,?,'TAG')",
+            "管理员配置",w.get(0)/100d,w.get(1)/100d,w.get(2)/100d,UUID.randomUUID().toString());
+    }
     record Profile(String goal,List<String> interests){}
     Profile profile(long uid){
         var tags=ids("select t.name from user_interest i join resource_tag t on i.tag_id=t.id where i.user_id=? and i.source='MANUAL' order by t.id",uid);

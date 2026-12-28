@@ -52,4 +52,8 @@ public class StudyApi {
         var uid=auth.require(key,"STUDENT").id();
         w.profile(uid,p);return ok(w.profile(uid));
     }
+    record Weights(List<Integer> weights){}
+    @PutMapping("/admin/weights") Object config(@RequestHeader(value="Authorization",defaultValue="") String key,@RequestBody Weights body){
+        auth.require(key,"ADMIN");w.configure(body.weights());return ok(w.config());
+    }
 }
