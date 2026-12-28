@@ -95,3 +95,18 @@ class Engine:
         users=unit(matrix)
         self.cf=users@users.T
         np.fill_diagonal(self.cf,0)
+
+    def routes(self,rows,cutoff,interests=None,goal='',exclude=()):
+        history,blocked=aggregate(rows,cutoff)
+        blocked.update(exclude)
+        eligible=np.array([k not in blocked for k in self.ids])
+        w=np.array([history.get(k,0) for k in self.ids],float)
+        manual=unit(np.array([(interests or {}).get(tag,0) for tag in self.tags],float))
+        active=np.flatnonzero(w)
+        learned=unit((w[active]/self.tag_count[active])@self.features[active])
+        profile=unit(.35*manual+.65*learned)
+        text=self.enc.encode([goal])[0] if goal.strip() else unit(w[active]@self.docs[active])
+        scores=np.column_stack((self.cf[:,active]@w[active]/max(w.sum(),1e-10),self.content@profile,self.docs@text))
+        scores[~eligible]=0
+        scores=np.maximum(scores,0)
+        return scores/np.maximum(scores.max(0),1e-10),eligible,profile
