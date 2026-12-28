@@ -70,3 +70,28 @@ def aggregate(rows,cutoff):
         days=(cutoff-max(t for t,_ in g.values())).total_seconds()/86400
         if raw:scores[rid]=min(raw,10)*2**(-days/30)
     return scores,excluded
+
+class Engine:
+    def __init__(self,resources,train,cutoff):
+        self.items=resources
+        self.ids=[r['id'] for r in resources]
+        self.index={rid:i for i,rid in enumerate(self.ids)}
+        self.tags=sorted(set(t for r in resources for t in r['tags']))
+        self.features=np.array([[int(t in r['tags']) for t in self.tags] for r in resources],dtype=float)
+        self.content=unit(self.features)
+        self.tag_count=np.maximum(self.features.sum(1),1)
+        self.numeric_ids=np.array(self.ids,int)
+        self.tag_index={t:i for i,t in enumerate(self.tags)}
+        texts=[r['title']+' '+r['description'] for r in resources]
+        self.enc=Encoder(texts)
+        self.docs=self.enc.encode(texts)
+        by=defaultdict(list)
+        for e in train:by[e['userKey']].append(e)
+        matrix=np.zeros((len(self.ids),len(by)))
+        for j,rows in enumerate(by.values()):
+            for key in aggregate(rows,cutoff)[0]:
+                if key in self.index:matrix[self.index[key],j]=1
+        self.pop=matrix.sum(axis=1)
+        users=unit(matrix)
+        self.cf=users@users.T
+        np.fill_diagonal(self.cf,0)
