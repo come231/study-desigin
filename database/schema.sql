@@ -282,3 +282,63 @@ CREATE TABLE IF NOT EXISTS ai_message (
     PRIMARY KEY (id),
     KEY idx_conversation (conversation_id, id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = 'AI 消息表';
+
+-- -------------------------------------------------------------
+-- 七、学习计划（3 张）
+-- -------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS learning_goal (
+    id           BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    user_id      BIGINT       NOT NULL COMMENT '用户 ID',
+    goal_name    VARCHAR(200) NOT NULL COMMENT '目标名称',
+    goal_desc    VARCHAR(500) DEFAULT NULL COMMENT '目标描述',
+    target_date  DATE         DEFAULT NULL COMMENT '期望完成日期',
+    status       TINYINT      NOT NULL DEFAULT 1 COMMENT '状态：1 进行中 2 已完成 3 已放弃',
+    create_time  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    daily_minutes INT NOT NULL DEFAULT 60,
+    PRIMARY KEY (id),
+    KEY idx_user_status (user_id, status)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '学习目标表';
+
+CREATE TABLE IF NOT EXISTS learning_plan (
+    id           BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    user_id      BIGINT       NOT NULL COMMENT '用户 ID',
+    goal_id      BIGINT       DEFAULT NULL COMMENT '关联目标 ID',
+    plan_name    VARCHAR(200) NOT NULL COMMENT '计划名称',
+    start_date   DATE         NOT NULL COMMENT '开始日期',
+    end_date     DATE         NOT NULL COMMENT '结束日期',
+    total_items  INT          NOT NULL DEFAULT 0 COMMENT '任务总数（冗余，避免每次 count）',
+    done_items   INT          NOT NULL DEFAULT 0 COMMENT '已完成任务数',
+    progress     DECIMAL(5,2) NOT NULL DEFAULT 0.00 COMMENT '完成率 0~100',
+    plan_status  TINYINT      NOT NULL DEFAULT 1 COMMENT '状态：1 进行中 2 已完成 3 已放弃',
+    ai_generated TINYINT      NOT NULL DEFAULT 0 COMMENT '是否由 AI 生成：0 手动 1 AI',
+    deleted      TINYINT      NOT NULL DEFAULT 0 COMMENT '逻辑删除',
+    create_time  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    generation_key VARCHAR(80) DEFAULT NULL,
+    generation_source VARCHAR(16) NOT NULL DEFAULT 'MANUAL',
+    UNIQUE KEY uk_plan_request (user_id,generation_key),
+    PRIMARY KEY (id),
+    KEY idx_user_status (user_id, plan_status),
+    KEY idx_goal (goal_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '学习计划表';
+
+CREATE TABLE IF NOT EXISTS learning_plan_item (
+    id               BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    plan_id          BIGINT       NOT NULL COMMENT '计划 ID',
+    stage_name       VARCHAR(100) DEFAULT NULL COMMENT '所属阶段名（如"基础准备"）',
+    item_name        VARCHAR(200) NOT NULL COMMENT '任务名称',
+    item_desc        VARCHAR(500) DEFAULT NULL COMMENT '任务说明',
+    resource_id      BIGINT       DEFAULT NULL COMMENT '关联学习资源',
+    plan_date        DATE         NOT NULL COMMENT '计划日期',
+    expected_minutes INT          NOT NULL DEFAULT 60 COMMENT '预计时长（分钟）',
+    actual_minutes   INT          NOT NULL DEFAULT 0 COMMENT '实际时长（分钟）',
+    status           TINYINT      NOT NULL DEFAULT 0 COMMENT '状态：0 未开始 1 进行中 2 已完成 3 已跳过',
+    sort             INT          NOT NULL DEFAULT 0 COMMENT '同日排序',
+    finish_time      DATETIME     DEFAULT NULL COMMENT '完成时间',
+    create_time      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    PRIMARY KEY (id),
+    KEY idx_plan_date (plan_id, plan_date),
+    KEY idx_resource (resource_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '学习任务表';
