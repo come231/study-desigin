@@ -1,0 +1,48 @@
+"""Deterministic small-corpus recommendation and evidence retrieval."""
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+import math, json, os, re
+import numpy as np
+
+DATA = Path(__file__).resolve().parents[1]/'data'
+def read(name):
+    return json.loads((DATA/name).read_text(encoding='utf-8'))
+def events():
+    with (DATA/'events.jsonl').open(encoding='utf8') as f:
+        for l in f:
+            yield json.loads(l)
+
+def unit(v):
+    norm=np.linalg.norm(v,axis=-1,keepdims=True)
+    return v/np.maximum(norm,1e-10)
+
+def grams(s):
+    s=re.sub(r'[^a-z0-9\u4e00-\u9fff]+','',s.lower())
+    for a,b in [('服务端','后端'),('先进先出','队列'),('后进先出','栈'),('乐观并发','乐观锁'),('哈希表','hashmap'),('折半','二分'),('检索','查找')]:
+        s=s.replace(a,b)
+    return Counter(s[i:i+2] for i in range(len(s)-1))
+
+class Encoder:
+    def __init__(self,corpus):
+        self.model=None
+        self.label='中文二元组 TF-IDF'
+        if os.getenv('LOCAL_SENTENCE_MODEL'):
+            from sentence_transformers import SentenceTransformer
+            path=Path(os.environ['LOCAL_SENTENCE_MODEL']).resolve(strict=True)
+            self.model=SentenceTransformer(str(path),local_files_only=True)
+            self.label=path.name
+        else:
+            freq=Counter()
+            for s in corpus:freq.update(grams(s).keys())
+            self.vocab={t:(j,1+math.log((1+len(corpus))/(1+n))) for j,(t,n) in enumerate(freq.items())}
+    def encode(self,texts):
+        if self.model is not None:
+            return self.model.encode(texts,normalize_embeddings=True)
+        v=np.zeros((len(texts),len(self.vocab)),dtype=np.float32)
+        for i,t in enumerate(texts):
+            for key,count in grams(t).items():
+                if key in self.vocab:
+                    j,idf=self.vocab[key]
+                    v[i,j]=(1+math.log(count))*idf
+        return unit(v)
