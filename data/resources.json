@@ -1,0 +1,5402 @@
+[
+  {
+    "id": "1001",
+    "title": "ArrayList 与 LinkedList · 概念卡",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "ArrayList 与 LinkedList",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-01",
+    "description": "课程播放队列频繁查询第 80 项，偶尔在开头插入置顶内容。用自己的话解释核心概念，给出一个能观察到的例子。验收时记录访问步数与搬移元素数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1002",
+    "title": "ArrayList 与 LinkedList · 条件辨析",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "ArrayList 与 LinkedList",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-01",
+    "description": "课程播放队列频繁查询第 80 项，偶尔在开头插入置顶内容。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时记录访问步数与搬移元素数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1003",
+    "title": "ArrayList 与 LinkedList · 反例推演",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "ArrayList 与 LinkedList",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-01",
+    "description": "课程播放队列频繁查询第 80 项，偶尔在开头插入置顶内容。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时记录访问步数与搬移元素数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1004",
+    "title": "ArrayList 与 LinkedList · 流程图",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "ArrayList 与 LinkedList",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-01",
+    "description": "课程播放队列频繁查询第 80 项，偶尔在开头插入置顶内容。把关键步骤画成流程图，每条分支注明触发条件。验收时记录访问步数与搬移元素数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1005",
+    "title": "ArrayList 与 LinkedList · 手工跟踪",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "ArrayList 与 LinkedList",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-01",
+    "description": "课程播放队列频繁查询第 80 项，偶尔在开头插入置顶内容。准备三组输入，逐步填表记录状态和输出。验收时记录访问步数与搬移元素数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1006",
+    "title": "ArrayList 与 LinkedList · 小型实现",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "ArrayList 与 LinkedList",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-01",
+    "description": "课程播放队列频繁查询第 80 项，偶尔在开头插入置顶内容。写出最小可运行实现，注明输入、输出和一个断言。验收时记录访问步数与搬移元素数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1007",
+    "title": "ArrayList 与 LinkedList · 边界测试",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "ArrayList 与 LinkedList",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-01",
+    "description": "课程播放队列频繁查询第 80 项，偶尔在开头插入置顶内容。构造空值、重复和极端规模输入，比较预期与实际结果。验收时记录访问步数与搬移元素数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1008",
+    "title": "ArrayList 与 LinkedList · 错误定位",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "ArrayList 与 LinkedList",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-01",
+    "description": "课程播放队列频繁查询第 80 项，偶尔在开头插入置顶内容。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时记录访问步数与搬移元素数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1009",
+    "title": "ArrayList 与 LinkedList · 方案比较",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "ArrayList 与 LinkedList",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-01",
+    "description": "课程播放队列频繁查询第 80 项，偶尔在开头插入置顶内容。给出两种可行实现，从正确性、时间和空间成本比较。验收时记录访问步数与搬移元素数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1010",
+    "title": "ArrayList 与 LinkedList · 用例评审",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "ArrayList 与 LinkedList",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-01",
+    "description": "课程播放队列频繁查询第 80 项，偶尔在开头插入置顶内容。评审同学的测试清单，补一项最容易遗漏的验证。验收时记录访问步数与搬移元素数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1011",
+    "title": "ArrayList 与 LinkedList · 性能观察",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "ArrayList 与 LinkedList",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-01",
+    "description": "课程播放队列频繁查询第 80 项，偶尔在开头插入置顶内容。固定环境，逐步增加样本量，记录耗时及误差来源。验收时记录访问步数与搬移元素数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1012",
+    "title": "ArrayList 与 LinkedList · 需求变更",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "ArrayList 与 LinkedList",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-01",
+    "description": "课程播放队列频繁查询第 80 项，偶尔在开头插入置顶内容。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时记录访问步数与搬移元素数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1013",
+    "title": "ArrayList 与 LinkedList · 综合实践",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "ArrayList 与 LinkedList",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-01",
+    "description": "课程播放队列频繁查询第 80 项，偶尔在开头插入置顶内容。设计一个可重复的实验，保留输入、日志及结论。验收时记录访问步数与搬移元素数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1014",
+    "title": "ArrayList 与 LinkedList · 口头答辩",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "ArrayList 与 LinkedList",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-01",
+    "description": "课程播放队列频繁查询第 80 项，偶尔在开头插入置顶内容。用两分钟向同学解释选择依据，并回答一个反例追问。验收时记录访问步数与搬移元素数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1015",
+    "title": "ArrayList 与 LinkedList · 迁移练习",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "ArrayList 与 LinkedList",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-01",
+    "description": "课程播放队列频繁查询第 80 项，偶尔在开头插入置顶内容。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时记录访问步数与搬移元素数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1016",
+    "title": "HashMap 的键 · 概念卡",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "HashMap 的键",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-02",
+    "description": "同一课程的两份对象应只产生一个缓存条目。用自己的话解释核心概念，给出一个能观察到的例子。验收时对比相等对象和散列冲突对象的查找结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1017",
+    "title": "HashMap 的键 · 条件辨析",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "HashMap 的键",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-02",
+    "description": "同一课程的两份对象应只产生一个缓存条目。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时对比相等对象和散列冲突对象的查找结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1018",
+    "title": "HashMap 的键 · 反例推演",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "HashMap 的键",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-02",
+    "description": "同一课程的两份对象应只产生一个缓存条目。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时对比相等对象和散列冲突对象的查找结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1019",
+    "title": "HashMap 的键 · 流程图",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "HashMap 的键",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-02",
+    "description": "同一课程的两份对象应只产生一个缓存条目。把关键步骤画成流程图，每条分支注明触发条件。验收时对比相等对象和散列冲突对象的查找结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1020",
+    "title": "HashMap 的键 · 手工跟踪",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "HashMap 的键",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-02",
+    "description": "同一课程的两份对象应只产生一个缓存条目。准备三组输入，逐步填表记录状态和输出。验收时对比相等对象和散列冲突对象的查找结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1021",
+    "title": "HashMap 的键 · 小型实现",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "HashMap 的键",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-02",
+    "description": "同一课程的两份对象应只产生一个缓存条目。写出最小可运行实现，注明输入、输出和一个断言。验收时对比相等对象和散列冲突对象的查找结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1022",
+    "title": "HashMap 的键 · 边界测试",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "HashMap 的键",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-02",
+    "description": "同一课程的两份对象应只产生一个缓存条目。构造空值、重复和极端规模输入，比较预期与实际结果。验收时对比相等对象和散列冲突对象的查找结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1023",
+    "title": "HashMap 的键 · 错误定位",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "HashMap 的键",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-02",
+    "description": "同一课程的两份对象应只产生一个缓存条目。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时对比相等对象和散列冲突对象的查找结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1024",
+    "title": "HashMap 的键 · 方案比较",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "HashMap 的键",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-02",
+    "description": "同一课程的两份对象应只产生一个缓存条目。给出两种可行实现，从正确性、时间和空间成本比较。验收时对比相等对象和散列冲突对象的查找结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1025",
+    "title": "HashMap 的键 · 用例评审",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "HashMap 的键",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-02",
+    "description": "同一课程的两份对象应只产生一个缓存条目。评审同学的测试清单，补一项最容易遗漏的验证。验收时对比相等对象和散列冲突对象的查找结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1026",
+    "title": "HashMap 的键 · 性能观察",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "HashMap 的键",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-02",
+    "description": "同一课程的两份对象应只产生一个缓存条目。固定环境，逐步增加样本量，记录耗时及误差来源。验收时对比相等对象和散列冲突对象的查找结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1027",
+    "title": "HashMap 的键 · 需求变更",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "HashMap 的键",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-02",
+    "description": "同一课程的两份对象应只产生一个缓存条目。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时对比相等对象和散列冲突对象的查找结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1028",
+    "title": "HashMap 的键 · 综合实践",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "HashMap 的键",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-02",
+    "description": "同一课程的两份对象应只产生一个缓存条目。设计一个可重复的实验，保留输入、日志及结论。验收时对比相等对象和散列冲突对象的查找结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1029",
+    "title": "HashMap 的键 · 口头答辩",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "HashMap 的键",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-02",
+    "description": "同一课程的两份对象应只产生一个缓存条目。用两分钟向同学解释选择依据，并回答一个反例追问。验收时对比相等对象和散列冲突对象的查找结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1030",
+    "title": "HashMap 的键 · 迁移练习",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "集合框架",
+      "HashMap 的键",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-02",
+    "description": "同一课程的两份对象应只产生一个缓存条目。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时对比相等对象和散列冲突对象的查找结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1031",
+    "title": "接口与多态 · 概念卡",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "面向对象",
+      "接口与多态",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-03",
+    "description": "学习提醒支持邮件和站内信两种发送方式。用自己的话解释核心概念，给出一个能观察到的例子。验收时验证切换实现时调用方无需改变。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1032",
+    "title": "接口与多态 · 条件辨析",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "面向对象",
+      "接口与多态",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-03",
+    "description": "学习提醒支持邮件和站内信两种发送方式。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时验证切换实现时调用方无需改变。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1033",
+    "title": "接口与多态 · 反例推演",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "面向对象",
+      "接口与多态",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-03",
+    "description": "学习提醒支持邮件和站内信两种发送方式。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时验证切换实现时调用方无需改变。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1034",
+    "title": "接口与多态 · 流程图",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "面向对象",
+      "接口与多态",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-03",
+    "description": "学习提醒支持邮件和站内信两种发送方式。把关键步骤画成流程图，每条分支注明触发条件。验收时验证切换实现时调用方无需改变。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1035",
+    "title": "接口与多态 · 手工跟踪",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "面向对象",
+      "接口与多态",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-03",
+    "description": "学习提醒支持邮件和站内信两种发送方式。准备三组输入，逐步填表记录状态和输出。验收时验证切换实现时调用方无需改变。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1036",
+    "title": "接口与多态 · 小型实现",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "面向对象",
+      "接口与多态",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-03",
+    "description": "学习提醒支持邮件和站内信两种发送方式。写出最小可运行实现，注明输入、输出和一个断言。验收时验证切换实现时调用方无需改变。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1037",
+    "title": "接口与多态 · 边界测试",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "面向对象",
+      "接口与多态",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-03",
+    "description": "学习提醒支持邮件和站内信两种发送方式。构造空值、重复和极端规模输入，比较预期与实际结果。验收时验证切换实现时调用方无需改变。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1038",
+    "title": "接口与多态 · 错误定位",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "面向对象",
+      "接口与多态",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-03",
+    "description": "学习提醒支持邮件和站内信两种发送方式。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时验证切换实现时调用方无需改变。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1039",
+    "title": "接口与多态 · 方案比较",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "面向对象",
+      "接口与多态",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-03",
+    "description": "学习提醒支持邮件和站内信两种发送方式。给出两种可行实现，从正确性、时间和空间成本比较。验收时验证切换实现时调用方无需改变。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1040",
+    "title": "接口与多态 · 用例评审",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "面向对象",
+      "接口与多态",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-03",
+    "description": "学习提醒支持邮件和站内信两种发送方式。评审同学的测试清单，补一项最容易遗漏的验证。验收时验证切换实现时调用方无需改变。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1041",
+    "title": "接口与多态 · 性能观察",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "面向对象",
+      "接口与多态",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-03",
+    "description": "学习提醒支持邮件和站内信两种发送方式。固定环境，逐步增加样本量，记录耗时及误差来源。验收时验证切换实现时调用方无需改变。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1042",
+    "title": "接口与多态 · 需求变更",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "面向对象",
+      "接口与多态",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-03",
+    "description": "学习提醒支持邮件和站内信两种发送方式。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时验证切换实现时调用方无需改变。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1043",
+    "title": "接口与多态 · 综合实践",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "面向对象",
+      "接口与多态",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-03",
+    "description": "学习提醒支持邮件和站内信两种发送方式。设计一个可重复的实验，保留输入、日志及结论。验收时验证切换实现时调用方无需改变。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1044",
+    "title": "接口与多态 · 口头答辩",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "面向对象",
+      "接口与多态",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-03",
+    "description": "学习提醒支持邮件和站内信两种发送方式。用两分钟向同学解释选择依据，并回答一个反例追问。验收时验证切换实现时调用方无需改变。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1045",
+    "title": "接口与多态 · 迁移练习",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "面向对象",
+      "接口与多态",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-03",
+    "description": "学习提醒支持邮件和站内信两种发送方式。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时验证切换实现时调用方无需改变。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1046",
+    "title": "自动关闭资源 · 概念卡",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "异常处理",
+      "自动关闭资源",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-04",
+    "description": "读取成绩文件时解析失败且关闭流也发生异常。用自己的话解释核心概念，给出一个能观察到的例子。验收时输出关闭顺序、主异常与被抑制异常。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1047",
+    "title": "自动关闭资源 · 条件辨析",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "异常处理",
+      "自动关闭资源",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-04",
+    "description": "读取成绩文件时解析失败且关闭流也发生异常。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时输出关闭顺序、主异常与被抑制异常。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1048",
+    "title": "自动关闭资源 · 反例推演",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "异常处理",
+      "自动关闭资源",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-04",
+    "description": "读取成绩文件时解析失败且关闭流也发生异常。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时输出关闭顺序、主异常与被抑制异常。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1049",
+    "title": "自动关闭资源 · 流程图",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "异常处理",
+      "自动关闭资源",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-04",
+    "description": "读取成绩文件时解析失败且关闭流也发生异常。把关键步骤画成流程图，每条分支注明触发条件。验收时输出关闭顺序、主异常与被抑制异常。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1050",
+    "title": "自动关闭资源 · 手工跟踪",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "异常处理",
+      "自动关闭资源",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-04",
+    "description": "读取成绩文件时解析失败且关闭流也发生异常。准备三组输入，逐步填表记录状态和输出。验收时输出关闭顺序、主异常与被抑制异常。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1051",
+    "title": "自动关闭资源 · 小型实现",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "异常处理",
+      "自动关闭资源",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-04",
+    "description": "读取成绩文件时解析失败且关闭流也发生异常。写出最小可运行实现，注明输入、输出和一个断言。验收时输出关闭顺序、主异常与被抑制异常。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1052",
+    "title": "自动关闭资源 · 边界测试",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "异常处理",
+      "自动关闭资源",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-04",
+    "description": "读取成绩文件时解析失败且关闭流也发生异常。构造空值、重复和极端规模输入，比较预期与实际结果。验收时输出关闭顺序、主异常与被抑制异常。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1053",
+    "title": "自动关闭资源 · 错误定位",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "异常处理",
+      "自动关闭资源",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-04",
+    "description": "读取成绩文件时解析失败且关闭流也发生异常。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时输出关闭顺序、主异常与被抑制异常。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1054",
+    "title": "自动关闭资源 · 方案比较",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "异常处理",
+      "自动关闭资源",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-04",
+    "description": "读取成绩文件时解析失败且关闭流也发生异常。给出两种可行实现，从正确性、时间和空间成本比较。验收时输出关闭顺序、主异常与被抑制异常。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1055",
+    "title": "自动关闭资源 · 用例评审",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "异常处理",
+      "自动关闭资源",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-04",
+    "description": "读取成绩文件时解析失败且关闭流也发生异常。评审同学的测试清单，补一项最容易遗漏的验证。验收时输出关闭顺序、主异常与被抑制异常。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1056",
+    "title": "自动关闭资源 · 性能观察",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "异常处理",
+      "自动关闭资源",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-04",
+    "description": "读取成绩文件时解析失败且关闭流也发生异常。固定环境，逐步增加样本量，记录耗时及误差来源。验收时输出关闭顺序、主异常与被抑制异常。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1057",
+    "title": "自动关闭资源 · 需求变更",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "异常处理",
+      "自动关闭资源",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-04",
+    "description": "读取成绩文件时解析失败且关闭流也发生异常。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时输出关闭顺序、主异常与被抑制异常。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1058",
+    "title": "自动关闭资源 · 综合实践",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "异常处理",
+      "自动关闭资源",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-04",
+    "description": "读取成绩文件时解析失败且关闭流也发生异常。设计一个可重复的实验，保留输入、日志及结论。验收时输出关闭顺序、主异常与被抑制异常。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1059",
+    "title": "自动关闭资源 · 口头答辩",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "异常处理",
+      "自动关闭资源",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-04",
+    "description": "读取成绩文件时解析失败且关闭流也发生异常。用两分钟向同学解释选择依据，并回答一个反例追问。验收时输出关闭顺序、主异常与被抑制异常。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1060",
+    "title": "自动关闭资源 · 迁移练习",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "异常处理",
+      "自动关闭资源",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-04",
+    "description": "读取成绩文件时解析失败且关闭流也发生异常。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时输出关闭顺序、主异常与被抑制异常。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1061",
+    "title": "共享计数器 · 概念卡",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "并发编程",
+      "共享计数器",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-05",
+    "description": "四个线程分别登记一千次课程浏览。用自己的话解释核心概念，给出一个能观察到的例子。验收时比较期望值 4000 和多轮实际结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1062",
+    "title": "共享计数器 · 条件辨析",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "并发编程",
+      "共享计数器",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-05",
+    "description": "四个线程分别登记一千次课程浏览。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时比较期望值 4000 和多轮实际结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1063",
+    "title": "共享计数器 · 反例推演",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "并发编程",
+      "共享计数器",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-05",
+    "description": "四个线程分别登记一千次课程浏览。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时比较期望值 4000 和多轮实际结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1064",
+    "title": "共享计数器 · 流程图",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "并发编程",
+      "共享计数器",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-05",
+    "description": "四个线程分别登记一千次课程浏览。把关键步骤画成流程图，每条分支注明触发条件。验收时比较期望值 4000 和多轮实际结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1065",
+    "title": "共享计数器 · 手工跟踪",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "并发编程",
+      "共享计数器",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-05",
+    "description": "四个线程分别登记一千次课程浏览。准备三组输入，逐步填表记录状态和输出。验收时比较期望值 4000 和多轮实际结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1066",
+    "title": "共享计数器 · 小型实现",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "并发编程",
+      "共享计数器",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-05",
+    "description": "四个线程分别登记一千次课程浏览。写出最小可运行实现，注明输入、输出和一个断言。验收时比较期望值 4000 和多轮实际结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1067",
+    "title": "共享计数器 · 边界测试",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "并发编程",
+      "共享计数器",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-05",
+    "description": "四个线程分别登记一千次课程浏览。构造空值、重复和极端规模输入，比较预期与实际结果。验收时比较期望值 4000 和多轮实际结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1068",
+    "title": "共享计数器 · 错误定位",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "并发编程",
+      "共享计数器",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-05",
+    "description": "四个线程分别登记一千次课程浏览。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时比较期望值 4000 和多轮实际结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1069",
+    "title": "共享计数器 · 方案比较",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "并发编程",
+      "共享计数器",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-05",
+    "description": "四个线程分别登记一千次课程浏览。给出两种可行实现，从正确性、时间和空间成本比较。验收时比较期望值 4000 和多轮实际结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1070",
+    "title": "共享计数器 · 用例评审",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "并发编程",
+      "共享计数器",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-05",
+    "description": "四个线程分别登记一千次课程浏览。评审同学的测试清单，补一项最容易遗漏的验证。验收时比较期望值 4000 和多轮实际结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1071",
+    "title": "共享计数器 · 性能观察",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "并发编程",
+      "共享计数器",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-05",
+    "description": "四个线程分别登记一千次课程浏览。固定环境，逐步增加样本量，记录耗时及误差来源。验收时比较期望值 4000 和多轮实际结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1072",
+    "title": "共享计数器 · 需求变更",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "并发编程",
+      "共享计数器",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-05",
+    "description": "四个线程分别登记一千次课程浏览。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时比较期望值 4000 和多轮实际结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1073",
+    "title": "共享计数器 · 综合实践",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "并发编程",
+      "共享计数器",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-05",
+    "description": "四个线程分别登记一千次课程浏览。设计一个可重复的实验，保留输入、日志及结论。验收时比较期望值 4000 和多轮实际结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1074",
+    "title": "共享计数器 · 口头答辩",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "并发编程",
+      "共享计数器",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-05",
+    "description": "四个线程分别登记一千次课程浏览。用两分钟向同学解释选择依据，并回答一个反例追问。验收时比较期望值 4000 和多轮实际结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1075",
+    "title": "共享计数器 · 迁移练习",
+    "category": "Java",
+    "tags": [
+      "Java",
+      "并发编程",
+      "共享计数器",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-05",
+    "description": "四个线程分别登记一千次课程浏览。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时比较期望值 4000 和多轮实际结果。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1076",
+    "title": "联合索引的列顺序 · 概念卡",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "联合索引的列顺序",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-06",
+    "description": "行为表按用户编号和发生时间建立联合索引。用自己的话解释核心概念，给出一个能观察到的例子。验收时比较单独按时间与限定用户后按时间查询的计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1077",
+    "title": "联合索引的列顺序 · 条件辨析",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "联合索引的列顺序",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-06",
+    "description": "行为表按用户编号和发生时间建立联合索引。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时比较单独按时间与限定用户后按时间查询的计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1078",
+    "title": "联合索引的列顺序 · 反例推演",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "联合索引的列顺序",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-06",
+    "description": "行为表按用户编号和发生时间建立联合索引。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时比较单独按时间与限定用户后按时间查询的计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1079",
+    "title": "联合索引的列顺序 · 流程图",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "联合索引的列顺序",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-06",
+    "description": "行为表按用户编号和发生时间建立联合索引。把关键步骤画成流程图，每条分支注明触发条件。验收时比较单独按时间与限定用户后按时间查询的计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1080",
+    "title": "联合索引的列顺序 · 手工跟踪",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "联合索引的列顺序",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-06",
+    "description": "行为表按用户编号和发生时间建立联合索引。准备三组输入，逐步填表记录状态和输出。验收时比较单独按时间与限定用户后按时间查询的计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1081",
+    "title": "联合索引的列顺序 · 小型实现",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "联合索引的列顺序",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-06",
+    "description": "行为表按用户编号和发生时间建立联合索引。写出最小可运行实现，注明输入、输出和一个断言。验收时比较单独按时间与限定用户后按时间查询的计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1082",
+    "title": "联合索引的列顺序 · 边界测试",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "联合索引的列顺序",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-06",
+    "description": "行为表按用户编号和发生时间建立联合索引。构造空值、重复和极端规模输入，比较预期与实际结果。验收时比较单独按时间与限定用户后按时间查询的计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1083",
+    "title": "联合索引的列顺序 · 错误定位",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "联合索引的列顺序",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-06",
+    "description": "行为表按用户编号和发生时间建立联合索引。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时比较单独按时间与限定用户后按时间查询的计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1084",
+    "title": "联合索引的列顺序 · 方案比较",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "联合索引的列顺序",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-06",
+    "description": "行为表按用户编号和发生时间建立联合索引。给出两种可行实现，从正确性、时间和空间成本比较。验收时比较单独按时间与限定用户后按时间查询的计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1085",
+    "title": "联合索引的列顺序 · 用例评审",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "联合索引的列顺序",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-06",
+    "description": "行为表按用户编号和发生时间建立联合索引。评审同学的测试清单，补一项最容易遗漏的验证。验收时比较单独按时间与限定用户后按时间查询的计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1086",
+    "title": "联合索引的列顺序 · 性能观察",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "联合索引的列顺序",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-06",
+    "description": "行为表按用户编号和发生时间建立联合索引。固定环境，逐步增加样本量，记录耗时及误差来源。验收时比较单独按时间与限定用户后按时间查询的计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1087",
+    "title": "联合索引的列顺序 · 需求变更",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "联合索引的列顺序",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-06",
+    "description": "行为表按用户编号和发生时间建立联合索引。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时比较单独按时间与限定用户后按时间查询的计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1088",
+    "title": "联合索引的列顺序 · 综合实践",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "联合索引的列顺序",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-06",
+    "description": "行为表按用户编号和发生时间建立联合索引。设计一个可重复的实验，保留输入、日志及结论。验收时比较单独按时间与限定用户后按时间查询的计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1089",
+    "title": "联合索引的列顺序 · 口头答辩",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "联合索引的列顺序",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-06",
+    "description": "行为表按用户编号和发生时间建立联合索引。用两分钟向同学解释选择依据，并回答一个反例追问。验收时比较单独按时间与限定用户后按时间查询的计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1090",
+    "title": "联合索引的列顺序 · 迁移练习",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "联合索引的列顺序",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-06",
+    "description": "行为表按用户编号和发生时间建立联合索引。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时比较单独按时间与限定用户后按时间查询的计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1091",
+    "title": "覆盖索引 · 概念卡",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "覆盖索引",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-07",
+    "description": "收藏页原本只返回资源编号，现在还需要课程简介。用自己的话解释核心概念，给出一个能观察到的例子。验收时记录列清单变化前后的执行计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1092",
+    "title": "覆盖索引 · 条件辨析",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "覆盖索引",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-07",
+    "description": "收藏页原本只返回资源编号，现在还需要课程简介。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时记录列清单变化前后的执行计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1093",
+    "title": "覆盖索引 · 反例推演",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "覆盖索引",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-07",
+    "description": "收藏页原本只返回资源编号，现在还需要课程简介。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时记录列清单变化前后的执行计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1094",
+    "title": "覆盖索引 · 流程图",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "覆盖索引",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-07",
+    "description": "收藏页原本只返回资源编号，现在还需要课程简介。把关键步骤画成流程图，每条分支注明触发条件。验收时记录列清单变化前后的执行计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1095",
+    "title": "覆盖索引 · 手工跟踪",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "覆盖索引",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-07",
+    "description": "收藏页原本只返回资源编号，现在还需要课程简介。准备三组输入，逐步填表记录状态和输出。验收时记录列清单变化前后的执行计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1096",
+    "title": "覆盖索引 · 小型实现",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "覆盖索引",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-07",
+    "description": "收藏页原本只返回资源编号，现在还需要课程简介。写出最小可运行实现，注明输入、输出和一个断言。验收时记录列清单变化前后的执行计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1097",
+    "title": "覆盖索引 · 边界测试",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "覆盖索引",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-07",
+    "description": "收藏页原本只返回资源编号，现在还需要课程简介。构造空值、重复和极端规模输入，比较预期与实际结果。验收时记录列清单变化前后的执行计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1098",
+    "title": "覆盖索引 · 错误定位",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "覆盖索引",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-07",
+    "description": "收藏页原本只返回资源编号，现在还需要课程简介。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时记录列清单变化前后的执行计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1099",
+    "title": "覆盖索引 · 方案比较",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "覆盖索引",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-07",
+    "description": "收藏页原本只返回资源编号，现在还需要课程简介。给出两种可行实现，从正确性、时间和空间成本比较。验收时记录列清单变化前后的执行计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1100",
+    "title": "覆盖索引 · 用例评审",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "覆盖索引",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-07",
+    "description": "收藏页原本只返回资源编号，现在还需要课程简介。评审同学的测试清单，补一项最容易遗漏的验证。验收时记录列清单变化前后的执行计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1101",
+    "title": "覆盖索引 · 性能观察",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "覆盖索引",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-07",
+    "description": "收藏页原本只返回资源编号，现在还需要课程简介。固定环境，逐步增加样本量，记录耗时及误差来源。验收时记录列清单变化前后的执行计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1102",
+    "title": "覆盖索引 · 需求变更",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "覆盖索引",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-07",
+    "description": "收藏页原本只返回资源编号，现在还需要课程简介。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时记录列清单变化前后的执行计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1103",
+    "title": "覆盖索引 · 综合实践",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "覆盖索引",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-07",
+    "description": "收藏页原本只返回资源编号，现在还需要课程简介。设计一个可重复的实验，保留输入、日志及结论。验收时记录列清单变化前后的执行计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1104",
+    "title": "覆盖索引 · 口头答辩",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "覆盖索引",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-07",
+    "description": "收藏页原本只返回资源编号，现在还需要课程简介。用两分钟向同学解释选择依据，并回答一个反例追问。验收时记录列清单变化前后的执行计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1105",
+    "title": "覆盖索引 · 迁移练习",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "索引",
+      "覆盖索引",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-07",
+    "description": "收藏页原本只返回资源编号，现在还需要课程简介。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时记录列清单变化前后的执行计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1106",
+    "title": "事务与回滚 · 概念卡",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "事务与回滚",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-08",
+    "description": "完成任务后需要更新进度并发出提醒。用自己的话解释核心概念，给出一个能观察到的例子。验收时在更新进度前注入异常并检查两处数据。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1107",
+    "title": "事务与回滚 · 条件辨析",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "事务与回滚",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-08",
+    "description": "完成任务后需要更新进度并发出提醒。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时在更新进度前注入异常并检查两处数据。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1108",
+    "title": "事务与回滚 · 反例推演",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "事务与回滚",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-08",
+    "description": "完成任务后需要更新进度并发出提醒。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时在更新进度前注入异常并检查两处数据。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1109",
+    "title": "事务与回滚 · 流程图",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "事务与回滚",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-08",
+    "description": "完成任务后需要更新进度并发出提醒。把关键步骤画成流程图，每条分支注明触发条件。验收时在更新进度前注入异常并检查两处数据。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1110",
+    "title": "事务与回滚 · 手工跟踪",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "事务与回滚",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-08",
+    "description": "完成任务后需要更新进度并发出提醒。准备三组输入，逐步填表记录状态和输出。验收时在更新进度前注入异常并检查两处数据。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1111",
+    "title": "事务与回滚 · 小型实现",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "事务与回滚",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-08",
+    "description": "完成任务后需要更新进度并发出提醒。写出最小可运行实现，注明输入、输出和一个断言。验收时在更新进度前注入异常并检查两处数据。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1112",
+    "title": "事务与回滚 · 边界测试",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "事务与回滚",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-08",
+    "description": "完成任务后需要更新进度并发出提醒。构造空值、重复和极端规模输入，比较预期与实际结果。验收时在更新进度前注入异常并检查两处数据。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1113",
+    "title": "事务与回滚 · 错误定位",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "事务与回滚",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-08",
+    "description": "完成任务后需要更新进度并发出提醒。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时在更新进度前注入异常并检查两处数据。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1114",
+    "title": "事务与回滚 · 方案比较",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "事务与回滚",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-08",
+    "description": "完成任务后需要更新进度并发出提醒。给出两种可行实现，从正确性、时间和空间成本比较。验收时在更新进度前注入异常并检查两处数据。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1115",
+    "title": "事务与回滚 · 用例评审",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "事务与回滚",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-08",
+    "description": "完成任务后需要更新进度并发出提醒。评审同学的测试清单，补一项最容易遗漏的验证。验收时在更新进度前注入异常并检查两处数据。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1116",
+    "title": "事务与回滚 · 性能观察",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "事务与回滚",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-08",
+    "description": "完成任务后需要更新进度并发出提醒。固定环境，逐步增加样本量，记录耗时及误差来源。验收时在更新进度前注入异常并检查两处数据。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1117",
+    "title": "事务与回滚 · 需求变更",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "事务与回滚",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-08",
+    "description": "完成任务后需要更新进度并发出提醒。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时在更新进度前注入异常并检查两处数据。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1118",
+    "title": "事务与回滚 · 综合实践",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "事务与回滚",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-08",
+    "description": "完成任务后需要更新进度并发出提醒。设计一个可重复的实验，保留输入、日志及结论。验收时在更新进度前注入异常并检查两处数据。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1119",
+    "title": "事务与回滚 · 口头答辩",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "事务与回滚",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-08",
+    "description": "完成任务后需要更新进度并发出提醒。用两分钟向同学解释选择依据，并回答一个反例追问。验收时在更新进度前注入异常并检查两处数据。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1120",
+    "title": "事务与回滚 · 迁移练习",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "事务与回滚",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-08",
+    "description": "完成任务后需要更新进度并发出提醒。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时在更新进度前注入异常并检查两处数据。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1121",
+    "title": "并发更新 · 概念卡",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "并发更新",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-09",
+    "description": "两位教师同时编辑同一课程简介。用自己的话解释核心概念，给出一个能观察到的例子。验收时保存两个版本号和每次更新的影响行数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1122",
+    "title": "并发更新 · 条件辨析",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "并发更新",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-09",
+    "description": "两位教师同时编辑同一课程简介。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时保存两个版本号和每次更新的影响行数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1123",
+    "title": "并发更新 · 反例推演",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "并发更新",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-09",
+    "description": "两位教师同时编辑同一课程简介。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时保存两个版本号和每次更新的影响行数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1124",
+    "title": "并发更新 · 流程图",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "并发更新",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-09",
+    "description": "两位教师同时编辑同一课程简介。把关键步骤画成流程图，每条分支注明触发条件。验收时保存两个版本号和每次更新的影响行数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1125",
+    "title": "并发更新 · 手工跟踪",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "并发更新",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-09",
+    "description": "两位教师同时编辑同一课程简介。准备三组输入，逐步填表记录状态和输出。验收时保存两个版本号和每次更新的影响行数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1126",
+    "title": "并发更新 · 小型实现",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "并发更新",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-09",
+    "description": "两位教师同时编辑同一课程简介。写出最小可运行实现，注明输入、输出和一个断言。验收时保存两个版本号和每次更新的影响行数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1127",
+    "title": "并发更新 · 边界测试",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "并发更新",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-09",
+    "description": "两位教师同时编辑同一课程简介。构造空值、重复和极端规模输入，比较预期与实际结果。验收时保存两个版本号和每次更新的影响行数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1128",
+    "title": "并发更新 · 错误定位",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "并发更新",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-09",
+    "description": "两位教师同时编辑同一课程简介。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时保存两个版本号和每次更新的影响行数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1129",
+    "title": "并发更新 · 方案比较",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "并发更新",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-09",
+    "description": "两位教师同时编辑同一课程简介。给出两种可行实现，从正确性、时间和空间成本比较。验收时保存两个版本号和每次更新的影响行数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1130",
+    "title": "并发更新 · 用例评审",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "并发更新",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-09",
+    "description": "两位教师同时编辑同一课程简介。评审同学的测试清单，补一项最容易遗漏的验证。验收时保存两个版本号和每次更新的影响行数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1131",
+    "title": "并发更新 · 性能观察",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "并发更新",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-09",
+    "description": "两位教师同时编辑同一课程简介。固定环境，逐步增加样本量，记录耗时及误差来源。验收时保存两个版本号和每次更新的影响行数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1132",
+    "title": "并发更新 · 需求变更",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "并发更新",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-09",
+    "description": "两位教师同时编辑同一课程简介。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时保存两个版本号和每次更新的影响行数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1133",
+    "title": "并发更新 · 综合实践",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "并发更新",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-09",
+    "description": "两位教师同时编辑同一课程简介。设计一个可重复的实验，保留输入、日志及结论。验收时保存两个版本号和每次更新的影响行数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1134",
+    "title": "并发更新 · 口头答辩",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "并发更新",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-09",
+    "description": "两位教师同时编辑同一课程简介。用两分钟向同学解释选择依据，并回答一个反例追问。验收时保存两个版本号和每次更新的影响行数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1135",
+    "title": "并发更新 · 迁移练习",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "事务",
+      "并发更新",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-09",
+    "description": "两位教师同时编辑同一课程简介。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时保存两个版本号和每次更新的影响行数。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1136",
+    "title": "缓存更新与失效 · 概念卡",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "缓存",
+      "缓存更新与失效",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-10",
+    "description": "教师下架课程后首页仍有缓存列表。用自己的话解释核心概念，给出一个能观察到的例子。验收时检查下架后第一次刷新是否还能访问课程。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1137",
+    "title": "缓存更新与失效 · 条件辨析",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "缓存",
+      "缓存更新与失效",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-10",
+    "description": "教师下架课程后首页仍有缓存列表。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时检查下架后第一次刷新是否还能访问课程。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1138",
+    "title": "缓存更新与失效 · 反例推演",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "缓存",
+      "缓存更新与失效",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-10",
+    "description": "教师下架课程后首页仍有缓存列表。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时检查下架后第一次刷新是否还能访问课程。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1139",
+    "title": "缓存更新与失效 · 流程图",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "缓存",
+      "缓存更新与失效",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-10",
+    "description": "教师下架课程后首页仍有缓存列表。把关键步骤画成流程图，每条分支注明触发条件。验收时检查下架后第一次刷新是否还能访问课程。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1140",
+    "title": "缓存更新与失效 · 手工跟踪",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "缓存",
+      "缓存更新与失效",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-10",
+    "description": "教师下架课程后首页仍有缓存列表。准备三组输入，逐步填表记录状态和输出。验收时检查下架后第一次刷新是否还能访问课程。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1141",
+    "title": "缓存更新与失效 · 小型实现",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "缓存",
+      "缓存更新与失效",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-10",
+    "description": "教师下架课程后首页仍有缓存列表。写出最小可运行实现，注明输入、输出和一个断言。验收时检查下架后第一次刷新是否还能访问课程。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1142",
+    "title": "缓存更新与失效 · 边界测试",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "缓存",
+      "缓存更新与失效",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-10",
+    "description": "教师下架课程后首页仍有缓存列表。构造空值、重复和极端规模输入，比较预期与实际结果。验收时检查下架后第一次刷新是否还能访问课程。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1143",
+    "title": "缓存更新与失效 · 错误定位",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "缓存",
+      "缓存更新与失效",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-10",
+    "description": "教师下架课程后首页仍有缓存列表。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时检查下架后第一次刷新是否还能访问课程。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1144",
+    "title": "缓存更新与失效 · 方案比较",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "缓存",
+      "缓存更新与失效",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-10",
+    "description": "教师下架课程后首页仍有缓存列表。给出两种可行实现，从正确性、时间和空间成本比较。验收时检查下架后第一次刷新是否还能访问课程。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1145",
+    "title": "缓存更新与失效 · 用例评审",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "缓存",
+      "缓存更新与失效",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-10",
+    "description": "教师下架课程后首页仍有缓存列表。评审同学的测试清单，补一项最容易遗漏的验证。验收时检查下架后第一次刷新是否还能访问课程。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1146",
+    "title": "缓存更新与失效 · 性能观察",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "缓存",
+      "缓存更新与失效",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-10",
+    "description": "教师下架课程后首页仍有缓存列表。固定环境，逐步增加样本量，记录耗时及误差来源。验收时检查下架后第一次刷新是否还能访问课程。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1147",
+    "title": "缓存更新与失效 · 需求变更",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "缓存",
+      "缓存更新与失效",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-10",
+    "description": "教师下架课程后首页仍有缓存列表。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时检查下架后第一次刷新是否还能访问课程。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1148",
+    "title": "缓存更新与失效 · 综合实践",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "缓存",
+      "缓存更新与失效",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-10",
+    "description": "教师下架课程后首页仍有缓存列表。设计一个可重复的实验，保留输入、日志及结论。验收时检查下架后第一次刷新是否还能访问课程。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1149",
+    "title": "缓存更新与失效 · 口头答辩",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "缓存",
+      "缓存更新与失效",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-10",
+    "description": "教师下架课程后首页仍有缓存列表。用两分钟向同学解释选择依据，并回答一个反例追问。验收时检查下架后第一次刷新是否还能访问课程。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1150",
+    "title": "缓存更新与失效 · 迁移练习",
+    "category": "数据库",
+    "tags": [
+      "数据库",
+      "缓存",
+      "缓存更新与失效",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-10",
+    "description": "教师下架课程后首页仍有缓存列表。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时检查下架后第一次刷新是否还能访问课程。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1151",
+    "title": "栈与括号匹配 · 概念卡",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "栈与括号匹配",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-11",
+    "description": "编辑器需要检查三种括号的嵌套。用自己的话解释核心概念，给出一个能观察到的例子。验收时给出正确嵌套、交叉闭合和缺少右括号的栈变化。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1152",
+    "title": "栈与括号匹配 · 条件辨析",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "栈与括号匹配",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-11",
+    "description": "编辑器需要检查三种括号的嵌套。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时给出正确嵌套、交叉闭合和缺少右括号的栈变化。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1153",
+    "title": "栈与括号匹配 · 反例推演",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "栈与括号匹配",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-11",
+    "description": "编辑器需要检查三种括号的嵌套。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时给出正确嵌套、交叉闭合和缺少右括号的栈变化。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1154",
+    "title": "栈与括号匹配 · 流程图",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "栈与括号匹配",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-11",
+    "description": "编辑器需要检查三种括号的嵌套。把关键步骤画成流程图，每条分支注明触发条件。验收时给出正确嵌套、交叉闭合和缺少右括号的栈变化。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1155",
+    "title": "栈与括号匹配 · 手工跟踪",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "栈与括号匹配",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-11",
+    "description": "编辑器需要检查三种括号的嵌套。准备三组输入，逐步填表记录状态和输出。验收时给出正确嵌套、交叉闭合和缺少右括号的栈变化。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1156",
+    "title": "栈与括号匹配 · 小型实现",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "栈与括号匹配",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-11",
+    "description": "编辑器需要检查三种括号的嵌套。写出最小可运行实现，注明输入、输出和一个断言。验收时给出正确嵌套、交叉闭合和缺少右括号的栈变化。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1157",
+    "title": "栈与括号匹配 · 边界测试",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "栈与括号匹配",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-11",
+    "description": "编辑器需要检查三种括号的嵌套。构造空值、重复和极端规模输入，比较预期与实际结果。验收时给出正确嵌套、交叉闭合和缺少右括号的栈变化。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1158",
+    "title": "栈与括号匹配 · 错误定位",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "栈与括号匹配",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-11",
+    "description": "编辑器需要检查三种括号的嵌套。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时给出正确嵌套、交叉闭合和缺少右括号的栈变化。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1159",
+    "title": "栈与括号匹配 · 方案比较",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "栈与括号匹配",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-11",
+    "description": "编辑器需要检查三种括号的嵌套。给出两种可行实现，从正确性、时间和空间成本比较。验收时给出正确嵌套、交叉闭合和缺少右括号的栈变化。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1160",
+    "title": "栈与括号匹配 · 用例评审",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "栈与括号匹配",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-11",
+    "description": "编辑器需要检查三种括号的嵌套。评审同学的测试清单，补一项最容易遗漏的验证。验收时给出正确嵌套、交叉闭合和缺少右括号的栈变化。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1161",
+    "title": "栈与括号匹配 · 性能观察",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "栈与括号匹配",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-11",
+    "description": "编辑器需要检查三种括号的嵌套。固定环境，逐步增加样本量，记录耗时及误差来源。验收时给出正确嵌套、交叉闭合和缺少右括号的栈变化。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1162",
+    "title": "栈与括号匹配 · 需求变更",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "栈与括号匹配",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-11",
+    "description": "编辑器需要检查三种括号的嵌套。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时给出正确嵌套、交叉闭合和缺少右括号的栈变化。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1163",
+    "title": "栈与括号匹配 · 综合实践",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "栈与括号匹配",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-11",
+    "description": "编辑器需要检查三种括号的嵌套。设计一个可重复的实验，保留输入、日志及结论。验收时给出正确嵌套、交叉闭合和缺少右括号的栈变化。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1164",
+    "title": "栈与括号匹配 · 口头答辩",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "栈与括号匹配",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-11",
+    "description": "编辑器需要检查三种括号的嵌套。用两分钟向同学解释选择依据，并回答一个反例追问。验收时给出正确嵌套、交叉闭合和缺少右括号的栈变化。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1165",
+    "title": "栈与括号匹配 · 迁移练习",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "栈与括号匹配",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-11",
+    "description": "编辑器需要检查三种括号的嵌套。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时给出正确嵌套、交叉闭合和缺少右括号的栈变化。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1166",
+    "title": "队列与广度优先搜索 · 概念卡",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "队列与广度优先搜索",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-12",
+    "description": "从先修课关系图查找到目标课程的最少跳数。用自己的话解释核心概念，给出一个能观察到的例子。验收时记录每轮队列内容与首次到达距离。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1167",
+    "title": "队列与广度优先搜索 · 条件辨析",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "队列与广度优先搜索",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-12",
+    "description": "从先修课关系图查找到目标课程的最少跳数。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时记录每轮队列内容与首次到达距离。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1168",
+    "title": "队列与广度优先搜索 · 反例推演",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "队列与广度优先搜索",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-12",
+    "description": "从先修课关系图查找到目标课程的最少跳数。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时记录每轮队列内容与首次到达距离。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1169",
+    "title": "队列与广度优先搜索 · 流程图",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "队列与广度优先搜索",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-12",
+    "description": "从先修课关系图查找到目标课程的最少跳数。把关键步骤画成流程图，每条分支注明触发条件。验收时记录每轮队列内容与首次到达距离。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1170",
+    "title": "队列与广度优先搜索 · 手工跟踪",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "队列与广度优先搜索",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-12",
+    "description": "从先修课关系图查找到目标课程的最少跳数。准备三组输入，逐步填表记录状态和输出。验收时记录每轮队列内容与首次到达距离。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1171",
+    "title": "队列与广度优先搜索 · 小型实现",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "队列与广度优先搜索",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-12",
+    "description": "从先修课关系图查找到目标课程的最少跳数。写出最小可运行实现，注明输入、输出和一个断言。验收时记录每轮队列内容与首次到达距离。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1172",
+    "title": "队列与广度优先搜索 · 边界测试",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "队列与广度优先搜索",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-12",
+    "description": "从先修课关系图查找到目标课程的最少跳数。构造空值、重复和极端规模输入，比较预期与实际结果。验收时记录每轮队列内容与首次到达距离。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1173",
+    "title": "队列与广度优先搜索 · 错误定位",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "队列与广度优先搜索",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-12",
+    "description": "从先修课关系图查找到目标课程的最少跳数。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时记录每轮队列内容与首次到达距离。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1174",
+    "title": "队列与广度优先搜索 · 方案比较",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "队列与广度优先搜索",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-12",
+    "description": "从先修课关系图查找到目标课程的最少跳数。给出两种可行实现，从正确性、时间和空间成本比较。验收时记录每轮队列内容与首次到达距离。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1175",
+    "title": "队列与广度优先搜索 · 用例评审",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "队列与广度优先搜索",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-12",
+    "description": "从先修课关系图查找到目标课程的最少跳数。评审同学的测试清单，补一项最容易遗漏的验证。验收时记录每轮队列内容与首次到达距离。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1176",
+    "title": "队列与广度优先搜索 · 性能观察",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "队列与广度优先搜索",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-12",
+    "description": "从先修课关系图查找到目标课程的最少跳数。固定环境，逐步增加样本量，记录耗时及误差来源。验收时记录每轮队列内容与首次到达距离。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1177",
+    "title": "队列与广度优先搜索 · 需求变更",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "队列与广度优先搜索",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-12",
+    "description": "从先修课关系图查找到目标课程的最少跳数。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时记录每轮队列内容与首次到达距离。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1178",
+    "title": "队列与广度优先搜索 · 综合实践",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "队列与广度优先搜索",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-12",
+    "description": "从先修课关系图查找到目标课程的最少跳数。设计一个可重复的实验，保留输入、日志及结论。验收时记录每轮队列内容与首次到达距离。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1179",
+    "title": "队列与广度优先搜索 · 口头答辩",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "队列与广度优先搜索",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-12",
+    "description": "从先修课关系图查找到目标课程的最少跳数。用两分钟向同学解释选择依据，并回答一个反例追问。验收时记录每轮队列内容与首次到达距离。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1180",
+    "title": "队列与广度优先搜索 · 迁移练习",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "线性结构",
+      "队列与广度优先搜索",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-12",
+    "description": "从先修课关系图查找到目标课程的最少跳数。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时记录每轮队列内容与首次到达距离。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1181",
+    "title": "二分查找边界 · 概念卡",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "查找",
+      "二分查找边界",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-13",
+    "description": "有序分数中需要找到首个达到及格线的位置。用自己的话解释核心概念，给出一个能观察到的例子。验收时检查空数组、重复分数和全不及格三种输入。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1182",
+    "title": "二分查找边界 · 条件辨析",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "查找",
+      "二分查找边界",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-13",
+    "description": "有序分数中需要找到首个达到及格线的位置。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时检查空数组、重复分数和全不及格三种输入。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1183",
+    "title": "二分查找边界 · 反例推演",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "查找",
+      "二分查找边界",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-13",
+    "description": "有序分数中需要找到首个达到及格线的位置。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时检查空数组、重复分数和全不及格三种输入。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1184",
+    "title": "二分查找边界 · 流程图",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "查找",
+      "二分查找边界",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-13",
+    "description": "有序分数中需要找到首个达到及格线的位置。把关键步骤画成流程图，每条分支注明触发条件。验收时检查空数组、重复分数和全不及格三种输入。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1185",
+    "title": "二分查找边界 · 手工跟踪",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "查找",
+      "二分查找边界",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-13",
+    "description": "有序分数中需要找到首个达到及格线的位置。准备三组输入，逐步填表记录状态和输出。验收时检查空数组、重复分数和全不及格三种输入。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1186",
+    "title": "二分查找边界 · 小型实现",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "查找",
+      "二分查找边界",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-13",
+    "description": "有序分数中需要找到首个达到及格线的位置。写出最小可运行实现，注明输入、输出和一个断言。验收时检查空数组、重复分数和全不及格三种输入。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1187",
+    "title": "二分查找边界 · 边界测试",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "查找",
+      "二分查找边界",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-13",
+    "description": "有序分数中需要找到首个达到及格线的位置。构造空值、重复和极端规模输入，比较预期与实际结果。验收时检查空数组、重复分数和全不及格三种输入。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1188",
+    "title": "二分查找边界 · 错误定位",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "查找",
+      "二分查找边界",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-13",
+    "description": "有序分数中需要找到首个达到及格线的位置。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时检查空数组、重复分数和全不及格三种输入。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1189",
+    "title": "二分查找边界 · 方案比较",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "查找",
+      "二分查找边界",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-13",
+    "description": "有序分数中需要找到首个达到及格线的位置。给出两种可行实现，从正确性、时间和空间成本比较。验收时检查空数组、重复分数和全不及格三种输入。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1190",
+    "title": "二分查找边界 · 用例评审",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "查找",
+      "二分查找边界",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-13",
+    "description": "有序分数中需要找到首个达到及格线的位置。评审同学的测试清单，补一项最容易遗漏的验证。验收时检查空数组、重复分数和全不及格三种输入。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1191",
+    "title": "二分查找边界 · 性能观察",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "查找",
+      "二分查找边界",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-13",
+    "description": "有序分数中需要找到首个达到及格线的位置。固定环境，逐步增加样本量，记录耗时及误差来源。验收时检查空数组、重复分数和全不及格三种输入。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1192",
+    "title": "二分查找边界 · 需求变更",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "查找",
+      "二分查找边界",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-13",
+    "description": "有序分数中需要找到首个达到及格线的位置。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时检查空数组、重复分数和全不及格三种输入。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1193",
+    "title": "二分查找边界 · 综合实践",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "查找",
+      "二分查找边界",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-13",
+    "description": "有序分数中需要找到首个达到及格线的位置。设计一个可重复的实验，保留输入、日志及结论。验收时检查空数组、重复分数和全不及格三种输入。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1194",
+    "title": "二分查找边界 · 口头答辩",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "查找",
+      "二分查找边界",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-13",
+    "description": "有序分数中需要找到首个达到及格线的位置。用两分钟向同学解释选择依据，并回答一个反例追问。验收时检查空数组、重复分数和全不及格三种输入。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1195",
+    "title": "二分查找边界 · 迁移练习",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "查找",
+      "二分查找边界",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-13",
+    "description": "有序分数中需要找到首个达到及格线的位置。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时检查空数组、重复分数和全不及格三种输入。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1196",
+    "title": "稳定排序 · 概念卡",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "排序",
+      "稳定排序",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-14",
+    "description": "课程先按难度分组，组内保持最近更新在前。用自己的话解释核心概念，给出一个能观察到的例子。验收时用带原始编号的重复键记录核实相对次序。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1197",
+    "title": "稳定排序 · 条件辨析",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "排序",
+      "稳定排序",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-14",
+    "description": "课程先按难度分组，组内保持最近更新在前。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时用带原始编号的重复键记录核实相对次序。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1198",
+    "title": "稳定排序 · 反例推演",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "排序",
+      "稳定排序",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-14",
+    "description": "课程先按难度分组，组内保持最近更新在前。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时用带原始编号的重复键记录核实相对次序。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1199",
+    "title": "稳定排序 · 流程图",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "排序",
+      "稳定排序",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-14",
+    "description": "课程先按难度分组，组内保持最近更新在前。把关键步骤画成流程图，每条分支注明触发条件。验收时用带原始编号的重复键记录核实相对次序。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1200",
+    "title": "稳定排序 · 手工跟踪",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "排序",
+      "稳定排序",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-14",
+    "description": "课程先按难度分组，组内保持最近更新在前。准备三组输入，逐步填表记录状态和输出。验收时用带原始编号的重复键记录核实相对次序。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1201",
+    "title": "稳定排序 · 小型实现",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "排序",
+      "稳定排序",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-14",
+    "description": "课程先按难度分组，组内保持最近更新在前。写出最小可运行实现，注明输入、输出和一个断言。验收时用带原始编号的重复键记录核实相对次序。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1202",
+    "title": "稳定排序 · 边界测试",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "排序",
+      "稳定排序",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-14",
+    "description": "课程先按难度分组，组内保持最近更新在前。构造空值、重复和极端规模输入，比较预期与实际结果。验收时用带原始编号的重复键记录核实相对次序。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1203",
+    "title": "稳定排序 · 错误定位",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "排序",
+      "稳定排序",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-14",
+    "description": "课程先按难度分组，组内保持最近更新在前。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时用带原始编号的重复键记录核实相对次序。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1204",
+    "title": "稳定排序 · 方案比较",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "排序",
+      "稳定排序",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-14",
+    "description": "课程先按难度分组，组内保持最近更新在前。给出两种可行实现，从正确性、时间和空间成本比较。验收时用带原始编号的重复键记录核实相对次序。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1205",
+    "title": "稳定排序 · 用例评审",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "排序",
+      "稳定排序",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-14",
+    "description": "课程先按难度分组，组内保持最近更新在前。评审同学的测试清单，补一项最容易遗漏的验证。验收时用带原始编号的重复键记录核实相对次序。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1206",
+    "title": "稳定排序 · 性能观察",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "排序",
+      "稳定排序",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-14",
+    "description": "课程先按难度分组，组内保持最近更新在前。固定环境，逐步增加样本量，记录耗时及误差来源。验收时用带原始编号的重复键记录核实相对次序。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1207",
+    "title": "稳定排序 · 需求变更",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "排序",
+      "稳定排序",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-14",
+    "description": "课程先按难度分组，组内保持最近更新在前。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时用带原始编号的重复键记录核实相对次序。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1208",
+    "title": "稳定排序 · 综合实践",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "排序",
+      "稳定排序",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-14",
+    "description": "课程先按难度分组，组内保持最近更新在前。设计一个可重复的实验，保留输入、日志及结论。验收时用带原始编号的重复键记录核实相对次序。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1209",
+    "title": "稳定排序 · 口头答辩",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "排序",
+      "稳定排序",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-14",
+    "description": "课程先按难度分组，组内保持最近更新在前。用两分钟向同学解释选择依据，并回答一个反例追问。验收时用带原始编号的重复键记录核实相对次序。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1210",
+    "title": "稳定排序 · 迁移练习",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "排序",
+      "稳定排序",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-14",
+    "description": "课程先按难度分组，组内保持最近更新在前。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时用带原始编号的重复键记录核实相对次序。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1211",
+    "title": "背包问题 · 概念卡",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "动态规划",
+      "背包问题",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-15",
+    "description": "每天有六十分钟，每门微课只能选一次。用自己的话解释核心概念，给出一个能观察到的例子。验收时列出两门课在正序和逆序更新中的状态差异。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1212",
+    "title": "背包问题 · 条件辨析",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "动态规划",
+      "背包问题",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-15",
+    "description": "每天有六十分钟，每门微课只能选一次。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时列出两门课在正序和逆序更新中的状态差异。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1213",
+    "title": "背包问题 · 反例推演",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "动态规划",
+      "背包问题",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-15",
+    "description": "每天有六十分钟，每门微课只能选一次。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时列出两门课在正序和逆序更新中的状态差异。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1214",
+    "title": "背包问题 · 流程图",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "动态规划",
+      "背包问题",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-15",
+    "description": "每天有六十分钟，每门微课只能选一次。把关键步骤画成流程图，每条分支注明触发条件。验收时列出两门课在正序和逆序更新中的状态差异。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1215",
+    "title": "背包问题 · 手工跟踪",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "动态规划",
+      "背包问题",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-15",
+    "description": "每天有六十分钟，每门微课只能选一次。准备三组输入，逐步填表记录状态和输出。验收时列出两门课在正序和逆序更新中的状态差异。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1216",
+    "title": "背包问题 · 小型实现",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "动态规划",
+      "背包问题",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-15",
+    "description": "每天有六十分钟，每门微课只能选一次。写出最小可运行实现，注明输入、输出和一个断言。验收时列出两门课在正序和逆序更新中的状态差异。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1217",
+    "title": "背包问题 · 边界测试",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "动态规划",
+      "背包问题",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-15",
+    "description": "每天有六十分钟，每门微课只能选一次。构造空值、重复和极端规模输入，比较预期与实际结果。验收时列出两门课在正序和逆序更新中的状态差异。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1218",
+    "title": "背包问题 · 错误定位",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "动态规划",
+      "背包问题",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-15",
+    "description": "每天有六十分钟，每门微课只能选一次。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时列出两门课在正序和逆序更新中的状态差异。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1219",
+    "title": "背包问题 · 方案比较",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "动态规划",
+      "背包问题",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-15",
+    "description": "每天有六十分钟，每门微课只能选一次。给出两种可行实现，从正确性、时间和空间成本比较。验收时列出两门课在正序和逆序更新中的状态差异。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1220",
+    "title": "背包问题 · 用例评审",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "动态规划",
+      "背包问题",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-15",
+    "description": "每天有六十分钟，每门微课只能选一次。评审同学的测试清单，补一项最容易遗漏的验证。验收时列出两门课在正序和逆序更新中的状态差异。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1221",
+    "title": "背包问题 · 性能观察",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "动态规划",
+      "背包问题",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-15",
+    "description": "每天有六十分钟，每门微课只能选一次。固定环境，逐步增加样本量，记录耗时及误差来源。验收时列出两门课在正序和逆序更新中的状态差异。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1222",
+    "title": "背包问题 · 需求变更",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "动态规划",
+      "背包问题",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-15",
+    "description": "每天有六十分钟，每门微课只能选一次。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时列出两门课在正序和逆序更新中的状态差异。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1223",
+    "title": "背包问题 · 综合实践",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "动态规划",
+      "背包问题",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-15",
+    "description": "每天有六十分钟，每门微课只能选一次。设计一个可重复的实验，保留输入、日志及结论。验收时列出两门课在正序和逆序更新中的状态差异。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1224",
+    "title": "背包问题 · 口头答辩",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "动态规划",
+      "背包问题",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-15",
+    "description": "每天有六十分钟，每门微课只能选一次。用两分钟向同学解释选择依据，并回答一个反例追问。验收时列出两门课在正序和逆序更新中的状态差异。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1225",
+    "title": "背包问题 · 迁移练习",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "动态规划",
+      "背包问题",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-15",
+    "description": "每天有六十分钟，每门微课只能选一次。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时列出两门课在正序和逆序更新中的状态差异。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1226",
+    "title": "计算属性 · 概念卡",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "计算属性",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-16",
+    "description": "收藏列表按课程时长排序且原始列表保持录入顺序。用自己的话解释核心概念，给出一个能观察到的例子。验收时比较修改筛选条件前后的数组内容。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1227",
+    "title": "计算属性 · 条件辨析",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "计算属性",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-16",
+    "description": "收藏列表按课程时长排序且原始列表保持录入顺序。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时比较修改筛选条件前后的数组内容。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1228",
+    "title": "计算属性 · 反例推演",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "计算属性",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-16",
+    "description": "收藏列表按课程时长排序且原始列表保持录入顺序。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时比较修改筛选条件前后的数组内容。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1229",
+    "title": "计算属性 · 流程图",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "计算属性",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-16",
+    "description": "收藏列表按课程时长排序且原始列表保持录入顺序。把关键步骤画成流程图，每条分支注明触发条件。验收时比较修改筛选条件前后的数组内容。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1230",
+    "title": "计算属性 · 手工跟踪",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "计算属性",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-16",
+    "description": "收藏列表按课程时长排序且原始列表保持录入顺序。准备三组输入，逐步填表记录状态和输出。验收时比较修改筛选条件前后的数组内容。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1231",
+    "title": "计算属性 · 小型实现",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "计算属性",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-16",
+    "description": "收藏列表按课程时长排序且原始列表保持录入顺序。写出最小可运行实现，注明输入、输出和一个断言。验收时比较修改筛选条件前后的数组内容。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1232",
+    "title": "计算属性 · 边界测试",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "计算属性",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-16",
+    "description": "收藏列表按课程时长排序且原始列表保持录入顺序。构造空值、重复和极端规模输入，比较预期与实际结果。验收时比较修改筛选条件前后的数组内容。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1233",
+    "title": "计算属性 · 错误定位",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "计算属性",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-16",
+    "description": "收藏列表按课程时长排序且原始列表保持录入顺序。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时比较修改筛选条件前后的数组内容。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1234",
+    "title": "计算属性 · 方案比较",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "计算属性",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-16",
+    "description": "收藏列表按课程时长排序且原始列表保持录入顺序。给出两种可行实现，从正确性、时间和空间成本比较。验收时比较修改筛选条件前后的数组内容。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1235",
+    "title": "计算属性 · 用例评审",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "计算属性",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-16",
+    "description": "收藏列表按课程时长排序且原始列表保持录入顺序。评审同学的测试清单，补一项最容易遗漏的验证。验收时比较修改筛选条件前后的数组内容。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1236",
+    "title": "计算属性 · 性能观察",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "计算属性",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-16",
+    "description": "收藏列表按课程时长排序且原始列表保持录入顺序。固定环境，逐步增加样本量，记录耗时及误差来源。验收时比较修改筛选条件前后的数组内容。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1237",
+    "title": "计算属性 · 需求变更",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "计算属性",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-16",
+    "description": "收藏列表按课程时长排序且原始列表保持录入顺序。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时比较修改筛选条件前后的数组内容。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1238",
+    "title": "计算属性 · 综合实践",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "计算属性",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-16",
+    "description": "收藏列表按课程时长排序且原始列表保持录入顺序。设计一个可重复的实验，保留输入、日志及结论。验收时比较修改筛选条件前后的数组内容。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1239",
+    "title": "计算属性 · 口头答辩",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "计算属性",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-16",
+    "description": "收藏列表按课程时长排序且原始列表保持录入顺序。用两分钟向同学解释选择依据，并回答一个反例追问。验收时比较修改筛选条件前后的数组内容。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1240",
+    "title": "计算属性 · 迁移练习",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "计算属性",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-16",
+    "description": "收藏列表按课程时长排序且原始列表保持录入顺序。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时比较修改筛选条件前后的数组内容。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1241",
+    "title": "侦听器与异步搜索 · 概念卡",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "侦听器与异步搜索",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-17",
+    "description": "用户快速输入三次课程关键词，第一次请求最后返回。用自己的话解释核心概念，给出一个能观察到的例子。验收时记录发出和返回顺序并检查最终展示。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1242",
+    "title": "侦听器与异步搜索 · 条件辨析",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "侦听器与异步搜索",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-17",
+    "description": "用户快速输入三次课程关键词，第一次请求最后返回。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时记录发出和返回顺序并检查最终展示。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1243",
+    "title": "侦听器与异步搜索 · 反例推演",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "侦听器与异步搜索",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-17",
+    "description": "用户快速输入三次课程关键词，第一次请求最后返回。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时记录发出和返回顺序并检查最终展示。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1244",
+    "title": "侦听器与异步搜索 · 流程图",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "侦听器与异步搜索",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-17",
+    "description": "用户快速输入三次课程关键词，第一次请求最后返回。把关键步骤画成流程图，每条分支注明触发条件。验收时记录发出和返回顺序并检查最终展示。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1245",
+    "title": "侦听器与异步搜索 · 手工跟踪",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "侦听器与异步搜索",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-17",
+    "description": "用户快速输入三次课程关键词，第一次请求最后返回。准备三组输入，逐步填表记录状态和输出。验收时记录发出和返回顺序并检查最终展示。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1246",
+    "title": "侦听器与异步搜索 · 小型实现",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "侦听器与异步搜索",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-17",
+    "description": "用户快速输入三次课程关键词，第一次请求最后返回。写出最小可运行实现，注明输入、输出和一个断言。验收时记录发出和返回顺序并检查最终展示。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1247",
+    "title": "侦听器与异步搜索 · 边界测试",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "侦听器与异步搜索",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-17",
+    "description": "用户快速输入三次课程关键词，第一次请求最后返回。构造空值、重复和极端规模输入，比较预期与实际结果。验收时记录发出和返回顺序并检查最终展示。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1248",
+    "title": "侦听器与异步搜索 · 错误定位",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "侦听器与异步搜索",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-17",
+    "description": "用户快速输入三次课程关键词，第一次请求最后返回。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时记录发出和返回顺序并检查最终展示。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1249",
+    "title": "侦听器与异步搜索 · 方案比较",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "侦听器与异步搜索",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-17",
+    "description": "用户快速输入三次课程关键词，第一次请求最后返回。给出两种可行实现，从正确性、时间和空间成本比较。验收时记录发出和返回顺序并检查最终展示。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1250",
+    "title": "侦听器与异步搜索 · 用例评审",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "侦听器与异步搜索",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-17",
+    "description": "用户快速输入三次课程关键词，第一次请求最后返回。评审同学的测试清单，补一项最容易遗漏的验证。验收时记录发出和返回顺序并检查最终展示。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1251",
+    "title": "侦听器与异步搜索 · 性能观察",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "侦听器与异步搜索",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-17",
+    "description": "用户快速输入三次课程关键词，第一次请求最后返回。固定环境，逐步增加样本量，记录耗时及误差来源。验收时记录发出和返回顺序并检查最终展示。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1252",
+    "title": "侦听器与异步搜索 · 需求变更",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "侦听器与异步搜索",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-17",
+    "description": "用户快速输入三次课程关键词，第一次请求最后返回。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时记录发出和返回顺序并检查最终展示。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1253",
+    "title": "侦听器与异步搜索 · 综合实践",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "侦听器与异步搜索",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-17",
+    "description": "用户快速输入三次课程关键词，第一次请求最后返回。设计一个可重复的实验，保留输入、日志及结论。验收时记录发出和返回顺序并检查最终展示。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1254",
+    "title": "侦听器与异步搜索 · 口头答辩",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "侦听器与异步搜索",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-17",
+    "description": "用户快速输入三次课程关键词，第一次请求最后返回。用两分钟向同学解释选择依据，并回答一个反例追问。验收时记录发出和返回顺序并检查最终展示。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1255",
+    "title": "侦听器与异步搜索 · 迁移练习",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "侦听器与异步搜索",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-17",
+    "description": "用户快速输入三次课程关键词，第一次请求最后返回。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时记录发出和返回顺序并检查最终展示。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1256",
+    "title": "组件通信 · 概念卡",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "组件通信",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-18",
+    "description": "同一课程同时出现在首页和收藏列表。用自己的话解释核心概念，给出一个能观察到的例子。验收时核对两个组件中的收藏标记和编号。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1257",
+    "title": "组件通信 · 条件辨析",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "组件通信",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-18",
+    "description": "同一课程同时出现在首页和收藏列表。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时核对两个组件中的收藏标记和编号。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1258",
+    "title": "组件通信 · 反例推演",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "组件通信",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-18",
+    "description": "同一课程同时出现在首页和收藏列表。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时核对两个组件中的收藏标记和编号。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1259",
+    "title": "组件通信 · 流程图",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "组件通信",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-18",
+    "description": "同一课程同时出现在首页和收藏列表。把关键步骤画成流程图，每条分支注明触发条件。验收时核对两个组件中的收藏标记和编号。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1260",
+    "title": "组件通信 · 手工跟踪",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "组件通信",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-18",
+    "description": "同一课程同时出现在首页和收藏列表。准备三组输入，逐步填表记录状态和输出。验收时核对两个组件中的收藏标记和编号。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1261",
+    "title": "组件通信 · 小型实现",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "组件通信",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-18",
+    "description": "同一课程同时出现在首页和收藏列表。写出最小可运行实现，注明输入、输出和一个断言。验收时核对两个组件中的收藏标记和编号。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1262",
+    "title": "组件通信 · 边界测试",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "组件通信",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-18",
+    "description": "同一课程同时出现在首页和收藏列表。构造空值、重复和极端规模输入，比较预期与实际结果。验收时核对两个组件中的收藏标记和编号。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1263",
+    "title": "组件通信 · 错误定位",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "组件通信",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-18",
+    "description": "同一课程同时出现在首页和收藏列表。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时核对两个组件中的收藏标记和编号。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1264",
+    "title": "组件通信 · 方案比较",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "组件通信",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-18",
+    "description": "同一课程同时出现在首页和收藏列表。给出两种可行实现，从正确性、时间和空间成本比较。验收时核对两个组件中的收藏标记和编号。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1265",
+    "title": "组件通信 · 用例评审",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "组件通信",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-18",
+    "description": "同一课程同时出现在首页和收藏列表。评审同学的测试清单，补一项最容易遗漏的验证。验收时核对两个组件中的收藏标记和编号。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1266",
+    "title": "组件通信 · 性能观察",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "组件通信",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-18",
+    "description": "同一课程同时出现在首页和收藏列表。固定环境，逐步增加样本量，记录耗时及误差来源。验收时核对两个组件中的收藏标记和编号。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1267",
+    "title": "组件通信 · 需求变更",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "组件通信",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-18",
+    "description": "同一课程同时出现在首页和收藏列表。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时核对两个组件中的收藏标记和编号。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1268",
+    "title": "组件通信 · 综合实践",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "组件通信",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-18",
+    "description": "同一课程同时出现在首页和收藏列表。设计一个可重复的实验，保留输入、日志及结论。验收时核对两个组件中的收藏标记和编号。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1269",
+    "title": "组件通信 · 口头答辩",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "组件通信",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-18",
+    "description": "同一课程同时出现在首页和收藏列表。用两分钟向同学解释选择依据，并回答一个反例追问。验收时核对两个组件中的收藏标记和编号。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1270",
+    "title": "组件通信 · 迁移练习",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "Vue",
+      "组件通信",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-18",
+    "description": "同一课程同时出现在首页和收藏列表。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时核对两个组件中的收藏标记和编号。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1271",
+    "title": "请求结果与错误处理 · 概念卡",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "网络",
+      "请求结果与错误处理",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-19",
+    "description": "保存学习计划后连接中断，用户再次点击保存。用自己的话解释核心概念，给出一个能观察到的例子。验收时检查同一请求键是否只产生一份计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1272",
+    "title": "请求结果与错误处理 · 条件辨析",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "网络",
+      "请求结果与错误处理",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-19",
+    "description": "保存学习计划后连接中断，用户再次点击保存。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时检查同一请求键是否只产生一份计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1273",
+    "title": "请求结果与错误处理 · 反例推演",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "网络",
+      "请求结果与错误处理",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-19",
+    "description": "保存学习计划后连接中断，用户再次点击保存。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时检查同一请求键是否只产生一份计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1274",
+    "title": "请求结果与错误处理 · 流程图",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "网络",
+      "请求结果与错误处理",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-19",
+    "description": "保存学习计划后连接中断，用户再次点击保存。把关键步骤画成流程图，每条分支注明触发条件。验收时检查同一请求键是否只产生一份计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1275",
+    "title": "请求结果与错误处理 · 手工跟踪",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "网络",
+      "请求结果与错误处理",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-19",
+    "description": "保存学习计划后连接中断，用户再次点击保存。准备三组输入，逐步填表记录状态和输出。验收时检查同一请求键是否只产生一份计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1276",
+    "title": "请求结果与错误处理 · 小型实现",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "网络",
+      "请求结果与错误处理",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-19",
+    "description": "保存学习计划后连接中断，用户再次点击保存。写出最小可运行实现，注明输入、输出和一个断言。验收时检查同一请求键是否只产生一份计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1277",
+    "title": "请求结果与错误处理 · 边界测试",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "网络",
+      "请求结果与错误处理",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-19",
+    "description": "保存学习计划后连接中断，用户再次点击保存。构造空值、重复和极端规模输入，比较预期与实际结果。验收时检查同一请求键是否只产生一份计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1278",
+    "title": "请求结果与错误处理 · 错误定位",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "网络",
+      "请求结果与错误处理",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-19",
+    "description": "保存学习计划后连接中断，用户再次点击保存。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时检查同一请求键是否只产生一份计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1279",
+    "title": "请求结果与错误处理 · 方案比较",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "网络",
+      "请求结果与错误处理",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-19",
+    "description": "保存学习计划后连接中断，用户再次点击保存。给出两种可行实现，从正确性、时间和空间成本比较。验收时检查同一请求键是否只产生一份计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1280",
+    "title": "请求结果与错误处理 · 用例评审",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "网络",
+      "请求结果与错误处理",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-19",
+    "description": "保存学习计划后连接中断，用户再次点击保存。评审同学的测试清单，补一项最容易遗漏的验证。验收时检查同一请求键是否只产生一份计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1281",
+    "title": "请求结果与错误处理 · 性能观察",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "网络",
+      "请求结果与错误处理",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-19",
+    "description": "保存学习计划后连接中断，用户再次点击保存。固定环境，逐步增加样本量，记录耗时及误差来源。验收时检查同一请求键是否只产生一份计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1282",
+    "title": "请求结果与错误处理 · 需求变更",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "网络",
+      "请求结果与错误处理",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-19",
+    "description": "保存学习计划后连接中断，用户再次点击保存。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时检查同一请求键是否只产生一份计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1283",
+    "title": "请求结果与错误处理 · 综合实践",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "网络",
+      "请求结果与错误处理",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-19",
+    "description": "保存学习计划后连接中断，用户再次点击保存。设计一个可重复的实验，保留输入、日志及结论。验收时检查同一请求键是否只产生一份计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1284",
+    "title": "请求结果与错误处理 · 口头答辩",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "网络",
+      "请求结果与错误处理",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-19",
+    "description": "保存学习计划后连接中断，用户再次点击保存。用两分钟向同学解释选择依据，并回答一个反例追问。验收时检查同一请求键是否只产生一份计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1285",
+    "title": "请求结果与错误处理 · 迁移练习",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "网络",
+      "请求结果与错误处理",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-19",
+    "description": "保存学习计划后连接中断，用户再次点击保存。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时检查同一请求键是否只产生一份计划。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1286",
+    "title": "键盘操作与焦点 · 概念卡",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "可访问性",
+      "键盘操作与焦点",
+      "概念卡"
+    ],
+    "difficulty": 1,
+    "duration": 10,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-20",
+    "description": "用户只用键盘打开并关闭课程详情。用自己的话解释核心概念，给出一个能观察到的例子。验收时记录打开前、弹窗中和关闭后的焦点位置。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1287",
+    "title": "键盘操作与焦点 · 条件辨析",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "可访问性",
+      "键盘操作与焦点",
+      "条件辨析"
+    ],
+    "difficulty": 1,
+    "duration": 15,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-20",
+    "description": "用户只用键盘打开并关闭课程详情。列出结论依赖的两个条件，分别去掉一个，判断结论是否仍然成立。验收时记录打开前、弹窗中和关闭后的焦点位置。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1288",
+    "title": "键盘操作与焦点 · 反例推演",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "可访问性",
+      "键盘操作与焦点",
+      "反例推演"
+    ],
+    "difficulty": 1,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-20",
+    "description": "用户只用键盘打开并关闭课程详情。设计一个使直觉答案失效的最小输入，展示推演步骤。验收时记录打开前、弹窗中和关闭后的焦点位置。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1289",
+    "title": "键盘操作与焦点 · 流程图",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "可访问性",
+      "键盘操作与焦点",
+      "流程图"
+    ],
+    "difficulty": 1,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-20",
+    "description": "用户只用键盘打开并关闭课程详情。把关键步骤画成流程图，每条分支注明触发条件。验收时记录打开前、弹窗中和关闭后的焦点位置。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1290",
+    "title": "键盘操作与焦点 · 手工跟踪",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "可访问性",
+      "键盘操作与焦点",
+      "手工跟踪"
+    ],
+    "difficulty": 1,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-20",
+    "description": "用户只用键盘打开并关闭课程详情。准备三组输入，逐步填表记录状态和输出。验收时记录打开前、弹窗中和关闭后的焦点位置。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1291",
+    "title": "键盘操作与焦点 · 小型实现",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "可访问性",
+      "键盘操作与焦点",
+      "小型实现"
+    ],
+    "difficulty": 2,
+    "duration": 20,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-20",
+    "description": "用户只用键盘打开并关闭课程详情。写出最小可运行实现，注明输入、输出和一个断言。验收时记录打开前、弹窗中和关闭后的焦点位置。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1292",
+    "title": "键盘操作与焦点 · 边界测试",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "可访问性",
+      "键盘操作与焦点",
+      "边界测试"
+    ],
+    "difficulty": 2,
+    "duration": 25,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-20",
+    "description": "用户只用键盘打开并关闭课程详情。构造空值、重复和极端规模输入，比较预期与实际结果。验收时记录打开前、弹窗中和关闭后的焦点位置。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1293",
+    "title": "键盘操作与焦点 · 错误定位",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "可访问性",
+      "键盘操作与焦点",
+      "错误定位"
+    ],
+    "difficulty": 2,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-20",
+    "description": "用户只用键盘打开并关闭课程详情。故意破坏一个关键条件，记录现象、定位过程和修复方式。验收时记录打开前、弹窗中和关闭后的焦点位置。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1294",
+    "title": "键盘操作与焦点 · 方案比较",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "可访问性",
+      "键盘操作与焦点",
+      "方案比较"
+    ],
+    "difficulty": 2,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-20",
+    "description": "用户只用键盘打开并关闭课程详情。给出两种可行实现，从正确性、时间和空间成本比较。验收时记录打开前、弹窗中和关闭后的焦点位置。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1295",
+    "title": "键盘操作与焦点 · 用例评审",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "可访问性",
+      "键盘操作与焦点",
+      "用例评审"
+    ],
+    "difficulty": 2,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-20",
+    "description": "用户只用键盘打开并关闭课程详情。评审同学的测试清单，补一项最容易遗漏的验证。验收时记录打开前、弹窗中和关闭后的焦点位置。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1296",
+    "title": "键盘操作与焦点 · 性能观察",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "可访问性",
+      "键盘操作与焦点",
+      "性能观察"
+    ],
+    "difficulty": 3,
+    "duration": 30,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-20",
+    "description": "用户只用键盘打开并关闭课程详情。固定环境，逐步增加样本量，记录耗时及误差来源。验收时记录打开前、弹窗中和关闭后的焦点位置。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1297",
+    "title": "键盘操作与焦点 · 需求变更",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "可访问性",
+      "键盘操作与焦点",
+      "需求变更"
+    ],
+    "difficulty": 3,
+    "duration": 35,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-20",
+    "description": "用户只用键盘打开并关闭课程详情。把数据规模扩大十倍，写出需调整的步骤与保持不变的约束。验收时记录打开前、弹窗中和关闭后的焦点位置。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1298",
+    "title": "键盘操作与焦点 · 综合实践",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "可访问性",
+      "键盘操作与焦点",
+      "综合实践"
+    ],
+    "difficulty": 3,
+    "duration": 40,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-20",
+    "description": "用户只用键盘打开并关闭课程详情。设计一个可重复的实验，保留输入、日志及结论。验收时记录打开前、弹窗中和关闭后的焦点位置。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1299",
+    "title": "键盘操作与焦点 · 口头答辩",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "可访问性",
+      "键盘操作与焦点",
+      "口头答辩"
+    ],
+    "difficulty": 3,
+    "duration": 45,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-20",
+    "description": "用户只用键盘打开并关闭课程详情。用两分钟向同学解释选择依据，并回答一个反例追问。验收时记录打开前、弹窗中和关闭后的焦点位置。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  },
+  {
+    "id": "1300",
+    "title": "键盘操作与焦点 · 迁移练习",
+    "category": "前端",
+    "tags": [
+      "前端",
+      "可访问性",
+      "键盘操作与焦点",
+      "迁移练习"
+    ],
+    "difficulty": 3,
+    "duration": 50,
+    "resourceType": "EXERCISE",
+    "documentId": "kb-20",
+    "description": "用户只用键盘打开并关闭课程详情。将同一原理迁移至图书借阅场景，解释适用条件和限制。验收时记录打开前、弹窗中和关闭后的焦点位置。",
+    "revision": "1",
+    "source": "ORIGINAL_TEMPLATE"
+  }
+]
