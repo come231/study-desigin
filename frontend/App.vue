@@ -114,6 +114,7 @@ onMounted(()=>{if(offline)demoLogin('student')})
      <span><b>{{r.title}}</b><small>{{['','入门','进阶','挑战'][r.difficulty]}}　·　{{r.duration}} 分钟　·　{{r.category}}</small></span>
     </button>
     <template v-if="role==='student'">
+      <button v-if="page==='学习足迹'&&state.hidden.includes(r.id)" class="link" @click="change('hide',r.id)">恢复推荐</button>
       <button class="icon" :class="{marked:state.favorites.includes(r.id)}" :aria-label="state.favorites.includes(r.id)?'取消收藏':'收藏'" @click="change('favorite',r.id)"><Bookmark :size="19" :fill="state.favorites.includes(r.id)?'currentColor':'none'"/></button>
     </template>
    </article>
@@ -125,6 +126,7 @@ onMounted(()=>{if(offline)demoLogin('student')})
 <dialog v-if="detail" ref="dialog" @cancel="detail=null" @click.self="close"><section class="pad"><div class="row"><small>{{detail.category}}　/　{{detail.tags[1]}}</small><button aria-label="关闭" @click="close"><X/></button></div><h2>{{detail.title}}</h2><p>{{detail.description}}</p>
  <div class="notes"><b>配套笔记</b><p v-for="line in doc(detail.documentId).chunks.slice(0,2)">{{line}}</p></div>
  <div class="actions" v-if="role==='student'">
+ <button class="link" @click="change('hide',detail.id)">{{state.hidden.includes(detail.id)?'恢复推荐':'不感兴趣'}}</button>
  <button class="link" @click="change('favorite',detail.id)">{{state.favorites.includes(detail.id)?'取消收藏':'收藏'}}</button>
 </div></section></dialog>
 </div>
