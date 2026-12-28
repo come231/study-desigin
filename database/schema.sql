@@ -66,3 +66,36 @@ CREATE TABLE IF NOT EXISTS sys_user_role (
     UNIQUE KEY uk_user_role (user_id, role_id),
     KEY idx_role_id (role_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '用户角色关联表';
+
+-- -------------------------------------------------------------
+-- 二、用户画像（2 张）
+-- -------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS user_profile (
+    id                      BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    user_id                 BIGINT       NOT NULL COMMENT '用户 ID',
+    learning_level          VARCHAR(30)  DEFAULT 'BEGINNER' COMMENT '学习水平：BEGINNER/INTERMEDIATE/ADVANCED',
+    learning_goal           VARCHAR(500) DEFAULT NULL COMMENT '学习目标（自然语言）',
+    daily_minutes           INT          NOT NULL DEFAULT 60 COMMENT '每日可投入学习时长（分钟）',
+    interest_vector         JSON         DEFAULT NULL COMMENT '兴趣画像摘要（标签→权重，非高维向量）',
+    preferred_resource_type VARCHAR(100) DEFAULT NULL COMMENT '偏好资源类型，逗号分隔',
+    profile_summary         TEXT         DEFAULT NULL COMMENT '画像文本摘要，用于拼 Prompt',
+    behavior_count          INT          NOT NULL DEFAULT 0 COMMENT '累计行为条数，用于触发画像重算',
+    update_time             DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    profile_revision BIGINT NOT NULL DEFAULT 1,
+    through_event_id BIGINT DEFAULT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_user_id (user_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '用户学习画像表';
+
+CREATE TABLE IF NOT EXISTS user_interest (
+    id              BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    user_id         BIGINT       NOT NULL COMMENT '用户 ID',
+    tag_id          BIGINT       NOT NULL COMMENT '兴趣标签 ID',
+    interest_weight DECIMAL(5,4) NOT NULL DEFAULT 0.5000 COMMENT '兴趣权重 0~1',
+    source          VARCHAR(30)  NOT NULL DEFAULT 'MANUAL' COMMENT '来源：MANUAL 主动选择 / BEHAVIOR 行为分析',
+    update_time     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_user_tag (user_id, tag_id),
+    KEY idx_tag_id (tag_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '用户兴趣标签表';
