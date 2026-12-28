@@ -171,3 +171,37 @@ CREATE TABLE IF NOT EXISTS resource_tag_rel (
     UNIQUE KEY uk_resource_tag (resource_id, tag_id),
     KEY idx_tag_id (tag_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '资源标签关联表';
+
+-- -------------------------------------------------------------
+-- 四、行为数据（2 张）—— 推荐算法的数据基础
+-- -------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS user_behavior (
+    id             BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    user_id        BIGINT       NOT NULL COMMENT '用户 ID',
+    resource_id    BIGINT       NOT NULL COMMENT '资源 ID',
+    behavior_type  VARCHAR(30)  NOT NULL COMMENT 'VIEW/PLAY/CLICK/LIKE/UNLIKE/FAVORITE/UNFAVORITE/RATE/COMPLETE',
+    behavior_value DECIMAL(8,4) NOT NULL DEFAULT 1.0000 COMMENT '行为数值（评分 1~5，其余为时长或 1）',
+    duration       INT          NOT NULL DEFAULT 0 COMMENT '本次学习时长（秒）',
+    source         VARCHAR(20)  NOT NULL DEFAULT 'REAL' COMMENT '数据来源：REAL 真实 / SIMULATED 模拟（实验用）',
+    create_time    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '行为发生时间',
+    event_key VARCHAR(80) DEFAULT NULL,
+    UNIQUE KEY uk_event (user_id,event_key),
+    PRIMARY KEY (id),
+    KEY idx_user_time (user_id, create_time),
+    KEY idx_resource_type_time (resource_id, behavior_type, create_time),
+    KEY idx_type_time (behavior_type, create_time)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '用户行为记录表';
+
+CREATE TABLE IF NOT EXISTS user_feedback (
+    id            BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    user_id       BIGINT       NOT NULL COMMENT '用户 ID',
+    resource_id   BIGINT       NOT NULL COMMENT '资源 ID',
+    feedback_type VARCHAR(30)  NOT NULL DEFAULT 'NOT_INTERESTED' COMMENT '类型：NOT_INTERESTED/DISLIKE/BLOCK',
+    reason        VARCHAR(255) DEFAULT NULL COMMENT '用户填写的原因',
+    expire_time   DATETIME     DEFAULT NULL COMMENT '失效时间，NULL 表示永久',
+    create_time   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_user_resource_type (user_id, resource_id, feedback_type),
+    KEY idx_user_expire (user_id, expire_time)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '用户负反馈表';
