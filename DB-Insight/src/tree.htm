@@ -1,0 +1,26 @@
+<div class="lab tree">
+<div class="labtop"><h3><i-c n="network"/>B+ 树可视化</h3><div class="tools"><button @click="reset" title="重置示例"><i-c n="rotate-ccw"/>重置</button><button title="放大或还原树图" @click="zoom=zoom===1?1.35:1"><i-c :n="zoom===1?'expand':'minimize'"/></button></div></div>
+<form class="bar" @submit.prevent="run()">
+<div class="seg"><button type="button" v-for="(m,i) in ['单值查询','范围查询','插入','删除']" :class="{on:mode===i}" @click="select(i)">{{m}}</button></div>
+<div class="row"><input aria-label="目标键" type="number" v-model.number="a" @input="clear" @change="clear"><template v-if="mode===1">至<input aria-label="结束键" type="number" v-model.number="b" @input="clear"></template><button class="primary" type="submit"><i-c :n="['search','search','plus','trash-2'][mode]"/>{{['查询','查询','插入','删除'][mode]}}</button></div>
+</form>
+<div class="dots scroll">
+<svg class="treepic" role="img" aria-label="B+ 树查询路径，分隔键相等时进入右侧" :viewBox="'0 0 '+g.w+' '+g.h" :style="{width:zoom*100+'%',minWidth:g.w*.83*zoom+'px'}">
+<defs><marker id="arrow" markerWidth="5" markerHeight="6" refX="4" refY="3" orient="auto-start-reverse"><path d="M0 0 L4 3 L0 6" fill="none" stroke="currentColor"/></marker></defs>
+<g v-for="(row,i) in g.rows"><text class="level" x="16" :y="row[0].y+4">{{i===0?'根节点':i===g.rows.length-1?'叶子节点':'内部节点'}}</text></g>
+<path v-for="[p,c] in g.edges" :d="path(p,c)" :class="{edge:true,trace:active.includes(p.id)&&active.includes(c.id)}"/>
+<path v-for="[p,c] in g.links" :d="'M'+(p.x+p.w/2+6)+' '+p.y+' H'+(c.x-c.w/2-6)" class="chain" marker-start="url(#arrow)" marker-end="url(#arrow)" :class="{trace:mode===1&&active.includes(c.id)&&active.includes(p.id)}"/>
+<g v-for="n in g.nodes" :transform="'translate('+(n.x-n.w/2)+','+(n.y-17)+')'" :class="{node:true,sel:active.includes(n.id)||n.id===s?.focus}">
+<rect :width="n.w" height="34" rx="6"/>
+<g v-for="(k,j) in n.keys" :transform="'translate('+j*32+',0)'" :class="{hit:n.leaf&&hit.includes(k)}">
+<path v-if="j" d="M0 0 V34"/><rect v-if="n.leaf&&hit.includes(k)" width="32" height="34" rx="5"/>
+<text x="16" y="22" text-anchor="middle">{{k}}</text>
+</g></g>
+</svg>
+</div>
+<div class="status" aria-live="polite"><i-c :n="err?'triangle-alert':hit.length&&pos===steps.length-1?'circle-check':'info'"/>{{err||s?.t||'设置参数后执行操作，查看每一步的变化。'}}</div>
+<div class="bar player"><button title="上一步" :disabled="!pos" @click="jump(pos-1)"><i-c n="step-back"/></button><button title="播放或暂停" class="primary round" @click="toggle"><i-c :n="playing?'pause':'play'"/></button><button title="下一步" :disabled="pos>=steps.length-1" @click="jump(pos+1)"><i-c n="step-forward"/></button>
+<input aria-label="演示步骤" type="range" min="0" :max="steps.length-1||1" :value="pos" :disabled="steps.length<2" @input="jump(+$event.target.value)">
+<span>{{steps.length?pos+1:0}} / {{steps.length}}</span><select aria-label="播放速度" v-model.number="speed"><option v-for="i in [.5,1,1.5,2,4]" :value="i">{{i}}×</option></select></div>
+<details><summary>批量插入对比与模拟规则</summary><div class="inset"><div class="row"><button class="outline" @click="batch(false)">顺序写入 24 项</button><button class="outline" @click="batch(true)">乱序写入 24 项</button></div><p v-if="stats.length">顺序 {{stats[0]}}，乱序 {{stats[1]}}。点击播放回看各次写入。</p>批量操作从空树开始，乱序固定种子。蓝框为访问路径，绿色为命中。每页最多 3 个键，内部页最多 4 个孩子，等分溢出页，删除时即时借位或合并。操作提交后可回放，拖动不会撤销。页数统计查找和借位时访问的不同旧页，不含新建页与写回。真实 InnoDB 有方向性分裂、删除标记和后台清理，不能由此预测实际分裂次数。</div></details>
+</div>
