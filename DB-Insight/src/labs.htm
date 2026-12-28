@@ -1,0 +1,70 @@
+<div class="lab other">
+<div class="labtop"><h3><i-c n="flask-conical"/>{{({capacity:'容量估算器',flow:'执行路径',evolution:'结构演进',lookup:'两棵树的接力',compound:'联合索引实验',icp:'下推前后对照',plan:'执行计划实验室',systems:'读写架构对照',incidents:'故障诊断室',architecture:'系统演进沙盘',timeline:'并发时间线'})[kind]}}</h3><small>教学模拟</small></div>
+<div class="inset">
+<template v-if="kind==='capacity'">
+<div class="grid3"><label>页大小 (KiB)<select v-model.number="pageSize"><option v-for="n in [4,8,16,32,64]">{{n}}</option></select></label>
+<label>主键 (B)<input type="number" min="1" v-model.number="keySize"></label>
+<label>指针 (B)<input type="number" min="1" v-model.number="pointer"></label>
+<label>完整记录 (B)<input type="number" min="1" v-model.number="record"></label>
+<label>填充率 {{fill}}%<input type="range" min="20" max="100" v-model.number="fill"></label>
+<label>记录总数<input type="number" min="1" v-model.number="rows"></label></div>
+<template v-if="cap"><div class="metric"><span>目录扇出<b>{{cap.f}}</b></span><span>每叶行数<b>{{cap.l}}</b></span><span>树高<b>{{cap.pages.length}} 层</b></span></div>
+<div class="pyramid"><div v-for="(p,t) in cap.pages.slice().reverse()" :style="{width:Math.max(35,(t+1)*100/cap.pages.length)+'%'}">{{t+1}} 层 · {{p.toLocaleString()}} 页</div></div>三层理论容量约 {{cap.max}} 行。页内记录已含主键，利用率吸收额外开销。</template>
+<p v-else>请输入正整数。记录长度须包含主键，每页至少容纳一行或两个目录项，总行数上限为一万亿。</p></template>
+<template v-if="['flow','systems','architecture','evolution'].includes(kind)">
+<template v-if="kind==='systems'"><div class="row wrap"><button v-for="(db,d) in systems" :class="i===d?'primary':'outline'" @click="pick(d)">{{db[0]}}</button></div>
+<h3>{{systems[i][1]}}</h3><p>{{systems[i][2]}}</p>
+<div class="seg"><button v-for="(t,d) in ['读取路径','写入路径']" :class="{on:d===mode}" @click="selectMode(d)">{{t}}</button></div></template>
+<template v-if="kind==='evolution'"><label>同一组键中查找 45<select :value="i" @change="pick(+$event.target.value)"><option v-for="(x,t) in structures" :value="t">{{t+1}}. {{x[0]}}</option></select></label><p>数据为 5、10、15、20、25、30、40、45。以下展示一种可能的路径，框数不代表 I/O。</p></template>
+<template v-if="kind==='architecture'"><div class="row wrap"><button v-for="(s,t) in stages" @click="pick(t)" :class="i===t?'primary':'outline'">{{t+1}} {{s[0]}}</button></div><h3>{{stages[i][1]}}</h3></template>
+<code-box v-if="kind==='flow'" :src="part==='sql'?'SELECT id, name, age FROM `user` WHERE age=20;':&quot;UPDATE `user` SET name='周' WHERE id=10;&quot;"/>
+<div class="diagram dots"><template v-for="(node,t) in flow"><i-c v-if="t" n="arrow-right"/><button :class="{current:t===step,passed:t<step}" @click="reset();step=t">{{node[0]}}</button></template></div>
+<div class="row wrap"><button class="primary" @click="play"><i-c :n="drive?'pause':'play'"/>{{drive?'暂停':'播放'}}</button><button class="outline" @click="reset">重置</button><span class="note">{{step+1}} / {{flow.length}}</span></div>
+<p :key="step" class="hint">{{flow[step][1]}}</p>
+<template v-if="kind==='systems'"><label>与 {{systems[i][0]}} 对照<select v-model.number="j"><option v-for="(db,d) in systems" :value="d" :disabled="i===d">{{db[0]}}</option></select></label>
+<div class="compare"><b>对比项</b><b>{{systems[i][0]}}</b><b>{{systems[j][0]}}</b>
+<template v-for="(field,t) in ['存储','读路径','写路径','事务与高可用','业务取舍','线上排查']"><strong>{{field}}</strong><span v-for="d in [i,j]">{{systems[d][t+2].replaceAll('|',' → ')}}</span></template></div>
+<source-list :ids="[...systems[i][8],...systems[j][8]]"/></template>
+<template v-if="kind==='evolution'"><p>查找 {{structures[i][2]}}，插删 {{structures[i][3]}}。{{structures[i][4]}}</p><button class="outline" @click="pick((i+1)%structures.length)">切换到{{structures[(i+1)%structures.length][0]}}<i-c n="arrow-right"/></button></template>
+<template v-if="kind==='architecture'"><p>{{stages[i][4]}}</p><div class="grid3"><label>峰值 {{traffic}} 次/秒<input type="range" min="100" max="50000" step="100" v-model.number="traffic"></label><label>读比例 {{read}}%<input type="range" v-model.number="read"></label><label>读命中 {{hit}}%<input type="range" v-model.number="hit"></label></div>
+<label><input type="checkbox" v-model="consistency"> 所有读都要求主库最新值</label>
+<div class="hint">按一次请求访问一次估算，主库每秒约承接 {{consistency?Math.round(traffic*read/100):costs}} 次读、{{Math.round(traffic*(100-read)/100)}} 次写。{{consistency?'这里选择绕开异步缓存与只读副本。':read<50?'写占主要比例，先看日志刷盘和锁争用。':hit<30?'缓存复用较少，先验证访问路径。':'可对照测试缓存与只读副本，预留失效回源容量。'}} 不按请求数直接判定拆库。</div></template>
+</template>
+<template v-if="kind==='lookup'">
+<div class="seg"><button :class="{on:!cover}" @click="cover=false;reset()">取邮箱 · 回表</button><button :class="{on:cover}" @click="cover=true;reset()">取城市 · 覆盖</button></div>
+<code-box :src="'SELECT id, '+(cover?'city':'email')+&quot; FROM `user` WHERE name='林' AND age=20;&quot;"/>
+<div class="dots scroll"><svg viewBox="0 0 610 224" style="min-width:485px;width:100%" class="dual" role="img" aria-label="二级树按姓名定位 id=10，再根据查询列决定是否到聚簇树取邮箱">
+<g v-for="side in [0,1]" :transform="'translate('+(side*322)+',0)'" :opacity="side&&cover?.38:1">
+<text x="144" y="25">{{side?'聚簇索引 · id':'二级索引 · 姓名与年龄'}}</text>
+<path d="M144 82 V106 H74 V136 M144 106 H218 V136"/>
+<path v-if="step>=(side?3:1)&&(!side||!cover)" d="M144 82 V106 H74 V136" :class="side?'back':'trace'"/>
+<g :class="{sel:side?step>=2&&!cover:true}"><rect x="85" y="48" width="118" height="34" rx="6"/><text x="144" y="70">{{side?'id ≥ 20':'林 · 23'}}</text></g>
+<g :class="{sel:step>=(side?3:1)&&(!side||!cover)}"><rect x="9" y="136" width="130" height="58" rx="7"/><text x="74" y="159">{{side?'id = 10':'林 · 20 · 北京'}}</text><text x="74" y="180">{{side?'邮箱 b@y':'id = 10'}}</text></g>
+<rect x="159" y="136" width="118" height="58" rx="7"/><text x="218" y="168">{{side?'20 · 25 · …':'林 · 23 …'}}</text></g>
+<path v-if="!cover&&step>=2" class="back" d="M74 194 V210 H304 V66 H405 l-7 -5 m7 5 l-7 5"/></svg></div>
+<div class="row wrap"><button class="primary" @click="step=(step+1)%(cover?3:5)">{{step===(cover?2:4)?'重播':'下一步'}}<i-c n="arrow-right"/></button><span>{{(cover?['二级目录定位','读到北京与 id=10','列已齐全，直接返回北京']:['二级目录定位','取得 id=10，缺少邮箱','带着 10 回到聚簇目录','找到邮箱 b@y','将 id 和邮箱返回'])[step]}}</span></div>
+<div class="metric"><span>模型访问页<b>{{Math.min(step+1,cover?2:4)}}</b></span><span>回表次数<b>{{!cover&&step>=2?1:0}}</b></span><span>物理读<b>取决于缓存</b></span></div>只画两层和部分记录，假设无需额外版本检查。</template>
+<template v-if="kind==='icp'">
+<div class="row wrap"><div class="seg"><button :class="{on:icp}" @click="icp=true">开启 ICP</button><button :class="{on:!icp}" @click="icp=false">关闭 ICP</button></div><span>姓名为林，年龄大于 18</span></div>
+<code-box src="SELECT email FROM `user` WHERE name='林' AND age>18 AND city='北京' AND email LIKE '%@y';"/>
+<div class="metric"><span>扫描索引<b>6</b></span><span>回表<b>{{icp?3:6}}</b></span><span>引擎过滤<b>{{icp?3:0}}</b></span><span>返回<b>2</b></span></div>
+<div class="diagram dots">二级叶页 6 <i-c n="arrow-right"/><b class="orange">取整行 {{icp?3:6}}</b><i-c n="arrow-right"/>Server 过滤 {{icp?1:4}} <i-c n="arrow-right"/>返回 2</div>
+<table><thead><tr><th>id</th><th>年龄</th><th>城市</th><th>取到邮箱</th><th>处理结果</th></tr></thead><tbody><tr v-for="r in records"><td v-for="v in r.slice(0,3)">{{v}}</td><td>{{r[1]<=18||icp&&r[2]!=='北京'?'—':r[3]}}</td><td :class="rowStatus(r)==='返回'?'green':rowStatus(r)==='引擎过滤'?'purple':''">{{rowStatus(r)}}</td></tr></tbody></table><p>固定走二级范围。只统计区间内候选，忽略边界探测、并发与可见性额外检查。下推前后都返回 b@y 和 f@y。</p></template>
+<template v-if="kind==='plan'||kind==='compound'">
+<label>选择 WHERE 条件<select v-model.number="k"><option v-for="(c,t) in combos" :value="t">{{c[0]}}</option></select></label>
+<div class="row wrap"><label><input type="checkbox" v-model="sec">联合索引</label><label><input type="checkbox" v-model="cover">取城市，取消取邮箱</label><label><input type="checkbox" v-model="hot">高命中比例</label><label><input type="checkbox" v-model="icp">允许 ICP</label></div>
+<code-box :src="plan.sql"/>
+<div class="diagram dots"><button disabled v-for="(field,t) in ['name','age','city']" :class="{current:plan.values.type!=='ALL'&&t<combos[k][4]}">{{field}}</button><i-c n="arrow-right"/>{{plan.scope}}</div>
+<p>{{plan.note}}</p><div class="fieldgrid"><button v-for="(v,key) in plan.values" :class="{current:chosen===key}" @click="chosen=key"><small>{{key}}</small>{{v}}</button></div><p class="hint"><b>{{chosen}}</b>　{{fields[chosen]}}</p>
+<small>假设 10 万行，蓝色键列仅表示范围定位。此处为规则生成的教学示例，未执行 SQL，非优化器预测。选择字段查看含义。</small>
+</template>
+<details v-if="['plan','compound','icp','lookup'].includes(kind)"><summary>查看可复现的 8 行样表</summary><code-box :src="schema"/></details>
+<template v-if="kind==='timeline'"><div class="seg"><button v-for="(t,d) in part==='locks'?['相反顺序','统一顺序']:['RR 可重复读','RC 读已提交']" :class="{on:mode===d}" @click="selectMode(d)">{{t}}</button></div>
+<table><thead><tr><th>事务 A</th><th>事务 B</th><th>此刻</th></tr></thead><tbody><tr v-for="row in lines.slice(0,step+1)"><td v-for="c in row">{{c}}</td></tr></tbody></table>
+<button class="primary" @click="step=(step+1)%lines.length">{{step===lines.length-1?'重新推演':'下一步'}}</button></template>
+<template v-if="kind==='incidents'"><label>选择现场<select :value="i" @change="pick(+$event.target.value)"><option v-for="(c,t) in cases" :value="t">{{t+1}}. {{c[0]}}</option></select></label>
+<h3>{{event[1]}}</h3><p>哪条解释更值得先验证？</p><button v-for="(a,d) in event.slice(2,4)" class="answer" :class="{current:ans===d}" @click="ans=d;shown=1">{{d?'B':'A'}}　{{a}}</button>
+<template v-if="ans>=0"><p class="hint">{{ans===event[4]?'这个方向与证据相符。':'再看证据，更值得验证的是'+(event[4]?' B。':' A。')}}</p>
+<div v-for="(s,t) in event.slice(5,5+shown)"><b>{{['证据与根因','临时止损','长期改进','验证与复盘'][t]}}</b><p>{{s}}</p></div>
+<button class="primary" @click="shown===4?pick((i+1)%cases.length):shown++">{{['','查看止损方案','查看长期改进','查看验证方法','下一个案例'][shown]}}<i-c n="arrow-right"/></button></template></template>
+</div></div>
