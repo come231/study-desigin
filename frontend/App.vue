@@ -6,7 +6,7 @@ import catalog from '../data/resources.json'
 import docs from '../data/knowledge.json'
 const offline=location.protocol==='file:'||new URLSearchParams(location.search).has('demo')
 const users={student:'学习者',teacher:'教师',admin:'管理员'}
-const sections={student:[['资源库',LibraryBig],['我的收藏',Bookmark],['学习足迹',ChartNoAxesColumn]],teacher:[['教学资源',LibraryBig]],admin:[['资源库',LibraryBig]]}
+const sections={student:[['资源库',LibraryBig],['我的收藏',Bookmark],['学习足迹',ChartNoAxesColumn]],teacher:[['教学资源',LibraryBig],['知识库',FileText]],admin:[['资源库',LibraryBig]]}
 const cats=['全部','Java','数据库','算法','前端']
 const icons={'Java':Braces,'数据库':Database,'算法':Network,'前端':CodeXml}
 const role=ref('student'),page=ref('今日学习'),nav=computed(()=>sections[role.value]),name=ref('student'),pwd=ref(''),token=ref(''),ready=ref(false),busy=ref(false)
@@ -123,6 +123,7 @@ onMounted(()=>{if(offline)demoLogin('student')})
    <div class="empty" v-if="!list.length">暂时没有匹配的练习。<button class="link" @click="go(role==='student'?'资源库':'教学资源')">查看全部</button></div>
   </div><button v-if="limit<list.length" class="more" @click="limit+=12">加载更多练习</button>
  </section>
+ <section v-if="page==='知识库'" class="panel"><article v-for="d of docs"><button class="res" @click="reading=d"><FileText :size="20"/>{{d.title}}</button><small>{{d.chunks.length}} 个片段</small></article></section>
  </div>
 </main>
 <dialog v-if="detail" ref="dialog" @cancel="detail=null" @click.self="close"><section class="pad"><div class="row"><small>{{detail.category}}　/　{{detail.tags[1]}}</small><button aria-label="关闭" @click="close"><X/></button></div><h2>{{detail.title}}</h2><p>{{detail.description}}</p>
@@ -130,6 +131,7 @@ onMounted(()=>{if(offline)demoLogin('student')})
  <div class="actions" v-if="role==='student'">
  <button class="link" @click="change('hide',detail.id)">{{state.hidden.includes(detail.id)?'恢复推荐':'不感兴趣'}}</button>
  <button class="link" @click="change('favorite',detail.id)">{{state.favorites.includes(detail.id)?'取消收藏':'收藏'}}</button>
+ <div v-if="reading" class="overlay" @click.self="reading=null" @keydown.esc="reading=null"><section class="panel pad"><div class="row"><h2>{{reading.title}}</h2><button aria-label="关闭原文" @click="reading=null"><X/></button></div><p v-for="(v,i) of reading.chunks"><b>{{['原理','常见疑问','实践'][i]}}</b><br>{{v}}</p></section></div>
 </div></section></dialog>
 </div>
 </template>
