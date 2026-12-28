@@ -7,7 +7,7 @@ import docs from '../data/knowledge.json'
 import results from '../reports/metrics.json'
 const offline=location.protocol==='file:'||new URLSearchParams(location.search).has('demo')
 const users={student:'学习者',teacher:'教师',admin:'管理员'}
-const sections={student:[['今日学习',Compass],['资源库',LibraryBig],['学习助手',MessagesSquare],['学习计划',CalendarDays],['我的收藏',Bookmark],['学习足迹',ChartNoAxesColumn],['学习画像',GraduationCap]],teacher:[['教学资源',LibraryBig],['知识库',FileText]],admin:[['算法评测',ChartNoAxesColumn]]}
+const sections={student:[['今日学习',Compass],['资源库',LibraryBig],['学习助手',MessagesSquare],['学习计划',CalendarDays],['我的收藏',Bookmark],['学习足迹',ChartNoAxesColumn],['学习画像',GraduationCap]],teacher:[['教学资源',LibraryBig],['知识库',FileText]],admin:[['算法评测',ChartNoAxesColumn],['推荐配置',SlidersHorizontal]]}
 const cats=['全部','Java','数据库','算法','前端']
 const icons={'Java':Braces,'数据库':Database,'算法':Network,'前端':CodeXml}
 const role=ref('student'),page=ref('今日学习'),nav=computed(()=>sections[role.value]),name=ref('student'),pwd=ref(''),token=ref(''),ready=ref(false),busy=ref(false)
@@ -28,6 +28,7 @@ const find=id=>catalog.find(x=>x.id===String(id)),doc=id=>docs.find(x=>x.id===id
 const featured=computed(()=>tasks.value.find(x=>!state.value.done.includes(x.id)&&!state.value.hidden.includes(x.id))||list.value[0])
 const tasks=computed(()=>state.value.tasks.map(find).filter(t=>t&&!state.value.unpublished.includes(t.id)))
 const progress=computed(()=>tasks.value.length?Math.round(100*state.value.done.filter(id=>state.value.tasks.includes(id)).length/tasks.value.length):0)
+const pct=computed(()=>weights.value.reduce((a,b)=>a+Number(b),0))
 let timer
 function toast(s){notice.value=s;clearTimeout(timer);timer=setTimeout(()=>notice.value='',3200)}
 async function api(path,data,method){
@@ -123,6 +124,13 @@ async function ask(){
  source.value=doc(answer.value.documentId)
  }catch(e){toast(e.message)}finally{pending.value=false}
 }
+async function configure(){
+ if(pct.value!==100)return toast('三项权重合计须为 100%')
+ try{
+ if(!offline)await api('/admin/weights',{weights:weights.value},'PUT')
+ state.value.weights=[...weights.value];save();toast('已保存推荐权重')
+ }catch(e){toast(e.message)}
+}
 async function plan(){
  if(!goal.value.trim()||minutes.value<10)return toast('请填写目标和至少 10 分钟的预算')
  const choices=visible.value.filter(r=>r.duration<=minutes.value&&!state.value.hidden.includes(r.id))
@@ -199,6 +207,7 @@ onMounted(()=>{if(offline)demoLogin('student')})
  <button class="sample" v-for="x of suggestions" @click="question=x;ask()">{{x}}</button>
  <div class="answer" v-if="answer"><small>{{answer.mode}}</small><p>{{answer.answer}}</p><button v-if="source" class="link" @click="reading=source">查看原文 · {{source.title}}<ChevronRight :size="16"/></button></div></div></template>
  <section v-if="page==='知识库'" class="panel"><article v-for="d of docs"><button class="res" @click="reading=d"><FileText :size="20"/>{{d.title}}</button><small>{{d.chunks.length}} 个片段</small></article></section>
+ <template v-if="page==='推荐配置'"><div class="panel pad"><h2>推荐权重</h2><p>合计为 100% 时可保存。离线原型只预览配置，联机模式在下次推荐时生效。</p><label class="slider" v-for="(v,i) of weights">{{['协同过滤','标签内容','语义相似度'][i]}}<input type="range" min="0" max="100" v-model.number="weights[i]">{{v}}%</label><div class="row"><b>合计 {{pct}}%</b><button class="primary" :disabled="pct!==100" @click="configure">保存配置</button></div></div></template>
  <template v-if="page==='算法评测'"><div class="panel pad report"><h2>离线推荐对比</h2><p>模拟数据 · {{results.users}} 名可评测用户 · K = 10 · {{results.encoder}}。权重调整不会改写这份实验快照。</p>
  <table><thead><tr><th>算法</th><th>P@10</th><th>R@10</th><th>F1</th><th>NDCG</th><th>覆盖率</th></tr></thead><tbody><tr v-for="r in results.rows"><td>{{r.name}}</td><td v-for="k in ['precision','recall','f1','ndcg','coverage']">{{(100*r[k]).toFixed(2)}}%</td></tr></tbody></table><p>仅用于开发验证，不能推断真实学习效果。</p></div></template>
 </main>
