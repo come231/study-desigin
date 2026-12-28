@@ -91,8 +91,31 @@ class Workspace {
                     if(!was)db.update("insert into user_feedback(user_id,resource_id,expire_time) values(?,?,?)",uid,rid,Timestamp.from(Instant.now().plus(Duration.ofDays(30))));
                     else action="UNHIDE";
                 }
+                case "task","finish" -> {
+                    if(a.op().equals("finish")&&taskIds(uid,true).contains(a.id()))return;
+                    updateTask(uid,rid,a.op().equals("finish"));
+                    if(a.op().equals("finish"))action="COMPLETE";
+                }
                 default -> throw bad();
             }
         db.update("insert into user_behavior(user_id,resource_id,behavior_type,event_key) values(?,?,?,?)",uid,rid,action,a.key());
+    }
+    private void updateTask(long uid,long rid,boolean finish){
+        var plans=ids("select id from learning_plan where user_id=? and generation_key='workspace'",uid);
+        if(plans.isEmpty()){
+            if(finish)throw bad();
+            db.update("insert into learning_plan(user_id,plan_name,start_date,end_date,generation_key) values(?,?,?,?,'workspace')",
+                uid,"我的学习计划",LocalDate.now(),LocalDate.now().plusDays(299));
+        }
+        long pid=db.queryForObject("select id from learning_plan where user_id=? and generation_key='workspace'",Long.class,uid);
+        if(finish){
+            if(db.update("update learning_plan_item set status=2,finish_time=current_timestamp where plan_id=? and resource_id=? and status<>2",pid,rid)!=1)throw bad();
+        }else if(db.update("delete from learning_plan_item where plan_id=? and resource_id=?",pid,rid)==0){
+            var item=catalog.items.get(Long.toString(rid));
+            db.update("insert into learning_plan_item(plan_id,item_name,resource_id,plan_date,expected_minutes) values(?,?,?,?,?)",
+                pid,item.get("title").asText(),rid,LocalDate.now().plusDays(taskIds(uid,false).size()),item.get("duration").asInt());
+        }
+        int total=taskIds(uid,false).size(),done=taskIds(uid,true).size();
+        db.update("update learning_plan set total_items=?,done_items=?,progress=? where id=?",total,done,total==0?0:100d*done/total,pid);
     }
 }
