@@ -42,4 +42,8 @@ public class StudyApi {
     @PostMapping("/auth/logout") Object logout(@RequestHeader(value="Authorization",defaultValue="") String key){
         auth.logout(key);return ok(true);
     }
+    @PutMapping("/user/profile") Object profile(@RequestHeader(value="Authorization",defaultValue="") String key,@RequestBody Workspace.Profile p){
+        var uid=auth.require(key,"STUDENT").id();
+        w.profile(uid,p);return ok(w.profile(uid));
+    }
 }
