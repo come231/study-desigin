@@ -473,3 +473,27 @@ CREATE TABLE IF NOT EXISTS async_task (
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     UNIQUE KEY uk_request(actor_id,operation,request_key), KEY idx_pending(status,updated_at)
 ) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS data_snapshot (
+    snapshot_id VARCHAR(64) PRIMARY KEY, purpose VARCHAR(16) NOT NULL, source VARCHAR(16) NOT NULL,
+    cutoff_at DATETIME NOT NULL, manifest JSON NOT NULL, digest CHAR(64) NOT NULL, file_ref VARCHAR(500) NOT NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS model_release (
+    version_id VARCHAR(64) PRIMARY KEY, snapshot_id VARCHAR(64) NOT NULL, task_id VARCHAR(64) UNIQUE NOT NULL,
+    algorithm VARCHAR(64) NOT NULL, status VARCHAR(20) NOT NULL, artifact_digest CHAR(64) NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS service_version (
+    scene VARCHAR(40) PRIMARY KEY, active_version VARCHAR(64), previous_version VARCHAR(64),
+    pending_task_id VARCHAR(64), revision BIGINT NOT NULL DEFAULT 0
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS ai_model_config (
+    alias_name VARCHAR(64) PRIMARY KEY, model_name VARCHAR(120) NOT NULL, purpose VARCHAR(32) NOT NULL,
+    secret_ref VARCHAR(100), enabled TINYINT NOT NULL DEFAULT 0, revision BIGINT NOT NULL DEFAULT 1,
+    checked_at DATETIME, last_status VARCHAR(24)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS evaluation_result (
+    task_id VARCHAR(64) NOT NULL, algorithm VARCHAR(64) NOT NULL, k_value INT NOT NULL,
+    snapshot_id VARCHAR(64) NOT NULL, version_id VARCHAR(64) NOT NULL, parameters JSON NOT NULL,
+    metrics JSON NOT NULL, evaluated_users INT NOT NULL, created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY(task_id,algorithm,k_value), KEY idx_eval(snapshot_id,created_at)
+) ENGINE=InnoDB;
