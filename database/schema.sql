@@ -459,3 +459,17 @@ CREATE TABLE IF NOT EXISTS verification_challenge (
     code_digest CHAR(64) NOT NULL, expires_at DATETIME NOT NULL, consumed_at DATETIME,
     attempts INT NOT NULL DEFAULT 0, KEY idx_verification(user_id,purpose,expires_at)
 ) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS knowledge_revision (
+    document_id BIGINT NOT NULL, revision BIGINT NOT NULL, file_ref VARCHAR(500) NOT NULL,
+    sha256 CHAR(64) NOT NULL, embedding_model VARCHAR(120) NOT NULL, dimension INT,
+    chunk_count INT DEFAULT 0, status VARCHAR(24) NOT NULL, created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY(document_id,revision)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS async_task (
+    task_id VARCHAR(64) PRIMARY KEY, actor_id BIGINT NOT NULL, operation VARCHAR(32) NOT NULL,
+    request_key VARCHAR(80) NOT NULL, target_id VARCHAR(64), target_revision BIGINT,
+    input_digest CHAR(64), input_ref VARCHAR(500), result_ref VARCHAR(500), retry_of VARCHAR(64),
+    status VARCHAR(24) NOT NULL, progress INT DEFAULT 0, error_message VARCHAR(500),
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uk_request(actor_id,operation,request_key), KEY idx_pending(status,updated_at)
+) ENGINE=InnoDB;
