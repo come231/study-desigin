@@ -1,0 +1,17 @@
+.local/
+node_modules/
+target/
+dist/
+__pycache__/
+*.pyc
+*.log
+.env
+*.mv.db
+*.trace.db
+.run/
+.venv/
+.idea/
+
+# Local graduation application forms
+/*题目申请表*.doc
+/*题目申请表*.docx
