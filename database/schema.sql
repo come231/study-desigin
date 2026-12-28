@@ -342,3 +342,53 @@ CREATE TABLE IF NOT EXISTS learning_plan_item (
     KEY idx_plan_date (plan_id, plan_date),
     KEY idx_resource (resource_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '学习任务表';
+
+-- -------------------------------------------------------------
+-- 八、推荐与系统（4 张）
+-- -------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS recommendation_config (
+    id          BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    config_name VARCHAR(100) NOT NULL COMMENT '配置名',
+    alpha_cf    DECIMAL(5,4) NOT NULL DEFAULT 0.4000 COMMENT '协同过滤权重 α',
+    beta_content DECIMAL(5,4) NOT NULL DEFAULT 0.3000 COMMENT '内容推荐权重 β',
+    gamma_semantic DECIMAL(5,4) NOT NULL DEFAULT 0.3000 COMMENT '语义推荐权重 γ',
+    top_n       INT          NOT NULL DEFAULT 10 COMMENT '返回条数',
+    cold_start_strategy VARCHAR(50) NOT NULL DEFAULT 'TAG' COMMENT '冷启动策略：HOT/TAG',
+    is_active   TINYINT      NOT NULL DEFAULT 1 COMMENT '是否启用：1 是 0 否',
+    remark      VARCHAR(255) DEFAULT NULL COMMENT '备注',
+    create_time DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    config_version VARCHAR(50) NOT NULL UNIQUE,
+    CHECK(alpha_cf >= 0 AND beta_content >= 0 AND gamma_semantic >= 0 AND alpha_cf+beta_content+gamma_semantic=1),
+    PRIMARY KEY (id),
+    KEY idx_active (is_active)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '推荐参数配置表';
+
+CREATE TABLE IF NOT EXISTS recommendation_log (
+    id                BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    user_id           BIGINT       NOT NULL COMMENT '用户 ID',
+    resource_id       BIGINT       NOT NULL COMMENT '推荐资源 ID',
+    recommend_scene   VARCHAR(30)  NOT NULL DEFAULT 'HOME' COMMENT '场景：HOME/SIMILAR/AI_SEARCH',
+    rank_no           INT          NOT NULL DEFAULT 0 COMMENT '本次推荐中的排名',
+    cf_score          DECIMAL(8,4) NOT NULL DEFAULT 0.0000 COMMENT '协同过滤得分',
+    content_score     DECIMAL(8,4) NOT NULL DEFAULT 0.0000 COMMENT '内容推荐得分',
+    semantic_score    DECIMAL(8,4) NOT NULL DEFAULT 0.0000 COMMENT '语义得分',
+    final_score       DECIMAL(8,4) NOT NULL DEFAULT 0.0000 COMMENT '融合后得分',
+    reason            VARCHAR(255) DEFAULT NULL COMMENT '推荐理由文本',
+    algorithm_version VARCHAR(50)  NOT NULL DEFAULT 'v1' COMMENT '算法版本，便于对比实验',
+    config_id         BIGINT       DEFAULT NULL COMMENT '使用的配置 ID',
+    clicked           TINYINT      NOT NULL DEFAULT 0 COMMENT '是否被点击：0 否 1 是（线上点击率）',
+    create_time       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '推荐时间',
+    request_id VARCHAR(64) NOT NULL,
+    exposure_id VARCHAR(64) NOT NULL,
+    shown_at DATETIME DEFAULT NULL,
+    clicked_at DATETIME DEFAULT NULL,
+    degraded TINYINT NOT NULL DEFAULT 0,
+    UNIQUE KEY uk_exposure (exposure_id),
+    UNIQUE KEY uk_request_resource (request_id,resource_id),
+    PRIMARY KEY (id),
+    KEY idx_user_time (user_id, create_time),
+    KEY idx_scene_time (recommend_scene, create_time),
+    KEY idx_resource (resource_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '推荐结果日志表';
