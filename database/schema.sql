@@ -392,3 +392,55 @@ CREATE TABLE IF NOT EXISTS recommendation_log (
     KEY idx_scene_time (recommend_scene, create_time),
     KEY idx_resource (resource_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '推荐结果日志表';
+
+CREATE TABLE IF NOT EXISTS ai_call_log (
+    id                BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    user_id           BIGINT       DEFAULT NULL COMMENT '用户 ID',
+    scene             VARCHAR(50)  NOT NULL COMMENT '场景：CHAT/EMBED/SUMMARY/PLAN/SEARCH',
+    model_name        VARCHAR(100) DEFAULT NULL COMMENT '模型名',
+    prompt_tokens     INT          NOT NULL DEFAULT 0 COMMENT '输入 token',
+    completion_tokens INT          NOT NULL DEFAULT 0 COMMENT '输出 token',
+    latency_ms        INT          NOT NULL DEFAULT 0 COMMENT '总耗时',
+    first_token_ms    INT          NOT NULL DEFAULT 0 COMMENT '首 token 耗时（流式）',
+    status            TINYINT      NOT NULL DEFAULT 1 COMMENT '状态：1 成功 0 失败',
+    error_msg         VARCHAR(500) DEFAULT NULL COMMENT '失败原因',
+    trace_id          VARCHAR(64)  DEFAULT NULL COMMENT '链路追踪 ID',
+    create_time       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '调用时间',
+    PRIMARY KEY (id),
+    KEY idx_scene_time (scene, create_time),
+    KEY idx_user (user_id),
+    KEY idx_trace (trace_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = 'AI 调用日志表（不含用户原文，防隐私泄露）';
+
+CREATE TABLE IF NOT EXISTS system_operation_log (
+    id          BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    user_id     BIGINT       DEFAULT NULL COMMENT '操作人 ID',
+    username    VARCHAR(50)  DEFAULT NULL COMMENT '操作人用户名',
+    module      VARCHAR(50)  NOT NULL COMMENT '模块：AUTH/RESOURCE/KNOWLEDGE/USER/CONFIG',
+    action      VARCHAR(100) NOT NULL COMMENT '操作：LOGIN/CREATE/UPDATE/DELETE/EVALUATE',
+    request_uri VARCHAR(255) DEFAULT NULL COMMENT '请求地址',
+    request_method VARCHAR(10) DEFAULT NULL COMMENT '请求方法',
+    params      JSON         DEFAULT NULL COMMENT '请求参数（脱敏后）',
+    result      TINYINT      NOT NULL DEFAULT 1 COMMENT '结果：1 成功 0 失败',
+    ip          VARCHAR(64)  DEFAULT NULL COMMENT '客户端 IP',
+    cost_ms     INT          NOT NULL DEFAULT 0 COMMENT '耗时',
+    create_time DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '操作时间',
+    PRIMARY KEY (id),
+    KEY idx_user_time (user_id, create_time),
+    KEY idx_module_time (module, create_time)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '系统操作日志表';
+
+
+
+-- =============================================================
+-- 原有表清单（22 张，另见下方新增的 9 张）
+--   用户权限：sys_user、sys_role、sys_user_role
+--   用户画像：user_profile、user_interest
+--   资源管理：learning_resource、resource_category、resource_tag、resource_tag_rel
+--   行为数据：user_behavior、user_feedback
+--   知识库：  knowledge_document、knowledge_chunk
+--   AI 会话： ai_conversation、ai_message
+--   学习计划：learning_goal、learning_plan、learning_plan_item
+--   推荐系统：recommendation_config、recommendation_log
+--   系统管理：ai_call_log、system_operation_log
+-- =============================================================
