@@ -48,3 +48,17 @@ def recommend(body:Rec):
     routes=engine.routes(rows,datetime.now(timezone.utc),manual,body.profile.get('goal',''),body.excludeIds)
     ranked=engine.rank(routes,weights,body.limit)
     return wrap(dict(modelVersion=body.modelVersion,configVersion=body.configVersion,list=ranked,encoder=engine.enc.label))
+
+class Allowed(Input):
+    documentId:str
+    revision:str
+class Query(Input):
+    query:str=Field(min_length=1,max_length=500)
+    allowedDocuments:list[Allowed]
+    topK:int=Field(default=5,ge=1,le=20)
+    minScore:float=Field(default=.12,ge=0,le=1)
+@app.post(pre+'/rag/search',dependencies=[Depends(auth)])
+def search(body:Query):
+    keys={(r.documentId,r.revision) for r in body.allowedDocuments}
+    hits=knowledge.search(body.query,keys,body.topK,body.minScore)
+    return wrap({'hits':[{k:v for k,v in h.items() if k in ('documentId','revision','chunkIndex','score')} for h in hits]})
