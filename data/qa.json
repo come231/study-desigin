@@ -1,0 +1,302 @@
+[
+  {
+    "question": "按下标读取时 ArrayList 为什么更直接？",
+    "answer": "ArrayList 使用连续的引用数组，下标可直接定位。LinkedList 需要从较近的一端沿节点逐个移动。",
+    "documentId": "kb-01",
+    "chunkIndex": 0
+  },
+  {
+    "question": "在数组列表头部插入元素有哪些成本？",
+    "answer": "头部插入要把已有引用整体后移，容量不足时还要申请更大数组。定位到头部的代价不代表整个插入过程的代价。",
+    "documentId": "kb-01",
+    "chunkIndex": 1
+  },
+  {
+    "question": "用对象作 HashMap 的键应遵守什么约定？",
+    "answer": "两个对象通过 equals 判定相等时，hashCode 必须相同。散列相同的对象仍要通过相等性比较区分。",
+    "documentId": "kb-02",
+    "chunkIndex": 0
+  },
+  {
+    "question": "修改键对象后为什么可能找不到原来的值？",
+    "answer": "若参与散列的属性被改动，新散列可能指向另一位置。用不可变标识作键可避免这种错误。",
+    "documentId": "kb-02",
+    "chunkIndex": 1
+  },
+  {
+    "question": "为什么要让调用方依赖接口？",
+    "answer": "接口声明调用方需要的操作，具体实现可以替换。调用方只依赖约定时可以在测试中传入简化实现。",
+    "documentId": "kb-03",
+    "chunkIndex": 0
+  },
+  {
+    "question": "重写实例方法后运行时如何选择实现？",
+    "answer": "运行时按实际对象的类型分派重写的实例方法。引用的声明类型决定编译阶段允许调用哪些成员。",
+    "documentId": "kb-03",
+    "chunkIndex": 1
+  },
+  {
+    "question": "try with resources 关闭多个资源的次序是什么？",
+    "answer": "已成功创建的资源按照声明的逆序关闭，后创建的资源先关闭。",
+    "documentId": "kb-04",
+    "chunkIndex": 0
+  },
+  {
+    "question": "业务异常与关闭异常同时出现时哪个保留为主异常？",
+    "answer": "业务代码抛出的异常作为主异常，关闭阶段的异常可通过 getSuppressed 查看。",
+    "documentId": "kb-04",
+    "chunkIndex": 1
+  },
+  {
+    "question": "为什么 volatile 不能保证自增安全？",
+    "answer": "可见性只能保证读取共享变量时能看到相应更新。自增需要读取、计算、写回，多线程可能覆盖彼此的结果。",
+    "documentId": "kb-05",
+    "chunkIndex": 0
+  },
+  {
+    "question": "多个线程如何安全地增加同一计数器？",
+    "answer": "可以使用 AtomicInteger 的原子自增操作，也可把读改写放进同一把锁保护的临界区。",
+    "documentId": "kb-05",
+    "chunkIndex": 1
+  },
+  {
+    "question": "联合索引的最左前缀指什么？",
+    "answer": "索引按第一列排序，再在第一列相同的组内按第二列排序。连续使用左侧列通常更容易缩小扫描范围。",
+    "documentId": "kb-06",
+    "chunkIndex": 0
+  },
+  {
+    "question": "为什么只按第二列过滤时要查看执行计划？",
+    "answer": "第二列的相同值可能散落在不同首列分组中。优化器也可能选择其他访问路径，需通过执行计划确认。",
+    "documentId": "kb-06",
+    "chunkIndex": 1
+  },
+  {
+    "question": "什么情况下查询可以使用覆盖索引？",
+    "answer": "查询需要的条件列和返回列均可从同一索引获得时，可直接使用索引中的数据，减少读取数据行的需要。",
+    "documentId": "kb-07",
+    "chunkIndex": 0
+  },
+  {
+    "question": "为什么添加返回列可能导致回表？",
+    "answer": "新增列如果没有保存在当前二级索引的叶节点中，通常需要再按主键获取完整记录。",
+    "documentId": "kb-07",
+    "chunkIndex": 1
+  },
+  {
+    "question": "一次打卡为什么要用事务？",
+    "answer": "任务完成状态和计划完成数必须一起提交。中途失败时回滚本次事务，可以避免状态改变而计数未变。",
+    "documentId": "kb-08",
+    "chunkIndex": 0
+  },
+  {
+    "question": "事务回滚能够撤回已发送的邮件吗？",
+    "answer": "数据库回滚仅影响受当前事务控制的修改，不能收回外部邮件。可在提交后处理发送并记录结果。",
+    "documentId": "kb-08",
+    "chunkIndex": 1
+  },
+  {
+    "question": "两个请求先读再写为何会丢失更新？",
+    "answer": "两个请求可能读到同一个旧值，各自计算后写回，后一次写入覆盖前一次的变化。",
+    "documentId": "kb-09",
+    "chunkIndex": 0
+  },
+  {
+    "question": "乐观锁如何识别过期更新？",
+    "answer": "把读到的版本号加入更新条件，成功时递增版本。受影响行数为零时重新读取或告知冲突。",
+    "documentId": "kb-09",
+    "chunkIndex": 1
+  },
+  {
+    "question": "为什么写库后仍可能读到旧缓存？",
+    "answer": "数据库和缓存的修改不是同一个原子操作。删除失败或并发读取回填旧值都会留下陈旧条目。",
+    "documentId": "kb-10",
+    "chunkIndex": 0
+  },
+  {
+    "question": "设置过期时间能保证立即一致吗？",
+    "answer": "过期时间只能限制单次缓存条目的寿命。强制下架和权限撤销需回到权威数据检查，并处理失效失败。",
+    "documentId": "kb-10",
+    "chunkIndex": 1
+  },
+  {
+    "question": "为什么括号匹配适合用栈？",
+    "answer": "最新出现且未闭合的左括号要最先配对，正好符合后进先出的顺序。遇到右括号时检查并弹出栈顶。",
+    "documentId": "kb-11",
+    "chunkIndex": 0
+  },
+  {
+    "question": "遍历结束后栈非空意味着什么？",
+    "answer": "仍有左括号未配对。遇到右括号时栈为空或者类型不符也应立即判为不合法。",
+    "documentId": "kb-11",
+    "chunkIndex": 1
+  },
+  {
+    "question": "广度优先搜索为什么使用队列？",
+    "answer": "先进先出的队列让已发现的近层节点先扩展。在无权图中从起点首次发现节点时就得到最少边数。",
+    "documentId": "kb-12",
+    "chunkIndex": 0
+  },
+  {
+    "question": "图遍历应在何时标记访问？",
+    "answer": "可以在节点入队时标记，避免多条边重复把同一个节点放入队列，尤其适用于环和汇合路径。",
+    "documentId": "kb-12",
+    "chunkIndex": 1
+  },
+  {
+    "question": "二分查找要求什么样的搜索空间？",
+    "answer": "可以把候选位置按一个单调条件分为两段。每次比较中点后排除不可能的一半，直到边界确定。",
+    "documentId": "kb-13",
+    "chunkIndex": 0
+  },
+  {
+    "question": "左闭右开区间查找第一个不小于目标的元素如何更新？",
+    "answer": "若中点值小于目标，左端移动到中点后一位，否则右端收缩到中点。两端相等即得到插入位置。",
+    "documentId": "kb-13",
+    "chunkIndex": 1
+  },
+  {
+    "question": "排序稳定性如何定义？",
+    "answer": "两个排序键相同的元素在排序后仍保持原有相对顺序，这种排序称为稳定排序。",
+    "documentId": "kb-14",
+    "chunkIndex": 0
+  },
+  {
+    "question": "多关键字排序为何可以先按次关键字排序？",
+    "answer": "先排次关键字，再稳定地排主关键字。主关键字相同的记录仍保留上一步的次关键字顺序。",
+    "documentId": "kb-14",
+    "chunkIndex": 1
+  },
+  {
+    "question": "零一背包的一维数组为什么要倒序更新容量？",
+    "answer": "倒序计算使较小容量仍保留上一轮的旧值，当前物品最多被使用一次。",
+    "documentId": "kb-15",
+    "chunkIndex": 0
+  },
+  {
+    "question": "正序更新容量会带来什么变化？",
+    "answer": "较小容量可能已在本轮使用当前物品，其结果又被更大容量读取，从而可能重复选取同一物品。",
+    "documentId": "kb-15",
+    "chunkIndex": 1
+  },
+  {
+    "question": "计算属性何时重新求值？",
+    "answer": "计算属性跟踪读取的响应式依赖。依赖改变后缓存失效，下一次读取时才重新计算。",
+    "documentId": "kb-16",
+    "chunkIndex": 0
+  },
+  {
+    "question": "为什么计算属性中应避免写入原数组？",
+    "answer": "派生计算若修改源数组会影响其他使用者，甚至引入额外更新。可复制数组后排序并返回副本。",
+    "documentId": "kb-16",
+    "chunkIndex": 1
+  },
+  {
+    "question": "侦听器适合处理什么工作？",
+    "answer": "当响应式数据变化需要执行网络请求或其他副作用时，可以用侦听器触发操作并处理清理。",
+    "documentId": "kb-17",
+    "chunkIndex": 0
+  },
+  {
+    "question": "如何防止旧搜索结果覆盖新结果？",
+    "answer": "为每次请求分配递增序号，只有最新序号可以更新结果。还可在下一次请求前取消旧请求。",
+    "documentId": "kb-17",
+    "chunkIndex": 1
+  },
+  {
+    "question": "父组件怎样向子组件传递课程？",
+    "answer": "父组件通过属性向下传入课程。子组件把属性看作只读输入，避免直接修改父组件的数据。",
+    "documentId": "kb-18",
+    "chunkIndex": 0
+  },
+  {
+    "question": "子组件如何发起收藏状态变更？",
+    "answer": "子组件发出携带资源编号的事件，父组件处理写入并将新的收藏状态传回子组件。",
+    "documentId": "kb-18",
+    "chunkIndex": 1
+  },
+  {
+    "question": "为什么请求成功返回后仍需检查状态码？",
+    "answer": "使用 fetch 时服务器返回的错误状态通常仍会产生响应对象。应检查响应状态后再决定如何解析和展示。",
+    "documentId": "kb-19",
+    "chunkIndex": 0
+  },
+  {
+    "question": "网络中断后直接重复提交有何风险？",
+    "answer": "原请求可能已经提交成功，只是响应未送达。重试写入要复用同一个请求键并由服务端去重。",
+    "documentId": "kb-19",
+    "chunkIndex": 1
+  },
+  {
+    "question": "为什么交互入口优先使用原生按钮？",
+    "answer": "原生按钮自带可聚焦和键盘激活语义。清晰的文字标签可以让使用者理解动作。",
+    "documentId": "kb-20",
+    "chunkIndex": 0
+  },
+  {
+    "question": "关闭模态对话框后焦点应移到何处？",
+    "answer": "通常返回打开对话框的控件。若该控件已移除，应把焦点移到符合操作顺序的邻近位置。",
+    "documentId": "kb-20",
+    "chunkIndex": 1
+  },
+  {
+    "question": "月球半径是多少",
+    "answer": null,
+    "documentId": null,
+    "chunkIndex": null
+  },
+  {
+    "question": "如何申请护照",
+    "answer": null,
+    "documentId": null,
+    "chunkIndex": null
+  },
+  {
+    "question": "如何培育番茄",
+    "answer": null,
+    "documentId": null,
+    "chunkIndex": null
+  },
+  {
+    "question": "如何修理自行车",
+    "answer": null,
+    "documentId": null,
+    "chunkIndex": null
+  },
+  {
+    "question": "如何给吉他调弦",
+    "answer": null,
+    "documentId": null,
+    "chunkIndex": null
+  },
+  {
+    "question": "中国画的留白手法有哪些",
+    "answer": null,
+    "documentId": null,
+    "chunkIndex": null
+  },
+  {
+    "question": "如何制作面包",
+    "answer": null,
+    "documentId": null,
+    "chunkIndex": null
+  },
+  {
+    "question": "如何阅读五线谱",
+    "answer": null,
+    "documentId": null,
+    "chunkIndex": null
+  },
+  {
+    "question": "哪种茶适合冷泡",
+    "answer": null,
+    "documentId": null,
+    "chunkIndex": null
+  },
+  {
+    "question": "如何辨别云的种类",
+    "answer": null,
+    "documentId": null,
+    "chunkIndex": null
+  }
+]
