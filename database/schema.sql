@@ -444,3 +444,18 @@ CREATE TABLE IF NOT EXISTS system_operation_log (
 --   推荐系统：recommendation_config、recommendation_log
 --   系统管理：ai_call_log、system_operation_log
 -- =============================================================
+
+-- 九、当前状态、任务与版本。历史事件只追加，撤销不抹除历史。
+CREATE TABLE IF NOT EXISTS resource_interaction (
+    user_id BIGINT NOT NULL, resource_id BIGINT NOT NULL,
+    liked TINYINT NOT NULL DEFAULT 0, favorite TINYINT NOT NULL DEFAULT 0,
+    rating TINYINT DEFAULT NULL, completed TINYINT NOT NULL DEFAULT 0,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY(user_id,resource_id), CHECK(rating BETWEEN 1 AND 5),
+    KEY idx_favorites(user_id,favorite,updated_at)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS verification_challenge (
+    id VARCHAR(64) PRIMARY KEY, user_id BIGINT NOT NULL, purpose VARCHAR(24) NOT NULL,
+    code_digest CHAR(64) NOT NULL, expires_at DATETIME NOT NULL, consumed_at DATETIME,
+    attempts INT NOT NULL DEFAULT 0, KEY idx_verification(user_id,purpose,expires_at)
+) ENGINE=InnoDB;
