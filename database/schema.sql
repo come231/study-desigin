@@ -251,3 +251,34 @@ CREATE TABLE IF NOT EXISTS knowledge_chunk (
     KEY idx_vector_id (vector_id),
     KEY idx_resource (resource_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '知识片段表';
+
+-- -------------------------------------------------------------
+-- 六、AI 会话（2 张）
+-- -------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS ai_conversation (
+    id                BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    user_id           BIGINT       NOT NULL COMMENT '用户 ID',
+    title             VARCHAR(200) NOT NULL DEFAULT '新的对话' COMMENT '会话标题',
+    conversation_type VARCHAR(30)  NOT NULL DEFAULT 'QA' COMMENT '类型：QA 问答 / SEARCH 找资源 / PLAN 规划',
+    message_count     INT          NOT NULL DEFAULT 0 COMMENT '消息条数',
+    deleted           TINYINT      NOT NULL DEFAULT 0 COMMENT '逻辑删除',
+    create_time       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (id),
+    KEY idx_user_time (user_id, update_time)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = 'AI 会话表';
+
+CREATE TABLE IF NOT EXISTS ai_message (
+    id              BIGINT   NOT NULL AUTO_INCREMENT COMMENT '主键',
+    conversation_id BIGINT   NOT NULL COMMENT '会话 ID',
+    role            VARCHAR(20) NOT NULL COMMENT '角色：user/assistant/tool',
+    content         TEXT     NOT NULL COMMENT '消息内容',
+    tool_name       VARCHAR(100) DEFAULT NULL COMMENT '工具调用名（role=tool 时）',
+    reference_data  JSON     DEFAULT NULL COMMENT '引用来源：文档名/片段 ID/相似度',
+    token_usage     INT      NOT NULL DEFAULT 0 COMMENT 'Token 消耗',
+    latency_ms      INT      NOT NULL DEFAULT 0 COMMENT '耗时（毫秒）',
+    create_time     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    PRIMARY KEY (id),
+    KEY idx_conversation (conversation_id, id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = 'AI 消息表';
