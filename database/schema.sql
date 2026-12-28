@@ -99,3 +99,75 @@ CREATE TABLE IF NOT EXISTS user_interest (
     UNIQUE KEY uk_user_tag (user_id, tag_id),
     KEY idx_tag_id (tag_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '用户兴趣标签表';
+
+-- -------------------------------------------------------------
+-- 三、学习资源（4 张）
+-- -------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS resource_category (
+    id          BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    parent_id   BIGINT       NOT NULL DEFAULT 0 COMMENT '父级分类 ID，0 为一级',
+    name        VARCHAR(100) NOT NULL COMMENT '分类名称',
+    description VARCHAR(255) DEFAULT NULL COMMENT '分类描述',
+    icon        VARCHAR(100) DEFAULT NULL COMMENT '图标',
+    sort        INT          NOT NULL DEFAULT 0 COMMENT '排序',
+    status      TINYINT      NOT NULL DEFAULT 1 COMMENT '状态：1 启用 0 停用',
+    create_time DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    PRIMARY KEY (id),
+    KEY idx_parent_sort (parent_id, sort)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '资源分类表';
+
+CREATE TABLE IF NOT EXISTS learning_resource (
+    id            BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    title         VARCHAR(200) NOT NULL COMMENT '资源标题',
+    description   TEXT         DEFAULT NULL COMMENT '资源简介（自写，不复制原文）',
+    category_id   BIGINT       NOT NULL COMMENT '分类 ID',
+    resource_type VARCHAR(30)  NOT NULL DEFAULT 'VIDEO' COMMENT '类型：VIDEO/DOC/BOOK/COURSE/LINK/EXERCISE',
+    resource_url  VARCHAR(500) DEFAULT NULL COMMENT '资源地址（外链或文件地址）',
+    cover_url     VARCHAR(500) DEFAULT NULL COMMENT '封面图',
+    difficulty    TINYINT      NOT NULL DEFAULT 2 COMMENT '难度：1 入门 2 初级 3 中级 4 高级 5 专家',
+    duration      INT          NOT NULL DEFAULT 0 COMMENT '学习时长（分钟）',
+    language      VARCHAR(20)  NOT NULL DEFAULT 'zh' COMMENT '语言',
+    status        TINYINT      NOT NULL DEFAULT 0 COMMENT '状态：0 待审核 1 已发布 2 下架',
+    uploader_id   BIGINT       DEFAULT NULL COMMENT '上传者（教师）ID',
+    view_count    INT          NOT NULL DEFAULT 0 COMMENT '浏览量',
+    like_count    INT          NOT NULL DEFAULT 0 COMMENT '点赞数',
+    favorite_count INT         NOT NULL DEFAULT 0 COMMENT '收藏数',
+    score         DECIMAL(3,2) NOT NULL DEFAULT 0.00 COMMENT '平均评分 0~5',
+    rate_count    INT          NOT NULL DEFAULT 0 COMMENT '评分人数',
+    deleted       TINYINT      NOT NULL DEFAULT 0 COMMENT '逻辑删除',
+    create_time   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    revision BIGINT NOT NULL DEFAULT 1,
+    knowledge_points JSON DEFAULT NULL,
+    PRIMARY KEY (id),
+    KEY idx_category_status (category_id, status),
+    KEY idx_uploader (uploader_id),
+    KEY idx_status_time (status, create_time),
+    KEY idx_difficulty (difficulty),
+    FULLTEXT KEY ft_title_desc (title, description) WITH PARSER ngram
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '学习资源表';
+
+CREATE TABLE IF NOT EXISTS resource_tag (
+    id          BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    name        VARCHAR(50)  NOT NULL COMMENT '标签名',
+    tag_type    VARCHAR(30)  NOT NULL DEFAULT 'KNOWLEDGE' COMMENT '标签类别：KNOWLEDGE 知识点 / TECH 技术栈 / LEVEL 层次',
+    description VARCHAR(255) DEFAULT NULL COMMENT '标签描述',
+    use_count   INT          NOT NULL DEFAULT 0 COMMENT '被引用次数（排序与热门用）',
+    create_time DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_name (name),
+    KEY idx_type (tag_type)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '资源标签表';
+
+CREATE TABLE IF NOT EXISTS resource_tag_rel (
+    id          BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    resource_id BIGINT       NOT NULL COMMENT '资源 ID',
+    tag_id      BIGINT       NOT NULL COMMENT '标签 ID',
+    weight      DECIMAL(5,4) NOT NULL DEFAULT 1.0000 COMMENT '标签权重（AI 自动打标可低于 1）',
+    source      VARCHAR(20)  NOT NULL DEFAULT 'MANUAL' COMMENT '来源：MANUAL/AI',
+    create_time DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_resource_tag (resource_id, tag_id),
+    KEY idx_tag_id (tag_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '资源标签关联表';
