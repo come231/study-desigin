@@ -114,4 +114,30 @@ public class StudyApi {
         }
         return ok(Map.of("list",ranked.values().stream().limit(10).toList(),"configVersion",c.version(),"degraded",degraded));
     }
+    record Chat(String message){}
+    @PostMapping("/ai/chat") Object chat(@RequestHeader(value="Authorization",defaultValue="") String key,@RequestBody Chat input){
+        long uid=auth.require(key,"STUDENT").id();
+        if(input.message()==null||input.message().isBlank()||input.message().length()>500)throw Workspace.bad();
+        var allow=catalog.allowedDocs();
+        try{
+            var docs=allow.stream().map(id->Map.of("documentId",id,"revision","1")).toList();
+            var hits=call("/rag/search",uid,Map.of("query",input.message(),"allowedDocuments",docs),3000).required("hits");
+            if(hits.isEmpty())return ok(Map.of("answer","知识库中未找到相关依据，请尝试换一个知识点。","mode","无命中"));
+            var hit=hits.get(0);
+            String id=hit.required("documentId").asText();
+            int index=hit.required("chunkIndex").asInt(-1);
+            if(!allow.contains(id)||!hit.path("revision").asText().equals("1"))throw new IllegalStateException();
+            var excerpt=catalog.docs.get(id).get("chunks").required(index).asText();
+            String text=excerpt,mode="本地资料摘录";
+            try{
+                var answer=call("/chat",uid,Map.of("question",input.message(),"passage",excerpt),26000);
+                text=answer.required("answer").asText();mode=answer.required("mode").asText();
+            }catch(Exception ignored){mode="生成暂不可用，以下为资料原文";}
+            if(!catalog.allowedDocs().contains(id))throw new IllegalStateException();
+            return ok(Map.of("answer",text,"mode",mode,"documentId",id,"chunkIndex",index));
+        }catch(Exception e){
+            if(e instanceof InterruptedException)Thread.currentThread().interrupt();
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,"资料检索暂不可用，请稍后再试");
+        }
+    }
 }
