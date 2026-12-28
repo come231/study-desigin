@@ -60,4 +60,28 @@ class Workspace {
             "tasks",taskIds(u.id(),false),"done",taskIds(u.id(),true),"unpublished",off,"weights",config().weights(),"profile",profile(u.id()));
     }
     static ResponseStatusException bad(){return new ResponseStatusException(HttpStatus.BAD_REQUEST,"无效的操作或参数");}
+    record Action(String op,String id,String key){}
+    @Transactional
+    public void act(SessionAuth.User u,Action a){
+        if(a.op()==null||a.id()==null||!catalog.items.containsKey(a.id())||a.key()==null||a.key().length()>80||a.key().isBlank())throw bad();
+        long uid=u.id(),rid=Long.parseLong(a.id());
+        db.queryForObject("select id from sys_user where id=? for update",Long.class,uid);
+        var prior=db.queryForList("select resource_id,behavior_type from user_behavior where user_id=? and event_key=?",uid,a.key());
+        if(!prior.isEmpty()){
+            var e=prior.get(0);
+            String type=e.get("behavior_type").toString().toLowerCase(Locale.ROOT);
+            if(!e.get("resource_id").toString().equals(a.id())||!(type.equals(a.op())||type.equals("un"+a.op())||(a.op().equals("finish")&&type.equals("complete"))))
+                throw new ResponseStatusException(HttpStatus.CONFLICT,"请求标识与原操作不匹配");
+            return;
+        }
+        String action=a.op().toUpperCase(Locale.ROOT);
+            if(!"STUDENT".equals(u.role()))throw new ResponseStatusException(HttpStatus.FORBIDDEN,"需要学习者权限");
+            if(!catalog.visible().contains(a.id())&&!("task".equals(a.op())&&taskIds(uid,false).contains(a.id())))
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND,"资源已下架");
+            switch(a.op()){
+                case "view" -> {}
+                default -> throw bad();
+            }
+        db.update("insert into user_behavior(user_id,resource_id,behavior_type,event_key) values(?,?,?,?)",uid,rid,action,a.key());
+    }
 }

@@ -45,6 +45,9 @@ public class StudyApi {
     @GetMapping("/workspace") Object state(@RequestHeader(value="Authorization",defaultValue="") String key){
         return ok(w.get(auth.require(key,null)));
     }
+    @PostMapping("/workspace/actions") Object act(@RequestHeader(value="Authorization",defaultValue="") String key,@RequestBody Workspace.Action action){
+        w.act(auth.require(key,null),action);return ok(true);
+    }
     @PutMapping("/user/profile") Object profile(@RequestHeader(value="Authorization",defaultValue="") String key,@RequestBody Workspace.Profile p){
         var uid=auth.require(key,"STUDENT").id();
         w.profile(uid,p);return ok(w.profile(uid));
