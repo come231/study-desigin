@@ -6,7 +6,7 @@ import catalog from '../data/resources.json'
 import docs from '../data/knowledge.json'
 const offline=location.protocol==='file:'||new URLSearchParams(location.search).has('demo')
 const users={student:'学习者',teacher:'教师',admin:'管理员'}
-const sections={student:[['资源库',LibraryBig],['学习足迹',ChartNoAxesColumn]],teacher:[['教学资源',LibraryBig]],admin:[['资源库',LibraryBig]]}
+const sections={student:[['资源库',LibraryBig],['我的收藏',Bookmark],['学习足迹',ChartNoAxesColumn]],teacher:[['教学资源',LibraryBig]],admin:[['资源库',LibraryBig]]}
 const cats=['全部','Java','数据库','算法','前端']
 const icons={'Java':Braces,'数据库':Database,'算法':Network,'前端':CodeXml}
 const role=ref('student'),page=ref('今日学习'),nav=computed(()=>sections[role.value]),name=ref('student'),pwd=ref(''),token=ref(''),ready=ref(false),busy=ref(false)
@@ -57,6 +57,7 @@ watch([q,cat],()=>limit.value=8)
 const visible=computed(()=>catalog.filter(r=>!state.value.unpublished.includes(r.id)))
 const list=computed(()=>{
  let items=visible.value
+ if(page.value==='我的收藏')items=items.filter(x=>state.value.favorites.includes(x.id))
  if(page.value==='学习足迹')items=state.value.history.map(find).filter(x=>items.includes(x))
  return items.filter(r=>(cat.value==='全部'||r.category===cat.value)&&[r.title,r.description,...r.tags].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
 })
@@ -112,6 +113,9 @@ onMounted(()=>{if(offline)demoLogin('student')})
     <button class="res" @click="open(r)"><span class="glyph" :class="'c'+cats.indexOf(r.category)"><component :is="icons[r.category]" :size="25"/></span>
      <span><b>{{r.title}}</b><small>{{['','入门','进阶','挑战'][r.difficulty]}}　·　{{r.duration}} 分钟　·　{{r.category}}</small></span>
     </button>
+    <template v-if="role==='student'">
+      <button class="icon" :class="{marked:state.favorites.includes(r.id)}" :aria-label="state.favorites.includes(r.id)?'取消收藏':'收藏'" @click="change('favorite',r.id)"><Bookmark :size="19" :fill="state.favorites.includes(r.id)?'currentColor':'none'"/></button>
+    </template>
    </article>
    <div class="empty" v-if="!list.length">暂时没有匹配的练习。<button class="link" @click="go(role==='student'?'资源库':'教学资源')">查看全部</button></div>
   </div><button v-if="limit<list.length" class="more" @click="limit+=12">加载更多练习</button>
@@ -120,6 +124,8 @@ onMounted(()=>{if(offline)demoLogin('student')})
 </main>
 <dialog v-if="detail" ref="dialog" @cancel="detail=null" @click.self="close"><section class="pad"><div class="row"><small>{{detail.category}}　/　{{detail.tags[1]}}</small><button aria-label="关闭" @click="close"><X/></button></div><h2>{{detail.title}}</h2><p>{{detail.description}}</p>
  <div class="notes"><b>配套笔记</b><p v-for="line in doc(detail.documentId).chunks.slice(0,2)">{{line}}</p></div>
-</section></dialog>
+ <div class="actions" v-if="role==='student'">
+ <button class="link" @click="change('favorite',detail.id)">{{state.favorites.includes(detail.id)?'取消收藏':'收藏'}}</button>
+</div></section></dialog>
 </div>
 </template>
