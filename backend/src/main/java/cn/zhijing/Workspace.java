@@ -17,6 +17,21 @@ class Workspace {
     List<String> ids(String sql,Object...args){
         return db.query(sql,(r,i)->r.getString(1),args);
     }
+    List<String> hidden(long id){
+        return ids("select resource_id from user_feedback where user_id=? and (expire_time is null or expire_time>current_timestamp)",id);
+    }
+    List<String> taskIds(long id,boolean done){
+        return ids("""
+            select t.resource_id from learning_plan_item t join learning_plan p on p.id=t.plan_id
+            where p.user_id=? and p.generation_key='workspace' and p.deleted=0
+            """+(done?"and t.status=2 ":"")+"order by t.id",id);
+    }
+    record Config(String version,List<Integer> weights){}
+    Config config(){
+        return db.queryForObject("select * from recommendation_config where is_active=1 order by id desc limit 1",
+            (r,i)->new Config(r.getString("config_version"),List.of(Math.round(100*r.getFloat("alpha_cf")),
+                Math.round(100*r.getFloat("beta_content")),Math.round(100*r.getFloat("gamma_semantic")))));
+    }
     record Profile(String goal,List<String> interests){}
     Profile profile(long uid){
         var tags=ids("select t.name from user_interest i join resource_tag t on i.tag_id=t.id where i.user_id=? and i.source='MANUAL' order by t.id",uid);
@@ -35,6 +50,14 @@ class Workspace {
         }
         if(db.update("update user_profile set learning_goal=?,profile_revision=profile_revision+1 where user_id=?",p.goal(),uid)==0)
             db.update("insert into user_profile(user_id,learning_goal) values(?,?)",uid,p.goal());
+    }
+    @Transactional(readOnly=true)
+    public Map<String,Object> get(SessionAuth.User u){
+        var visible=new HashSet<>(catalog.visible());
+        var off=catalog.items.keySet().stream().filter(x->!visible.contains(x)).toList();
+        return Map.of("favorites",ids("select resource_id from resource_interaction where user_id=? and favorite=1",u.id()),
+            "hidden",hidden(u.id()),"history",ids("select resource_id from user_behavior where user_id=? and behavior_type='VIEW' group by resource_id order by max(id) desc limit 50",u.id()),
+            "tasks",taskIds(u.id(),false),"done",taskIds(u.id(),true),"unpublished",off,"weights",config().weights(),"profile",profile(u.id()));
     }
     static ResponseStatusException bad(){return new ResponseStatusException(HttpStatus.BAD_REQUEST,"无效的操作或参数");}
 }
