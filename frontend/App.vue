@@ -4,9 +4,10 @@ import {BookOpen,Compass,LibraryBig,CalendarDays,Bookmark,ChartNoAxesColumn,Mess
 import StudyArt from './StudyArt.vue'
 import catalog from '../data/resources.json'
 import docs from '../data/knowledge.json'
+import results from '../reports/metrics.json'
 const offline=location.protocol==='file:'||new URLSearchParams(location.search).has('demo')
 const users={student:'学习者',teacher:'教师',admin:'管理员'}
-const sections={student:[['今日学习',Compass],['资源库',LibraryBig],['学习助手',MessagesSquare],['学习计划',CalendarDays],['我的收藏',Bookmark],['学习足迹',ChartNoAxesColumn],['学习画像',GraduationCap]],teacher:[['教学资源',LibraryBig],['知识库',FileText]],admin:[['资源库',LibraryBig]]}
+const sections={student:[['今日学习',Compass],['资源库',LibraryBig],['学习助手',MessagesSquare],['学习计划',CalendarDays],['我的收藏',Bookmark],['学习足迹',ChartNoAxesColumn],['学习画像',GraduationCap]],teacher:[['教学资源',LibraryBig],['知识库',FileText]],admin:[['算法评测',ChartNoAxesColumn]]}
 const cats=['全部','Java','数据库','算法','前端']
 const icons={'Java':Braces,'数据库':Database,'算法':Network,'前端':CodeXml}
 const role=ref('student'),page=ref('今日学习'),nav=computed(()=>sections[role.value]),name=ref('student'),pwd=ref(''),token=ref(''),ready=ref(false),busy=ref(false)
@@ -198,6 +199,8 @@ onMounted(()=>{if(offline)demoLogin('student')})
  <button class="sample" v-for="x of suggestions" @click="question=x;ask()">{{x}}</button>
  <div class="answer" v-if="answer"><small>{{answer.mode}}</small><p>{{answer.answer}}</p><button v-if="source" class="link" @click="reading=source">查看原文 · {{source.title}}<ChevronRight :size="16"/></button></div></div></template>
  <section v-if="page==='知识库'" class="panel"><article v-for="d of docs"><button class="res" @click="reading=d"><FileText :size="20"/>{{d.title}}</button><small>{{d.chunks.length}} 个片段</small></article></section>
+ <template v-if="page==='算法评测'"><div class="panel pad report"><h2>离线推荐对比</h2><p>模拟数据 · {{results.users}} 名可评测用户 · K = 10 · {{results.encoder}}。权重调整不会改写这份实验快照。</p>
+ <table><thead><tr><th>算法</th><th>P@10</th><th>R@10</th><th>F1</th><th>NDCG</th><th>覆盖率</th></tr></thead><tbody><tr v-for="r in results.rows"><td>{{r.name}}</td><td v-for="k in ['precision','recall','f1','ndcg','coverage']">{{(100*r[k]).toFixed(2)}}%</td></tr></tbody></table><p>仅用于开发验证，不能推断真实学习效果。</p></div></template>
 </main>
 <dialog v-if="detail" ref="dialog" @cancel="detail=null" @click.self="close"><section class="pad"><div class="row"><small>{{detail.category}}　/　{{detail.tags[1]}}</small><button aria-label="关闭" @click="close"><X/></button></div><h2>{{detail.title}}</h2><p>{{detail.description}}</p>
  <div class="notes"><b>配套笔记</b><p v-for="line in doc(detail.documentId).chunks.slice(0,2)">{{line}}</p></div>
