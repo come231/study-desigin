@@ -80,6 +80,11 @@ class Workspace {
                 throw new ResponseStatusException(HttpStatus.NOT_FOUND,"资源已下架");
             switch(a.op()){
                 case "view" -> {}
+                case "favorite" -> {
+                    if(db.update("update resource_interaction set favorite=1-favorite where user_id=? and resource_id=?",uid,rid)==0)
+                        db.update("insert into resource_interaction(user_id,resource_id,favorite) values(?,?,1)",uid,rid);
+                    if(db.queryForObject("select favorite from resource_interaction where user_id=? and resource_id=?",Integer.class,uid,rid)==0)action="UNFAVORITE";
+                }
                 default -> throw bad();
             }
         db.update("insert into user_behavior(user_id,resource_id,behavior_type,event_key) values(?,?,?,?)",uid,rid,action,a.key());
