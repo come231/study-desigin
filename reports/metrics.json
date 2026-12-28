@@ -1,0 +1,59 @@
+{
+  "users": 200,
+  "seed": 451080,
+  "encoder": "中文二元组 TF-IDF",
+  "source": "SIMULATED",
+  "eventDigest": "040108cf240ca99fb709ef3dd5ce2b1d0152260d0d3720bf84067a6d7e6a90ef",
+  "cutoff": "2026-10-01",
+  "testStart": "2026-10-06",
+  "rows": [
+    {
+      "name": "热门",
+      "precision": 0.012,
+      "recall": 0.033667,
+      "f1": 0.017432,
+      "ndcg": 0.023348,
+      "coverage": 0.06
+    },
+    {
+      "name": "ItemCF",
+      "precision": 0.0335,
+      "recall": 0.099333,
+      "f1": 0.049268,
+      "ndcg": 0.071593,
+      "coverage": 0.876667
+    },
+    {
+      "name": "标签内容",
+      "precision": 0.0495,
+      "recall": 0.14775,
+      "f1": 0.073173,
+      "ndcg": 0.111927,
+      "coverage": 1.0
+    },
+    {
+      "name": "文本向量",
+      "precision": 0.0555,
+      "recall": 0.165583,
+      "f1": 0.081997,
+      "ndcg": 0.120464,
+      "coverage": 1.0
+    },
+    {
+      "name": "混合",
+      "precision": 0.052,
+      "recall": 0.15725,
+      "f1": 0.077006,
+      "ndcg": 0.114995,
+      "coverage": 1.0
+    }
+  ],
+  "retrieval": {
+    "top1": 26,
+    "top5": 33,
+    "positive": 40,
+    "rejected": 9,
+    "negative": 10,
+    "threshold": 0.12
+  }
+}
