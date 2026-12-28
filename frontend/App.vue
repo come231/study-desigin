@@ -6,7 +6,7 @@ import catalog from '../data/resources.json'
 import docs from '../data/knowledge.json'
 const offline=location.protocol==='file:'||new URLSearchParams(location.search).has('demo')
 const users={student:'学习者',teacher:'教师',admin:'管理员'}
-const sections={student:[['资源库',LibraryBig],['学习计划',CalendarDays],['我的收藏',Bookmark],['学习足迹',ChartNoAxesColumn]],teacher:[['教学资源',LibraryBig],['知识库',FileText]],admin:[['资源库',LibraryBig]]}
+const sections={student:[['今日学习',Compass],['资源库',LibraryBig],['学习计划',CalendarDays],['我的收藏',Bookmark],['学习足迹',ChartNoAxesColumn]],teacher:[['教学资源',LibraryBig],['知识库',FileText]],admin:[['资源库',LibraryBig]]}
 const cats=['全部','Java','数据库','算法','前端']
 const icons={'Java':Braces,'数据库':Database,'算法':Network,'前端':CodeXml}
 const role=ref('student'),page=ref('今日学习'),nav=computed(()=>sections[role.value]),name=ref('student'),pwd=ref(''),token=ref(''),ready=ref(false),busy=ref(false)
@@ -53,17 +53,31 @@ function logout(){const old=token.value;token.value='';if(!offline&&old)fetch('/
 async function refresh(){
  if(offline)return
  state.value=await api('/workspace')
+ weights.value=[...state.value.weights]
+ if(role.value==='student'){
+ const d=await api('/recommendations');rec.value=d.list;degraded.value=d.degraded
+ }
 }
 function go(p){if(p==='学习画像')editProfile();page.value=p;q.value='';cat.value='全部';limit.value=8;window.scrollTo(0,0)}
 watch([q,cat],()=>limit.value=8)
 const visible=computed(()=>catalog.filter(r=>!state.value.unpublished.includes(r.id)))
+const home=computed(()=>{
+ if(offline&&state.value.profile){
+   const score=r=>r.tags.filter(t=>state.value.profile.interests.includes(t)).length
+   return visible.value.filter(r=>!state.value.hidden.includes(r.id)&&!state.value.done.includes(r.id)).sort((a,b)=>score(b)-score(a)).slice(0,10)
+ }
+ const pick=offline?['1076','1001','1151','1231','1091','1046','1181','1256','1106','1016','1136','1166','1226','1271']:rec.value.map(x=>x.resourceId)
+ return pick.map(find).filter(r=>r&&!state.value.hidden.includes(r.id)&&visible.value.includes(r))
+})
 const list=computed(()=>{
  let items=visible.value
+ if(page.value==='今日学习')items=home.value
  if(page.value==='我的收藏')items=items.filter(x=>state.value.favorites.includes(x.id))
  if(page.value==='学习足迹')items=state.value.history.map(find).filter(x=>items.includes(x))
  if(role.value==='teacher')items=catalog
  return items.filter(r=>(cat.value==='全部'||r.category===cat.value)&&[r.title,r.description,...r.tags].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
 })
+const reason=r=>rec.value.find(v=>v.resourceId===r.id)?.reason||'主题练习 · '+r.tags[1]
 async function change(op,id){
  if(pending.value)return
  pending.value=true
@@ -119,11 +133,13 @@ onMounted(()=>{if(offline)demoLogin('student')})
  </header>
  <div :class="{'columns':page==='今日学习'}" v-if="['今日学习','资源库','我的收藏','学习足迹','教学资源'].includes(page)">
  <section class="resources">
+  <div v-if="page==='今日学习'" class="row"><h2>为你推荐</h2><button class="link" @click="go('资源库')">全部资源<ChevronRight :size="16"/></button></div>
+  <p v-if="degraded&&page==='今日学习'" class="warning">推荐服务暂不可用，当前展示本地备选练习。</p>
   <div class="filters" v-if="page!=='今日学习'"><button v-for="c in cats" :class="{on:cat===c}" @click="cat=c">{{c}}</button><small>{{list.length}} 项</small></div>
   <div class="panel">
    <article v-for="r in list.slice(0,limit)" :key="r.id">
     <button class="res" @click="open(r)"><span class="glyph" :class="'c'+cats.indexOf(r.category)"><component :is="icons[r.category]" :size="25"/></span>
-     <span><b>{{r.title}}</b><small>{{['','入门','进阶','挑战'][r.difficulty]}}　·　{{r.duration}} 分钟　·　{{r.category}}</small></span>
+     <span><b>{{r.title}}</b><small>{{['','入门','进阶','挑战'][r.difficulty]}}　·　{{r.duration}} 分钟　·　{{page==='今日学习'?reason(r):r.category}}</small></span>
     </button>
     <button v-if="role==='teacher'" @click="change('publish',r.id)" class="link">{{state.unpublished.includes(r.id)?'上架':'下架'}}</button>
     <template v-else>
