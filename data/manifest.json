@@ -1,0 +1,18 @@
+{
+  "seed": 451080,
+  "source": "SIMULATED",
+  "resources": 300,
+  "users": 200,
+  "events": 8000,
+  "documents": 20,
+  "questions": 50,
+  "trainEnd": "2026-10-01",
+  "testStart": "2026-10-06",
+  "sha256": {
+    "resources.json": "a739faead16881d41d7f328f92bfe2daa4696f3febe1d3774537b2df60ed4f01",
+    "knowledge.json": "1b85ec7e331312baa2772699100db973de82def36539b31552dd2d49eafa7d8f",
+    "qa.json": "e3487ac3e64f9f1aa07d35a22efcb94e03b53e314ffdff9970c7e885744786d3",
+    "events.jsonl": "040108cf240ca99fb709ef3dd5ce2b1d0152260d0d3720bf84067a6d7e6a90ef",
+    "topics.tsv": "d1731b0765f691175cb8d9fe2083e08e1653224d1310a2296b6d0268082acd26"
+  }
+}
