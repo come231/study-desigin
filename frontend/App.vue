@@ -6,7 +6,7 @@ import catalog from '../data/resources.json'
 import docs from '../data/knowledge.json'
 const offline=location.protocol==='file:'||new URLSearchParams(location.search).has('demo')
 const users={student:'学习者',teacher:'教师',admin:'管理员'}
-const sections={student:[['资源库',LibraryBig]],teacher:[['教学资源',LibraryBig]],admin:[['资源库',LibraryBig]]}
+const sections={student:[['资源库',LibraryBig],['学习足迹',ChartNoAxesColumn]],teacher:[['教学资源',LibraryBig]],admin:[['资源库',LibraryBig]]}
 const cats=['全部','Java','数据库','算法','前端']
 const icons={'Java':Braces,'数据库':Database,'算法':Network,'前端':CodeXml}
 const role=ref('student'),page=ref('今日学习'),nav=computed(()=>sections[role.value]),name=ref('student'),pwd=ref(''),token=ref(''),ready=ref(false),busy=ref(false)
@@ -57,6 +57,7 @@ watch([q,cat],()=>limit.value=8)
 const visible=computed(()=>catalog.filter(r=>!state.value.unpublished.includes(r.id)))
 const list=computed(()=>{
  let items=visible.value
+ if(page.value==='学习足迹')items=state.value.history.map(find).filter(x=>items.includes(x))
  return items.filter(r=>(cat.value==='全部'||r.category===cat.value)&&[r.title,r.description,...r.tags].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
 })
 async function change(op,id){
