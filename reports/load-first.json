@@ -1,0 +1,48 @@
+{
+  "database": "isolated H2",
+  "OS": "Windows",
+  "client": "httpx, 50 threads, one user, 8 warm-up requests per endpoint",
+  "data": "300 exercises, 8000 synthetic events, no external model",
+  "results": [
+    {
+      "path": "workspace",
+      "concurrency": 50,
+      "requests": 250,
+      "seconds": 0.797,
+      "requestsPerSecond": 313.6,
+      "normal": {
+        "n": 250,
+        "p95ms": 328.01
+      },
+      "degraded": {
+        "n": 0,
+        "p95ms": null
+      },
+      "errors": {
+        "n": 0,
+        "p95ms": null
+      },
+      "errorRate": 0.0
+    },
+    {
+      "path": "recommendations",
+      "concurrency": 50,
+      "requests": 250,
+      "seconds": 1.309,
+      "requestsPerSecond": 191.0,
+      "normal": {
+        "n": 250,
+        "p95ms": 520.8
+      },
+      "degraded": {
+        "n": 0,
+        "p95ms": null
+      },
+      "errors": {
+        "n": 0,
+        "p95ms": null
+      },
+      "errorRate": 0.0
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "database": "isolated H2",
+  "OS": "Windows",
+  "client": "httpx, 50 threads, one user, 8 warm-up requests per endpoint",
+  "data": "300 exercises, 8000 synthetic events, no external model",
+  "results": [
+    {
+      "path": "workspace",
+      "concurrency": 50,
+      "requests": 250,
+      "seconds": 0.784,
+      "requestsPerSecond": 318.8,
+      "normal": {
+        "n": 250,
+        "p95ms": 289.02
+      },
+      "degraded": {
+        "n": 0,
+        "p95ms": null
+      },
+      "errors": {
+        "n": 0,
+        "p95ms": null
+      },
+      "errorRate": 0.0
+    },
+    {
+      "path": "recommendations",
+      "concurrency": 50,
+      "requests": 250,
+      "seconds": 1.119,
+      "requestsPerSecond": 223.4,
+      "normal": {
+        "n": 250,
+        "p95ms": 394.59
+      },
+      "degraded": {
+        "n": 0,
+        "p95ms": null
+      },
+      "errors": {
+        "n": 0,
+        "p95ms": null
+      },
+      "errorRate": 0.0
+    }
+  ],
+  "repeat": [
+    {
+      "path": "workspace",
+      "concurrency": 50,
+      "requests": 1000,
+      "seconds": 2.375,
+      "requestsPerSecond": 421.0,
+      "normal": {
+        "n": 1000,
+        "p95ms": 220.15
+      },
+      "degraded": {
+        "n": 0,
+        "p95ms": null
+      },
+      "errors": {
+        "n": 0,
+        "p95ms": null
+      },
+      "errorRate": 0.0
+    },
+    {
+      "path": "recommendations",
+      "concurrency": 50,
+      "requests": 1000,
+      "seconds": 3.426,
+      "requestsPerSecond": 291.9,
+      "normal": {
+        "n": 991,
+        "p95ms": 350.35
+      },
+      "degraded": {
+        "n": 9,
+        "p95ms": 604.78
+      },
+      "errors": {
+        "n": 0,
+        "p95ms": null
+      },
+      "errorRate": 0.0
+    }
+  ]
+}
