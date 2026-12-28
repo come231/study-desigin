@@ -6,7 +6,7 @@ import catalog from '../data/resources.json'
 import docs from '../data/knowledge.json'
 const offline=location.protocol==='file:'||new URLSearchParams(location.search).has('demo')
 const users={student:'学习者',teacher:'教师',admin:'管理员'}
-const sections={student:[['资源库',LibraryBig],['我的收藏',Bookmark],['学习足迹',ChartNoAxesColumn]],teacher:[['教学资源',LibraryBig],['知识库',FileText]],admin:[['资源库',LibraryBig]]}
+const sections={student:[['资源库',LibraryBig],['学习计划',CalendarDays],['我的收藏',Bookmark],['学习足迹',ChartNoAxesColumn]],teacher:[['教学资源',LibraryBig],['知识库',FileText]],admin:[['资源库',LibraryBig]]}
 const cats=['全部','Java','数据库','算法','前端']
 const icons={'Java':Braces,'数据库':Database,'算法':Network,'前端':CodeXml}
 const role=ref('student'),page=ref('今日学习'),nav=computed(()=>sections[role.value]),name=ref('student'),pwd=ref(''),token=ref(''),ready=ref(false),busy=ref(false)
@@ -17,6 +17,8 @@ const profile=ref({goal:'',interests:[]}),registering=ref(false),nickname=ref(''
 function editProfile(){profile.value=JSON.parse(JSON.stringify(state.value.profile||{goal:'Java 数据库与索引',interests:['Java','数据库','索引']}))}
 const question=ref(''),answer=ref(null),source=ref(null),reading=ref(null),pending=ref(false),weights=ref([40,30,30]),goal=ref(''),minutes=ref(30)
 const find=id=>catalog.find(x=>x.id===String(id)),doc=id=>docs.find(x=>x.id===id)
+const tasks=computed(()=>state.value.tasks.map(find).filter(t=>t&&!state.value.unpublished.includes(t.id)))
+const progress=computed(()=>tasks.value.length?Math.round(100*state.value.done.filter(id=>state.value.tasks.includes(id)).length/tasks.value.length):0)
 let timer
 function toast(s){notice.value=s;clearTimeout(timer);timer=setTimeout(()=>notice.value='',3200)}
 async function api(path,data,method){
@@ -123,6 +125,9 @@ onMounted(()=>{if(offline)demoLogin('student')})
    <div class="empty" v-if="!list.length">暂时没有匹配的练习。<button class="link" @click="go(role==='student'?'资源库':'教学资源')">查看全部</button></div>
   </div><button v-if="limit<list.length" class="more" @click="limit+=12">加载更多练习</button>
  </section>
+ <template v-if="page==='学习计划'">
+ <div class="row"><h2>任务清单</h2><b>{{progress}}%</b></div><div class="panel"><article v-for="(t,i) of tasks"><button class="res" @click="open(t)"><small>第 {{i+1}} 天</small><b>{{t.title}}</b></button><button class="link" :disabled="state.done.includes(t.id)" @click="change('finish',t.id)">{{state.done.includes(t.id)?'已完成':'打卡'}}</button><button aria-label="移除任务" @click="change('task',t.id)"><X :size="17"/></button></article><p v-if="!tasks.length" class="empty">从资源库或上方目标添加第一项练习。</p></div>
+ </template>
  <section v-if="page==='知识库'" class="panel"><article v-for="d of docs"><button class="res" @click="reading=d"><FileText :size="20"/>{{d.title}}</button><small>{{d.chunks.length}} 个片段</small></article></section>
  </div>
 </main>
@@ -131,7 +136,8 @@ onMounted(()=>{if(offline)demoLogin('student')})
  <div class="actions" v-if="role==='student'">
  <button class="link" @click="change('hide',detail.id)">{{state.hidden.includes(detail.id)?'恢复推荐':'不感兴趣'}}</button>
  <button class="link" @click="change('favorite',detail.id)">{{state.favorites.includes(detail.id)?'取消收藏':'收藏'}}</button>
+ <button v-if="!state.tasks.includes(detail.id)" class="primary" @click="change('task',detail.id)">加入计划</button>
+ <button v-else class="primary" :disabled="state.done.includes(detail.id)" @click="change('finish',detail.id)">{{state.done.includes(detail.id)?'已完成':'完成打卡'}}</button></div></section></dialog>
  <div v-if="reading" class="overlay" @click.self="reading=null" @keydown.esc="reading=null"><section class="panel pad"><div class="row"><h2>{{reading.title}}</h2><button aria-label="关闭原文" @click="reading=null"><X/></button></div><p v-for="(v,i) of reading.chunks"><b>{{['原理','常见疑问','实践'][i]}}</b><br>{{v}}</p></section></div>
-</div></section></dialog>
 </div>
 </template>
