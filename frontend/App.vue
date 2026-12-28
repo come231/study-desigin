@@ -87,6 +87,15 @@ async function open(r){
  if(role.value==='student')await change('view',r.id)
 }
 function close(){dialog.value?.close();detail.value=null}
+async function plan(){
+ if(!goal.value.trim()||minutes.value<10)return toast('请填写目标和至少 10 分钟的预算')
+ const choices=visible.value.filter(r=>r.duration<=minutes.value&&!state.value.hidden.includes(r.id))
+ const matched=choices.filter(r=>r.tags.some(t=>goal.value.toLowerCase().includes(t.toLowerCase())))
+ if(!matched.length)return toast('请在目标中加入 Java、数据库、算法、前端或具体知识点')
+ const chosen=[...new Map(matched.map(x=>[x.documentId,x])).values()].slice(0,3)
+ for(const r of chosen)if(!state.value.tasks.includes(r.id))await change('task',r.id)
+ toast('已按主题匹配练习，每项安排在不同学习日')
+}
 onMounted(()=>{if(offline)demoLogin('student')})
 </script>
 <template>
@@ -126,6 +135,7 @@ onMounted(()=>{if(offline)demoLogin('student')})
   </div><button v-if="limit<list.length" class="more" @click="limit+=12">加载更多练习</button>
  </section>
  <template v-if="page==='学习计划'">
+ <form class="panel pad" @submit.prevent="plan"><h2>按目标挑选练习</h2><p>按主题和时间预算选出最多三项练习，每个学习日一项。这里使用本地规则。</p><div class="formline"><input v-model="goal" aria-label="学习目标" placeholder="例如 学习数据库索引" required><input aria-label="每日分钟数" v-model.number="minutes" type="number" min="10" max="1440" required> 分钟<button class="primary">加入计划</button></div></form>
  <div class="row"><h2>任务清单</h2><b>{{progress}}%</b></div><div class="panel"><article v-for="(t,i) of tasks"><button class="res" @click="open(t)"><small>第 {{i+1}} 天</small><b>{{t.title}}</b></button><button class="link" :disabled="state.done.includes(t.id)" @click="change('finish',t.id)">{{state.done.includes(t.id)?'已完成':'打卡'}}</button><button aria-label="移除任务" @click="change('task',t.id)"><X :size="17"/></button></article><p v-if="!tasks.length" class="empty">从资源库或上方目标添加第一项练习。</p></div>
  </template>
  <section v-if="page==='知识库'" class="panel"><article v-for="d of docs"><button class="res" @click="reading=d"><FileText :size="20"/>{{d.title}}</button><small>{{d.chunks.length}} 个片段</small></article></section>
