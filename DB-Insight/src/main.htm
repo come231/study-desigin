@@ -1,0 +1,86 @@
+<div class="shell" :class="{focus,opened:menu}" :style="{'--reading':prefs.font+'px'}">
+<header><button class="mobile icon" title="打开侧栏" @click="menu=!menu"><i-c n="menu"/></button>
+<button class="brand" @click="go(prefs.last)" title="返回学习空间"><svg viewBox="0 0 38 40" width="34" height="36" aria-hidden="true"><path d="M2 26 19 35 36 26 36 30 19 39 2 30Z" fill="#3038ad"/><path d="M2 18 19 27 36 18 36 23 19 32 2 23Z" fill="#5861e8"/><path d="M2 10 19 1 36 10 19 19Z" fill="#777dff"/><path d="M2 10 19 19 19 24 2 15Z" fill="#4d52df"/><path d="M36 10 19 19 19 24 36 15Z" fill="#343cbf"/></svg>DB Insight</button>
+<nav><button v-for="([key,label,icon],n) in [['study','学习空间','book-open'],['labs','实验室','flask-conical'],['quiz','面试练习','graduation-cap']]" :class="{here:n===0?(l||id==='map'):key===id}" @click="go(n?key:prefs.last)"><i-c :n="icon"/>{{label}}</button></nav>
+<div class="headtools"><button class="searchbox" title="全局搜索" @click="open('search')"><i-c n="search"/><span>搜索知识点…</span><kbd>Ctrl K</kbd></button>
+<button class="icon" title="学习记录与收藏" @click="go('saved')"><i-c n="bookmark"/></button>
+<button class="icon" title="切换主题" @click="prefs.dark=!prefs.dark"><i-c :n="prefs.dark?'sun':'moon'"/></button>
+<button class="avatar" title="学习设置" @click="open('settings')"><i-c n="settings-2"/></button></div></header>
+<div class="veil" v-if="menu" @click="close"></div>
+<aside class="left">
+<div class="course">
+<b>数据库原理与架构</b><div><span>学习进度</span><strong>{{prefs.done.length}} / {{all.length}} 节</strong></div><div class="meter"><div :style="{width:progress+'%'}"></div></div></div>
+<div class="chapters">
+<button class="navitem" :class="{selected:id==='map'}" @click="go('map')"><i-c n="map"/>知识地图</button>
+<div class="mobile"><button v-for="t in ['labs','quiz','saved']" class="navitem" @click="go(t)">{{names[t]}}</button></div>
+<div v-for="(g,z) in groups" class="group">
+<button class="grouphead" @click="toggle(fold,g[0])">{{g[0]}}<i-c :n="fold.includes(g[0])?'chevron-right':'chevron-down'"/></button>
+<div v-show="!fold.includes(g[0])"><button v-for="a in g[2].split(' ')" :class="{navitem:true,selected:id===a}" @click="go(a)"><i-c :n="pict[all.indexOf(lookup[a])]"/>{{names[a]}}<i-c v-if="prefs.done.includes(a)" n="circle-check" class="green"/></button></div>
+</div></div>
+<button class="sidefoot" @click="open('settings')"><i-c n="settings"/>偏好与数据<i-c n="chevron-right"/></button>
+</aside>
+<div class="workspace" :class="{wide:!l}">
+<main>
+<template v-if="l"><div class="crumb"><span>{{group[0]}}</span><i-c n="chevron-right"/><span>第 {{number+1}} 节</span>
+<div class="tools"><button title="字号与阅读设置" @click="open('settings')"><i-c n="type"/></button><button title="切换专注阅读" @click="focus=!focus"><i-c :n="focus?'minimize':'focus'"/></button><button title="收藏本节" :class="{accent:prefs.saved.includes(id)}" @click="mark('saved',id)"><i-c :n="prefs.saved.includes(id)?'bookmark-check':'bookmark'"/></button><button class="tocbtn" title="本节目录" @click="open('toc')"><i-c n="list"/></button></div></div>
+<article :key="route">
+<div data-section id="sec0"><h1>{{l.title}}</h1><p class="lead">{{l.intro}}</p>
+<tree-lab v-if="id==='tree'"/><lab-box v-else-if="l.lab" :kind="l.lab" :part="['systems','incidents'].includes(id)?part:id"/></div>
+<section v-for="(s,t) in l.sections" data-section :id="'sec'+(t+1)">
+<h2>{{s.h}}</h2>
+<template v-for="b in s.bits"><code-box v-if="b[0]==='@'" :src="b.slice(1)"/>
+<div v-else-if="b[0]==='!'" class="hint"><i-c n="lightbulb"/>{{b.slice(1)}}</div>
+<details class="think" v-else-if="b[0]==='?'"><summary>{{b.slice(1).split('|')[0]}}</summary><p>{{b.split('|')[1]}}</p></details>
+<p v-else>{{b}}</p></template></section>
+<section data-section :id="'sec'+(l.sections.length+1)"><h2>回顾与练习</h2>
+<button v-if="linked>=0" class="exercise" @click="question(linked)"><i-c n="graduation-cap"/>{{questions[linked][2]}}<i-c n="arrow-right"/></button>
+<source-list :ids="l.refs"/>
+<div class="row wrap"><button class="primary" @click="mark('done',id)"><i-c n="check"/>{{prefs.done.includes(id)?'本节已完成 · 撤销':'标记本节完成'}}</button>
+<button class="outline" @click="go('map')">查看学习路线</button></div></section>
+<div class="pager"><button :disabled="number===0" @click="go(all[number-1].id)"><i-c n="arrow-left"/>{{all[number-1]?.title||'已到开头'}}</button><button @click="go(all[number+1]?.id||'quiz')">{{all[number+1]?.title||'面试练习'}}<i-c n="arrow-right"/></button></div>
+</article></template>
+<template v-else><div class="crumb"><i-c n="layers"/>DB Insight<i-c n="chevron-right"/>{{names[id]}}</div><h1>{{names[id]}}</h1>
+<template v-if="id==='labs'"><p class="lead">从一棵 B+ 树，到一个分布式系统。选择实验，进入相应课程。</p>
+<div class="lablist"><button v-for="item in all.filter(x=>x.lab)" @click="go(item.id)"><i-c :n="pict[all.indexOf(item)]"/><b>{{item.title}}</b><span>{{item.intro}}</span></button></div></template>
+<template v-if="id==='map'"><p class="lead">沿四条主线学习。选择节点，先看前置知识和下一步。</p>
+<div class="map dots"><div v-for="g in groups"><b>{{g[0]}}</b><div class="row wrap"><template v-for="(d,n) in g[2].split(' ')"><i-c v-if="n" n="arrow-right"/><button :class="d===chosenTopic?'primary':'outline'" @click="chosenTopic=d"><i-c v-if="prefs.done.includes(d)" n="check"/>{{names[d]}}</button></template></div></div></div>
+<h2>{{names[chosenTopic]}}</h2><p>{{lookup[chosenTopic].intro}}</p>
+<div class="row wrap"><button v-if="all.indexOf(lookup[chosenTopic])" class="outline" @click="go(all[all.indexOf(lookup[chosenTopic])-1].id)">前置 · {{all[all.indexOf(lookup[chosenTopic])-1].title}}</button><button class="primary" @click="go(chosenTopic)">进入本节<i-c n="arrow-right"/></button><button class="outline" v-if="all[all.indexOf(lookup[chosenTopic])+1]" @click="go(all[all.indexOf(lookup[chosenTopic])+1].id)">后续 · {{all[all.indexOf(lookup[chosenTopic])+1].title}}</button></div></template>
+<template v-if="id==='quiz'">
+<div class="row wrap quizbar"><select aria-label="题目范围" v-model.number="filter" @change="changePool"><option :value="-1">全部题目</option><option v-for="(n,i) in [...types,'我的错题','收藏题目']" :value="i">{{n}}</option></select>
+<button class="outline" @click="fast=!fast;show=false">{{fast?'恢复完整练习':'快速复习'}}</button><button class="outline" @click="advance(true)" :disabled="!pool.length"><i-c n="shuffle"/>随机抽题</button><span>已掌握 {{prefs.good.length}} / {{questions.length}}</span></div>
+<template v-if="pool.length"><div class="lab flash" :key="part">
+<div class="labtop"><span>{{types[q[0]]}}　{{pool.indexOf(part)+1}} / {{pool.length}}</span><button @click="mark('marked',part)"><i-c :n="prefs.marked.includes(part)?'bookmark-check':'bookmark'"/>{{prefs.marked.includes(part)?'已收藏':'收藏题目'}}</button></div>
+<div class="inset"><h2>{{q[2]}}</h2><textarea v-if="!fast" v-model="guess" placeholder="先用自己的话回答，再翻开参考思路。草稿仅保留在本题。"></textarea>
+<button class="primary" @click="show=!show"><i-c n="refresh-cw"/>{{show?'收起答案':'翻看答案'}}</button>
+<div v-if="show" class="reveal"><h3>30 秒回答</h3><p>{{q[4]}}</p><template v-if="!fast"><h3>考察意图</h3><p>{{q[3]}}</p><h3>两分钟展开思路</h3><p>{{q[5]}}</p><p class="hint">避开误区　“{{q[6]}}”</p></template>
+<p><b>继续追问</b>　{{q[7]}}</p>
+<div class="row wrap"><button class="outline" @click="assess(false)">还不熟 · 加入错题</button><button class="outline" @click="assess(true)"><i-c n="check"/>已掌握</button><button class="accent" @click="go(q[1])">复习{{names[q[1]]}}</button></div></div></div></div>
+<div class="pager"><button @click="go('quiz/'+pool[(pool.indexOf(part)+pool.length-1)%pool.length])"><i-c n="arrow-left"/>上一题</button><button @click="advance()">{{part<10&&filter===-1?'接着追问':'下一题'}}<i-c n="arrow-right"/></button></div>
+<details class="think"><summary>选择题目</summary><button v-for="x in pool" class="navitem" @click="go('quiz/'+x)">{{questions[x][2]}}</button></details></template>
+<p v-else class="hint">这里还没有题目。先在全部题目中收藏或标记需要复习的题。</p></template>
+<template v-if="id==='saved'"><div class="metric"><span>完成课程<b>{{prefs.done.length}} / {{all.length}}</b></span><span>掌握题目<b>{{prefs.good.length}}</b></span><span>待复习<b>{{prefs.wrong.length}}</b></span></div>
+<div v-for="([key,label],i) in [['recent','最近阅读'],['saved','收藏章节'],['marked','收藏题目'],['wrong','我的错题'],['done','已完成课程'],['good','掌握的题目']]"><h3>{{label}}</h3>
+<p v-if="!prefs[key].length" class="note">暂无记录</p>
+<button class="navitem" v-for="a in prefs[key]" @click="typeof a==='string'?go(a):question(a)">{{typeof a==='string'?names[a]:questions[a][2]}}<i-c n="chevron-right"/></button></div></template>
+</template>
+<footer>DB Insight　·　数据库原理与架构实验室　 /　 MySQL 8.0 &amp; 8.4</footer>
+</main>
+<aside class="right" v-if="l"><h4><i-c n="list"/>本节目录</h4><div class="toc"><button v-for="(t,i) in toc" :class="{at:i===active}" @click="jump(i)">{{t}}</button></div>
+<div class="related"><h4><i-c n="git-branch"/>关联知识</h4><button v-for="r in l.related" @click="go(r)">{{names[r]}}<i-c n="chevron-right"/></button></div>
+<button v-if="linked>=0" class="ask" @click="question(linked)"><b><i-c n="lightbulb"/>面试思考</b><span>{{questions[linked][2]}}</span><strong>试着回答<i-c n="arrow-right"/></strong></button>
+</aside></div>
+<div v-if="panel" class="veil flex" @click.self="close"><div role="dialog" aria-modal="true" class="modal">
+<div class="labtop"><h3>{{panel==='search'?'全局搜索':panel==='toc'?'本节目录':'阅读偏好与数据'}}</h3><button title="关闭" @click="close"><i-c n="x"/></button></div>
+<div class="inset">
+<template v-if="panel==='search'"><input class="query" ref="query" v-model="search" @input="searchIdx=0" placeholder="搜索章节、面试题、故障或数据库…" @keydown.down.prevent="searchMove(1)" @keydown.up.prevent="searchMove(-1)" @keydown.enter="results.length&&go(results[searchIdx][1])">
+<div class="results"><button v-for="(r,t) in results" :class="{current:t===searchIdx}" @click="go(r[1])"><small>{{r[3]}}</small>{{r[0]}}</button><p v-if="!results.length">没有匹配结果，试试“回表”或“死锁”。</p></div></template>
+<div class="toc" v-if="panel==='toc'"><button v-for="(t,i) in toc" :class="{at:i===active}" @click="jump(i)">{{t}}</button></div>
+<template v-if="panel==='settings'">
+<div class="row wrap">正文字号<button class="outline" :disabled="prefs.font<=15" @click="prefs.font--">A−</button>{{prefs.font}}<button class="outline" :disabled="prefs.font>=21" @click="prefs.font++">A+</button><button class="outline" @click="prefs.dark=!prefs.dark">{{prefs.dark?'浅色':'深色'}}主题</button></div>
+<h3>本机学习记录</h3><p>{{memoryOnly?'当前无法可靠保存，离开前请导出。':'进度和收藏保存在当前浏览器。移动文件或更换浏览器前请导出，导入会替换现有记录。'}}</p><div class="row wrap">
+<button class="outline" @click="exportFile"><i-c n="download"/>导出</button><button class="outline" @click="$refs.file.click()"><i-c n="upload"/>导入</button><input ref="file" hidden type="file" accept=".json" @change="importFile"><button class="outline" @click="confirm?reset():confirm=true">{{confirm?'确认清空全部记录':'重置记录'}}</button></div>
+<h3>键盘操作</h3><p>Ctrl K 或 / 搜索，Esc 关闭。用 [ 和 ] 切换章节。练习时点击空白区域后按空格翻看答案。</p></template>
+</div></div></div>
+<div role="status" class="toast" v-if="toast">{{toast}}</div>
+</div>
