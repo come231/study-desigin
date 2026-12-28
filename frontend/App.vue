@@ -6,7 +6,7 @@ import catalog from '../data/resources.json'
 import docs from '../data/knowledge.json'
 const offline=location.protocol==='file:'||new URLSearchParams(location.search).has('demo')
 const users={student:'学习者',teacher:'教师',admin:'管理员'}
-const sections={student:[['今日学习',Compass],['资源库',LibraryBig],['学习计划',CalendarDays],['我的收藏',Bookmark],['学习足迹',ChartNoAxesColumn]],teacher:[['教学资源',LibraryBig],['知识库',FileText]],admin:[['资源库',LibraryBig]]}
+const sections={student:[['今日学习',Compass],['资源库',LibraryBig],['学习计划',CalendarDays],['我的收藏',Bookmark],['学习足迹',ChartNoAxesColumn],['学习画像',GraduationCap]],teacher:[['教学资源',LibraryBig],['知识库',FileText]],admin:[['资源库',LibraryBig]]}
 const cats=['全部','Java','数据库','算法','前端']
 const icons={'Java':Braces,'数据库':Database,'算法':Network,'前端':CodeXml}
 const role=ref('student'),page=ref('今日学习'),nav=computed(()=>sections[role.value]),name=ref('student'),pwd=ref(''),token=ref(''),ready=ref(false),busy=ref(false)
@@ -15,6 +15,13 @@ const state=ref({favorites:[],hidden:[],history:[],done:[],tasks:[],unpublished:
 const topics=['Java','数据库','算法','前端','集合框架','并发编程','事务','索引','动态规划','查找','Vue','组件通信']
 const profile=ref({goal:'',interests:[]}),registering=ref(false),nickname=ref('')
 function editProfile(){profile.value=JSON.parse(JSON.stringify(state.value.profile||{goal:'Java 数据库与索引',interests:['Java','数据库','索引']}))}
+async function updateProfile(){
+ if(profile.value.interests.length<3)return toast('至少选择 3 项兴趣')
+ try{
+ if(!offline)await api('/user/profile',profile.value,'PUT')
+ state.value.profile=JSON.parse(JSON.stringify(profile.value));save();await refresh();toast('兴趣已保存，首页推荐已更新')
+ }catch(e){toast(e.message)}
+}
 const question=ref(''),answer=ref(null),source=ref(null),reading=ref(null),pending=ref(false),weights=ref([40,30,30]),goal=ref(''),minutes=ref(30)
 const find=id=>catalog.find(x=>x.id===String(id)),doc=id=>docs.find(x=>x.id===id)
 const featured=computed(()=>tasks.value.find(x=>!state.value.done.includes(x.id)&&!state.value.hidden.includes(x.id))||list.value[0])
@@ -163,6 +170,11 @@ onMounted(()=>{if(offline)demoLogin('student')})
   <button v-for="t in tasks.slice(0,4)" class="todo" @click="open(t)"><span :class="{checked:state.done.includes(t.id)}"><Check v-if="state.done.includes(t.id)" :size="13"/></span>{{t.title}}</button>
   <button v-if="!tasks.length" class="link" @click="go('学习计划')">添加学习任务</button></div>
  </section></div>
+ <section v-if="page==='学习画像'" class="panel pad">
+ <h2>{{account}} 的兴趣与目标</h2><p>选取至少三个主题。首页会根据兴趣和学习记录调整推荐。</p><div class="choices"><label v-for="it in topics" :class="{chosen:profile.interests.includes(it)}"><input type="checkbox" :value="it" v-model="profile.interests">{{it}}</label></div>
+ <form class="formline" @submit.prevent="updateProfile"><input v-model="profile.goal" maxlength="200" placeholder="写下希望掌握的知识或技能" aria-label="画像目标"><button class="primary">保存画像</button></form>
+ <div class="notes"><b>个人记录</b><p>最近访问 {{state.history.length}} 项练习，收藏 {{state.favorites.length}} 项，计划已完成 {{progress}}%。</p></div>
+ </section>
  <template v-if="page==='学习计划'">
  <form class="panel pad" @submit.prevent="plan"><h2>按目标挑选练习</h2><p>按主题和时间预算选出最多三项练习，每个学习日一项。这里使用本地规则。</p><div class="formline"><input v-model="goal" aria-label="学习目标" placeholder="例如 学习数据库索引" required><input aria-label="每日分钟数" v-model.number="minutes" type="number" min="10" max="1440" required> 分钟<button class="primary">加入计划</button></div></form>
  <div class="row"><h2>任务清单</h2><b>{{progress}}%</b></div><div class="panel"><article v-for="(t,i) of tasks"><button class="res" @click="open(t)"><small>第 {{i+1}} 天</small><b>{{t.title}}</b></button><button class="link" :disabled="state.done.includes(t.id)" @click="change('finish',t.id)">{{state.done.includes(t.id)?'已完成':'打卡'}}</button><button aria-label="移除任务" @click="change('task',t.id)"><X :size="17"/></button></article><p v-if="!tasks.length" class="empty">从资源库或上方目标添加第一项练习。</p></div>
