@@ -17,6 +17,22 @@ class SessionAuth {
     private final Map<String,User> sessions=new ConcurrentHashMap<>();
     private final Workspace work;
     SessionAuth(JdbcTemplate db,Workspace work){this.db=db;this.work=work;}
+    record Registration(String username,String password,String nickname,Workspace.Profile profile){}
+    @org.springframework.transaction.annotation.Transactional
+    public void register(Registration form){
+        if(form.username()==null||!form.username().matches("[A-Za-z0-9_]{3,30}")||form.nickname()==null||
+            form.nickname().isBlank()||form.nickname().length()>30||form.password()==null||form.password().length()<8||
+            form.password().getBytes(java.nio.charset.StandardCharsets.UTF_8).length>72||form.profile()==null)throw Workspace.bad();
+        try{
+            db.update("insert into sys_user(username,password,nickname) values(?,?,?)",form.username(),encoder.encode(form.password()),form.nickname());
+        }catch(org.springframework.dao.DuplicateKeyException e){
+            throw new ResponseStatusException(HttpStatus.CONFLICT,"登录名已使用");
+        }
+        long id=db.queryForObject("select id from sys_user where username=?",Long.class,form.username());
+        db.update("insert into sys_user_role(user_id,role_id) select ?,id from sys_role where role_code='STUDENT'",id);
+        work.profile(id,form.profile());
+    }
+
     synchronized Map<String,Object> login(String name,String password){
         var found=db.queryForList("""
             select u.*,r.role_code from sys_user u join sys_user_role ur on u.id=ur.user_id

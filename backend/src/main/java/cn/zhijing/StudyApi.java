@@ -31,6 +31,9 @@ public class StudyApi {
         return ResponseEntity.status(e.getStatusCode()).body(Map.of("code",e.getStatusCode().value(),"message",e.getReason()));
     }
     @GetMapping("/health") Object health(){return ok("ready");}
+    @PostMapping("/auth/register") Object register(@RequestBody SessionAuth.Registration form){
+        auth.register(form);return ok(true);
+    }
     record Login(String username,String password){}
     @PostMapping("/auth/login") Object login(@RequestBody Login input){
         if(input.username()==null||input.password()==null||input.password().length()>72)throw Workspace.bad();
