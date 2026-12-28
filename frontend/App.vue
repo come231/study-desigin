@@ -17,6 +17,7 @@ const profile=ref({goal:'',interests:[]}),registering=ref(false),nickname=ref(''
 function editProfile(){profile.value=JSON.parse(JSON.stringify(state.value.profile||{goal:'Java 数据库与索引',interests:['Java','数据库','索引']}))}
 const question=ref(''),answer=ref(null),source=ref(null),reading=ref(null),pending=ref(false),weights=ref([40,30,30]),goal=ref(''),minutes=ref(30)
 const find=id=>catalog.find(x=>x.id===String(id)),doc=id=>docs.find(x=>x.id===id)
+const featured=computed(()=>tasks.value.find(x=>!state.value.done.includes(x.id)&&!state.value.hidden.includes(x.id))||list.value[0])
 const tasks=computed(()=>state.value.tasks.map(find).filter(t=>t&&!state.value.unpublished.includes(t.id)))
 const progress=computed(()=>tasks.value.length?Math.round(100*state.value.done.filter(id=>state.value.tasks.includes(id)).length/tasks.value.length):0)
 let timer
@@ -131,6 +132,11 @@ onMounted(()=>{if(offline)demoLogin('student')})
  <header><h1>{{page}}</h1>
  <form v-if="['今日学习','资源库','我的收藏','学习足迹','教学资源'].includes(page)" class="search" @submit.prevent="page==='今日学习'&&(page='资源库')"><Search :size="17"/><input v-model="q" placeholder="搜索主题、课程或标签" aria-label="搜索资源"></form>
  </header>
+ <section class="hero" v-if="page==='今日学习'&&featured&&!q">
+  <div><span class="heroLabel"><GraduationCap :size="20"/>{{tasks.length&&progress<100?'接着上次的进度':'今天从这里开始'}}</span>
+  <h2>{{featured.title}}</h2><p>{{featured.category}}　/　{{featured.tags[1]}}　 ·　预计 {{featured.duration}} 分钟</p>
+  <button @click="open(featured)">开始学习 <ArrowRight :size="18"/></button></div><StudyArt/>
+ </section>
  <div :class="{'columns':page==='今日学习'}" v-if="['今日学习','资源库','我的收藏','学习足迹','教学资源'].includes(page)">
  <section class="resources">
   <div v-if="page==='今日学习'" class="row"><h2>为你推荐</h2><button class="link" @click="go('资源库')">全部资源<ChevronRight :size="16"/></button></div>
@@ -150,12 +156,18 @@ onMounted(()=>{if(offline)demoLogin('student')})
    <div class="empty" v-if="!list.length">暂时没有匹配的练习。<button class="link" @click="go(role==='student'?'资源库':'教学资源')">查看全部</button></div>
   </div><button v-if="limit<list.length" class="more" @click="limit+=12">加载更多练习</button>
  </section>
+ <section v-if="page==='今日学习'" class="side">
+  <div class="row"><h2>学习进度</h2><button class="link" @click="go('学习计划')">管理</button></div>
+  <div class="panel pad"><strong>{{progress}}<span>%</span></strong><small>已完成 {{tasks.filter(t=>state.done.includes(t.id)).length}} / {{tasks.length}} 项任务</small>
+  <progress :value="progress" max="100"></progress>
+  <button v-for="t in tasks.slice(0,4)" class="todo" @click="open(t)"><span :class="{checked:state.done.includes(t.id)}"><Check v-if="state.done.includes(t.id)" :size="13"/></span>{{t.title}}</button>
+  <button v-if="!tasks.length" class="link" @click="go('学习计划')">添加学习任务</button></div>
+ </section></div>
  <template v-if="page==='学习计划'">
  <form class="panel pad" @submit.prevent="plan"><h2>按目标挑选练习</h2><p>按主题和时间预算选出最多三项练习，每个学习日一项。这里使用本地规则。</p><div class="formline"><input v-model="goal" aria-label="学习目标" placeholder="例如 学习数据库索引" required><input aria-label="每日分钟数" v-model.number="minutes" type="number" min="10" max="1440" required> 分钟<button class="primary">加入计划</button></div></form>
  <div class="row"><h2>任务清单</h2><b>{{progress}}%</b></div><div class="panel"><article v-for="(t,i) of tasks"><button class="res" @click="open(t)"><small>第 {{i+1}} 天</small><b>{{t.title}}</b></button><button class="link" :disabled="state.done.includes(t.id)" @click="change('finish',t.id)">{{state.done.includes(t.id)?'已完成':'打卡'}}</button><button aria-label="移除任务" @click="change('task',t.id)"><X :size="17"/></button></article><p v-if="!tasks.length" class="empty">从资源库或上方目标添加第一项练习。</p></div>
  </template>
  <section v-if="page==='知识库'" class="panel"><article v-for="d of docs"><button class="res" @click="reading=d"><FileText :size="20"/>{{d.title}}</button><small>{{d.chunks.length}} 个片段</small></article></section>
- </div>
 </main>
 <dialog v-if="detail" ref="dialog" @cancel="detail=null" @click.self="close"><section class="pad"><div class="row"><small>{{detail.category}}　/　{{detail.tags[1]}}</small><button aria-label="关闭" @click="close"><X/></button></div><h2>{{detail.title}}</h2><p>{{detail.description}}</p>
  <div class="notes"><b>配套笔记</b><p v-for="line in doc(detail.documentId).chunks.slice(0,2)">{{line}}</p></div>
